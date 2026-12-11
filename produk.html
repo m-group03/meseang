@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produk · Meseang Digital Products</title>
+<meta name="theme-color" content="#17302A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+
+<header class="kepala terang">
+  <div class="wrap">
+    <a class="merek" href="/"><img src="favicon.svg" alt="">meseang <small>digital products</small></a>
+    <nav aria-label="Menu utama">
+      <a href="/#produk">Semua produk</a>
+      <a href="/#cara-beli">Cara beli</a>
+      <a class="nav-wa" href="https://wa.me/6281246473002" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main class="detail">
+  <div class="wrap" id="isi">
+    <a class="kembali" href="/#produk">Kembali ke semua produk</a>
+  </div>
+</main>
+
+<footer class="kaki">
+  <div class="wrap">
+    <span>© <span id="tahun">2026</span> Meseang Digital Products</span>
+    <a href="https://wa.me/6281246473002" rel="noopener">WhatsApp 0812-4647-3002</a>
+  </div>
+</footer>
+
+<script src="produk.js"></script>
+<script>
+(function () {
+  document.getElementById("tahun").textContent = new Date().getFullYear();
+  var slug = new URLSearchParams(location.search).get("p");
+  var p = window.PRODUK.filter(function (x) { return x.slug === slug; })[0];
+  // Produk dengan website sendiri langsung diarahkan ke sana.
+  if (p && p.halaman) { location.replace(p.halaman); return; }
+
+  var isi = document.getElementById("isi");
+  function el(tag, cls, teks) { var e = document.createElement(tag); if (cls) e.className = cls; if (teks) e.textContent = teks; return e; }
+
+  if (!p) {
+    var k = el("div", "kosong");
+    k.appendChild(el("h1", "", "Produk ini tidak ditemukan."));
+    var a = el("a", "btn btn-isi", "Lihat semua produk"); a.href = "/#produk"; a.style.marginTop = "20px";
+    k.appendChild(a); isi.appendChild(k); return;
+  }
+
+  document.title = p.nama + " · Meseang Digital Products";
+  var grid = el("div", "detail-isi");
+  var galeri = el("div", "galeri");
+  (p.gambar || []).forEach(function (src, i) {
+    var img = el("img"); img.src = src; img.alt = "Tampilan " + p.nama + " " + (i + 1); img.loading = i ? "lazy" : "eager";
+    galeri.appendChild(img);
+  });
+
+  var teks = el("div");
+  teks.appendChild(el("span", "jenis", p.jenis));
+  teks.appendChild(el("h1", "", p.nama));
+  (p.deskripsi || [p.ringkas]).forEach(function (par) { var e = el("p", "", par); e.style.color = "var(--tinta-2)"; teks.appendChild(e); });
+  if (p.isi && p.isi.length) {
+    teks.appendChild(el("h2", "", "Yang Anda dapat")).style.cssText = "font:800 20px/1.2 var(--display);margin:26px 0 0";
+    var ul = el("ul"); p.isi.forEach(function (t) { ul.appendChild(el("li", "", t)); }); teks.appendChild(ul);
+  }
+  teks.appendChild(el("p", "harga-besar", p.harga));
+  var aksi = el("div", "aksi");
+  var wa = el("a", "btn btn-wa", "Pesan lewat WhatsApp"); wa.rel = "noopener";
+  wa.href = "https://wa.me/" + window.WA_MESEANG + "?text=" + encodeURIComponent("Halo Olpivandrey, saya ingin memesan " + p.nama + ".");
+  aksi.appendChild(wa);
+  if (p.demo) { var d = el("a", "btn btn-garis", "Coba demo"); d.href = p.demo; d.target = "_blank"; d.rel = "noopener"; aksi.appendChild(d); }
+  teks.appendChild(aksi);
+
+  grid.appendChild(galeri); grid.appendChild(teks); isi.appendChild(grid);
+})();
+</script>
+</body>
+</html>

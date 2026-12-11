@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sekolah-Ku: aplikasi sekolah untuk TK sampai SMK</title>
+<meta name="claude:search" content="Halaman produk aplikasi sekolah Sekolah-Ku untuk TK sampai SMK. Pengunjung memilih jenjang, melihat tangkapan layar aplikasi, membandingkan paket Standar dan Pro, lalu mengisi formulir uji coba 14 hari yang membuka WhatsApp. Tampilan putih dan biru tua dengan logo topi wisuda emas.">
+<meta name="description" content="Sekolah-Ku menyatukan jadwal, absensi, tugas, ujian, rapor, PMB, keuangan, dan komunikasi orang tua dalam satu aplikasi. Fitur menyesuaikan jenjang TK, SD, SMP, SMA, dan SMK. Coba gratis 14 hari.">
+<meta name="theme-color" content="#0D1B35">
+<meta property="og:title" content="Sekolah-Ku: aplikasi sekolah untuk TK sampai SMK">
+<meta property="og:description" content="Satu aplikasi untuk guru, siswa, orang tua, dan tata usaha. Coba gratis 14 hari.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/icons/icon-512.png">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hangat dan meyakinkan untuk kepala sekolah dan operator; bahasa sehari-hari.
+   IDEA: warna logo sendiri (biru tua bergradasi dan emas topi wisuda) seperti papan sekolah yang cerah.
+   PICTURE: pembuka biru dengan topi wisuda emas, kartu jenjang mengambang, dan tangkapan layar asli di pita biru tua.
+   COLOUR and TYPE: biru #1f45d1 ke #0c1f5c, emas #f5b52e, putih; Plus Jakarta Sans.
+   LAYOUT: pembuka biru penuh, pita fakta, tampilan di latar gelap, kartu fitur berwarna, paket, langkah, data, tanya jawab, formulir biru. */
+:root{
+  --ink:#0C1A3D; --ink-2:#33415C; --ink-3:#5B6780;
+  --paper:#FFFFFF; --mist:#EEF2FC; --line:#DCE3F2;
+  --biru:#1F45D1; --biru-2:#16339F; --biru-tua:#0C1F5C;
+  --gold:#F5B52E; --gold-2:#FFD36B; --gold-ink:#7A5200;
+  --seragam:#B42318;
+  --radius:18px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;max-width:24ch}
+p{margin:0}
+.lead{color:var(--ink-2);font-size:18px;max-width:60ch}
+
+/* Tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;min-height:48px;padding:13px 22px;font:inherit;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.7;cursor:wait}
+.btn-utama{background:var(--biru);color:#fff;box-shadow:0 10px 24px -10px rgba(31,69,209,.8)}
+.btn-utama:hover{background:var(--biru-2)}
+.btn-kedua{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn-wa{background:#13A456;color:#fff;box-shadow:0 10px 24px -10px rgba(19,164,86,.9)}
+.btn-wa:hover{background:#0F8C49}
+
+/* Kepala */
+header.atas{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.atas .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.merek{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+.merek img{width:38px;height:38px;border-radius:10px;box-shadow:0 6px 14px -6px rgba(12,31,92,.6)}
+nav.menu{display:flex;gap:24px;margin-left:auto}
+nav.menu a{text-decoration:none;font-weight:600;font-size:15px;color:var(--ink-2);padding:6px 0;border-bottom:2px solid transparent}
+nav.menu a:hover{color:var(--biru);border-color:var(--gold)}
+.atas .btn{min-height:44px;padding:10px 16px;font-size:14px}
+@media (max-width:860px){nav.menu{display:none}.atas .btn{margin-left:auto}}
+
+/* Pembuka */
+.pembuka{position:relative;overflow:hidden;padding:72px 0 120px;color:#fff;background:
+  radial-gradient(60% 70% at 85% 15%,rgba(255,211,107,.22),transparent 60%),
+  radial-gradient(70% 80% at 10% 100%,rgba(66,110,255,.55),transparent 60%),
+  linear-gradient(150deg,#2552E6 0%,var(--biru) 35%,var(--biru-tua) 100%)}
+.pembuka::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.4px,transparent 1.6px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.pembuka::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;background:#fff;clip-path:ellipse(75% 100% at 50% 100%)}
+.pembuka .hias{position:absolute;pointer-events:none;opacity:.9}
+.pembuka .hias-1{width:120px;right:4%;top:30px;transform:rotate(14deg)}
+.pembuka .hias-2{width:70px;left:46%;bottom:110px;transform:rotate(-12deg);opacity:.5}
+.pembuka .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.lencana{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:700;margin-bottom:20px}
+.lencana i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(245,181,46,.3)}
+.pembuka h1{font-size:clamp(36px,5.6vw,60px);font-weight:800;max-width:15ch}
+.pembuka h1 em{font-style:normal;color:var(--gold-2)}
+.pembuka .lead{margin-top:20px;color:#D8E1FF}
+.aksi{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.pembuka .btn-utama{background:var(--gold);color:#3A2700;box-shadow:0 14px 30px -12px rgba(245,181,46,.9)}
+.pembuka .btn-utama:hover{background:var(--gold-2)}
+.pembuka .btn-kedua{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+.pembuka .btn-kedua:hover{background:rgba(255,255,255,.18)}
+.catatan-kecil{margin-top:16px;font-size:14px;color:#C3CFF5}
+@media (max-width:900px){.pembuka .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.pembuka{padding:44px 0 100px}.pembuka .hias-2{display:none}.pembuka .hias-1{width:80px;top:14px}}
+
+/* Kartu jenjang */
+.jenjang{position:relative;border-radius:24px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 40px 80px -30px rgba(4,12,48,.75),0 0 0 1px rgba(255,255,255,.25)}
+.jenjang-pilih{display:flex;gap:6px;padding:14px 14px 0;flex-wrap:wrap}
+.jenjang-pilih button{flex:1 1 0;min-width:54px;min-height:44px;border:0;border-radius:12px;padding:10px 0;font:inherit;font-weight:800;font-size:15px;background:var(--mist);color:var(--ink-2);cursor:pointer;transition:background .2s ease,color .2s ease,transform .15s ease}
+.jenjang-pilih button:hover{transform:translateY(-1px)}
+.jenjang-pilih button[aria-selected="true"]{background:var(--seragam);color:#fff;box-shadow:0 8px 18px -8px var(--seragam)}
+.jenjang-isi{padding:22px 24px 22px}
+.jenjang-isi h3{font-size:23px;font-weight:800}
+.jenjang-isi .sub{color:var(--ink-3);font-size:15px;margin-top:4px}
+.jenjang-daftar{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.jenjang-daftar li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink-2)}
+.jenjang-daftar li::before{content:"✓";flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;background:var(--seragam);transition:background .2s ease}
+.jenjang-daftar li.tidak{color:var(--ink-3)}
+.jenjang-daftar li.tidak::before{content:"–";color:var(--ink-3);background:var(--mist)}
+.jenjang-bawah{background:var(--seragam);color:#fff;padding:14px 24px;font-size:14px;font-weight:600;transition:background .25s ease}
+
+/* Pita fakta */
+.fakta{position:relative;z-index:2;margin-top:-56px;padding:0 0 8px}
+.fakta ul{list-style:none;margin:0;padding:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:#fff;border-radius:22px;box-shadow:0 24px 50px -28px rgba(12,31,92,.5),0 0 0 1px var(--line)}
+.fakta li{display:flex;gap:12px;align-items:center;padding:6px 8px}
+.fakta b{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,var(--biru),var(--biru-tua));color:var(--gold-2);font-size:15px;font-weight:800}
+.fakta span{font-size:15px;font-weight:700;line-height:1.3}
+.fakta small{display:block;font-weight:500;color:var(--ink-3);font-size:13px}
+@media (max-width:860px){.fakta ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.fakta ul{grid-template-columns:minmax(0,1fr)}}
+
+/* Bagian umum */
+section{padding:96px 0}
+section.abu{background:linear-gradient(180deg,var(--mist),#F7F9FE)}
+.kepala-bagian{display:grid;gap:14px;margin-bottom:48px}
+.kepala-bagian h2::after{content:"";display:block;width:56px;height:6px;border-radius:6px;margin-top:16px;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+@media (max-width:700px){section{padding:68px 0}}
+
+/* Tampilan aplikasi di pita gelap */
+section.layar{position:relative;overflow:hidden;color:#fff;background:
+  radial-gradient(50% 60% at 100% 0%,rgba(245,181,46,.16),transparent 60%),
+  radial-gradient(60% 60% at 0% 100%,rgba(45,90,255,.35),transparent 60%),
+  linear-gradient(170deg,#132A78,var(--biru-tua) 60%,#081540)}
+section.layar .lead{color:#C9D5FA}
+section.layar figcaption{color:#C9D5FA}
+section.layar figcaption strong{color:#fff}
+.layar-utama{margin:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 40px 90px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.15)}
+.layar-utama img{width:100%;height:auto}
+figure{margin:0}
+figcaption{font-size:15px;color:var(--ink-2);margin-top:14px;max-width:60ch}
+figcaption strong{color:var(--ink);font-weight:800}
+.layar-hp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:64px}
+.layar-hp figure:nth-child(odd){transform:translateY(18px)}
+.layar-hp .bingkai{display:block;border-radius:28px;overflow:hidden;border:7px solid #050B24;background:#fff;aspect-ratio:390/844;box-shadow:0 30px 60px -24px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12);transition:transform .2s ease}
+.layar-hp .bingkai:hover{transform:translateY(-6px) rotate(-1deg)}
+.layar-hp img{width:100%;height:100%;object-fit:cover;object-position:top}
+.layar-dua{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;margin-top:72px;align-items:start}
+.layar-dua .kertas{display:block;background:linear-gradient(140deg,var(--gold-2),var(--gold));padding:18px;border-radius:16px}
+.layar-dua .kertas img{border-radius:6px;box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}
+.layar-catatan{margin-top:32px;font-size:14px;color:#9FB0E6}
+.layar a{text-decoration:none;color:inherit}
+@media (max-width:900px){.layar-hp{grid-template-columns:repeat(2,minmax(0,1fr))}.layar-hp figure:nth-child(odd){transform:none}.layar-dua{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.layar figcaption{font-size:14px}.layar-dua .kertas{padding:10px;max-height:460px;overflow:hidden}}
+@media (max-width:480px){.layar-hp{gap:14px}.layar-hp .bingkai{border-width:5px;border-radius:20px}}
+
+/* Fitur menurut pemakai: kartu berwarna */
+.pemakai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pemakai > div{position:relative;overflow:hidden;background:#fff;border-radius:22px;padding:28px 28px 26px;border:1px solid var(--line);box-shadow:0 18px 40px -30px rgba(12,31,92,.5);transition:transform .2s ease,box-shadow .2s ease}
+.pemakai > div:hover{transform:translateY(-4px);box-shadow:0 26px 50px -28px rgba(12,31,92,.55)}
+.pemakai > div::before{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--aksen);opacity:.12}
+.pemakai > div:nth-child(1){--aksen:#1F45D1}
+.pemakai > div:nth-child(2){--aksen:#E0533D}
+.pemakai > div:nth-child(3){--aksen:#13A456}
+.pemakai > div:nth-child(4){--aksen:#E19A00}
+.pemakai .ikon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--aksen);color:#fff;margin-bottom:16px;box-shadow:0 12px 22px -12px var(--aksen)}
+.pemakai .ikon svg{width:28px;height:28px}
+.pemakai h3{font-size:22px;font-weight:800}
+.pemakai p{color:var(--ink-3);font-size:15px;margin-top:4px}
+.pemakai ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;color:var(--ink-2);font-size:16px}
+.pemakai li{display:flex;gap:10px;align-items:flex-start}
+.pemakai li::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;margin-top:9px;background:var(--aksen)}
+@media (max-width:760px){.pemakai{grid-template-columns:minmax(0,1fr)}}
+
+/* Paket */
+.paket-tabel{width:100%;min-width:520px;border-collapse:separate;border-spacing:0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(12,31,92,.5),0 0 0 1px var(--line)}
+.paket-tabel th,.paket-tabel td{padding:18px 22px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
+.paket-tabel tr:last-child td{border-bottom:0}
+.paket-tabel thead th{background:#fff;font-size:15px;color:var(--ink-3);font-weight:700}
+.paket-tabel thead th.nama-paket{color:var(--ink);font-size:24px;font-weight:800;background:var(--mist)}
+.paket-tabel thead th.pro{background:linear-gradient(140deg,var(--biru),var(--biru-tua));color:#fff;position:relative}
+.paket-tabel thead th.pro::after{content:"Dengan AI";display:inline-block;margin-left:10px;vertical-align:4px;font-size:12px;font-weight:800;letter-spacing:0;color:#3A2700;background:var(--gold);border-radius:99px;padding:3px 10px}
+.paket-tabel td.pro{background:#F5F8FF}
+.paket-tabel td:first-child{color:var(--ink-2);font-weight:600;width:34%}
+.ya{font-weight:700}
+.ya::before{content:"✓ ";color:#13A456;font-weight:800}
+.kecil{display:block;color:var(--ink-3);font-size:14px;font-weight:500;margin-top:2px}
+.harga{font-size:17px;font-weight:800;color:var(--biru)}
+.paket-catatan{margin-top:18px;color:var(--ink-3);font-size:15px;max-width:70ch}
+@media (max-width:640px){.paket-tabel th,.paket-tabel td{padding:12px;font-size:14px}.paket-tabel thead th.nama-paket{font-size:18px}.paket-tabel td:first-child{width:36%}}
+
+/* Langkah */
+.langkah{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:l;list-style:none;margin:0;padding:0;position:relative}
+.langkah li{counter-increment:l;position:relative;background:#fff;border-radius:22px;padding:30px 26px 26px;border:1px solid var(--line);box-shadow:0 18px 40px -30px rgba(12,31,92,.5)}
+.langkah li::before{content:counter(l);display:grid;place-items:center;width:58px;height:58px;border-radius:18px;font-size:28px;font-weight:800;color:#3A2700;background:linear-gradient(140deg,var(--gold-2),var(--gold));margin-bottom:18px;box-shadow:0 12px 24px -12px rgba(245,181,46,.9)}
+.langkah h3{font-size:20px;font-weight:800}
+.langkah p{color:var(--ink-2);margin-top:8px;font-size:16px}
+@media (max-width:760px){.langkah{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+/* Data */
+.data{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.data dl{margin:0;display:grid;gap:16px}
+.data dl > div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;background:#fff;border-radius:18px;padding:20px;border:1px solid var(--line)}
+.data dl > div::before{content:"";width:48px;height:48px;border-radius:14px;background:var(--biru) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFD36B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z'/%3E%3Cpath d='M9 12l2 2 4-4'/%3E%3C/svg%3E") center/26px no-repeat;grid-row:span 2}
+.data dt{font-weight:800;font-size:18px}
+.data dd{margin:4px 0 0;color:var(--ink-2);font-size:16px}
+@media (max-width:820px){.data{grid-template-columns:minmax(0,1fr);gap:32px}}
+
+/* Coba demo */
+.demo-peran{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.demo-peran a{display:grid;gap:6px;padding:24px;border-radius:20px;border:1px solid var(--line);background:#fff;text-decoration:none;box-shadow:0 18px 40px -30px rgba(12,31,92,.5);transition:transform .15s ease,border-color .15s ease}
+.demo-peran a:hover{border-color:var(--biru);transform:translateY(-3px)}
+.demo-peran b{font-size:20px;font-weight:800}
+.demo-peran span{color:var(--ink-3);font-size:15px}
+.demo-peran em{font-style:normal;font-weight:800;font-size:15px;color:var(--biru);margin-top:6px}
+@media (max-width:900px){.demo-peran{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.demo-peran{grid-template-columns:minmax(0,1fr)}}
+
+/* Tanya jawab */
+.tanya{display:grid;gap:12px;max-width:880px}
+.tanya details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 22px;transition:box-shadow .2s ease}
+.tanya details[open]{box-shadow:0 18px 40px -30px rgba(12,31,92,.55);border-color:#C6D2F2}
+.tanya summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;min-height:44px}
+.tanya summary::-webkit-details-marker{display:none}
+.tanya summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--mist);font-weight:800;color:var(--biru);font-size:20px;line-height:1}
+.tanya details[open] summary::after{content:"–";background:var(--biru);color:#fff}
+.tanya details p{margin:0 0 16px;color:var(--ink-2);max-width:70ch}
+
+/* Daftar */
+.daftar{position:relative;overflow:hidden;color:#fff;background:
+  radial-gradient(45% 60% at 0% 0%,rgba(255,211,107,.2),transparent 60%),
+  linear-gradient(150deg,#2552E6,var(--biru) 40%,var(--biru-tua))}
+.daftar::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1.4px,transparent 1.6px);background-size:26px 26px;pointer-events:none}
+.daftar .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.daftar h2{color:#fff}
+.daftar .kepala-bagian h2::after,.daftar h2::after{content:"";display:block;width:56px;height:6px;border-radius:6px;margin-top:16px;background:var(--gold)}
+.daftar .lead{color:#D8E1FF}
+.daftar ul{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px;color:#E4EAFF}
+.daftar li{display:flex;gap:12px;align-items:center;font-weight:600}
+.daftar li::before{content:"✓";flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#3A2700;font-weight:800;font-size:14px}
+form.formulir{background:#fff;color:var(--ink);border-radius:24px;padding:28px;display:grid;gap:16px;box-shadow:0 40px 80px -30px rgba(4,12,48,.8)}
+.formulir label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.formulir input,.formulir select,.formulir textarea{font:inherit;font-size:16px;font-weight:500;padding:12px 14px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:#F8FAFF;color:var(--ink);width:100%}
+.formulir textarea{min-height:84px;resize:vertical}
+.formulir input:focus,.formulir select:focus,.formulir textarea:focus{border-color:var(--biru);background:#fff;outline:none;box-shadow:0 0 0 4px rgba(31,69,209,.15)}
+.formulir .dua{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.formulir .galat{color:#B42318;font-size:14px;font-weight:600;min-height:1em}
+.formulir .btn{width:100%}
+.formulir .kecil{text-align:center}
+.formulir .opsional{font-weight:500;color:var(--ink-3)}
+.formulir .tersembunyi{position:absolute;left:-9999px}
+.wa-siap{display:none;background:var(--mist);border-radius:12px;padding:12px 14px;font-size:15px}
+.wa-siap.tampil{display:block}
+.wa-siap a{font-weight:800;color:var(--biru)}
+@media (max-width:900px){.daftar .wrap{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media (max-width:480px){.formulir .dua{grid-template-columns:minmax(0,1fr)}form.formulir{padding:20px}}
+
+footer{padding:40px 0;background:#081540;color:#AFC0EE;font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer .merek{color:#fff;font-size:18px}
+footer .merek img{width:32px;height:32px}
+footer a{color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="atas">
+  <div class="wrap">
+    <a class="merek" href="#"><img src="../icons/icon-192.png" alt="" width="32" height="32">Sekolah-Ku</a>
+    <nav class="menu" aria-label="Menu utama">
+      <a href="#tampilan">Tampilan</a>
+      <a href="#demo" class="tautan-demo" hidden>Coba demo</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#paket">Paket</a>
+      <a href="#mulai">Cara mulai</a>
+      <a href="#tanya">Tanya jawab</a>
+      <a href="https://sekolah-ku-id.vercel.app/masuk" rel="noopener">Masuk</a>
+    </nav>
+    <a class="btn btn-utama" href="#daftar">Coba gratis 14 hari</a>
+  </div>
+</header>
+
+<main>
+  <div class="pembuka">
+    <svg class="hias hias-1" viewBox="0 0 64 48" aria-hidden="true"><path d="M14 22v11c0 5 8 9 18 9s18-4 18-9V22l-18 8z" fill="#E59E0B"/><polygon points="32,4 62,17 32,30 2,17" fill="#FFD36B"/><path d="M32 17l20 5v14" fill="none" stroke="#FFE7A8" stroke-width="2.5" stroke-linecap="round"/><circle cx="52" cy="38" r="3.5" fill="#FFE7A8"/></svg>
+    <svg class="hias hias-2" viewBox="0 0 64 48" aria-hidden="true"><path d="M14 22v11c0 5 8 9 18 9s18-4 18-9V22l-18 8z" fill="#E59E0B"/><polygon points="32,4 62,17 32,30 2,17" fill="#FFD36B"/><path d="M32 17l20 5v14" fill="none" stroke="#FFE7A8" stroke-width="2.5" stroke-linecap="round"/><circle cx="52" cy="38" r="3.5" fill="#FFE7A8"/></svg>
+    <div class="wrap">
+      <div>
+        <span class="lencana"><i></i>Untuk TK, SD, SMP, SMA, dan SMK</span>
+        <h1>Satu aplikasi untuk <em>seluruh urusan sekolah.</em></h1>
+        <p class="lead">Jadwal, absensi, tugas, ujian, rapor, penerimaan siswa baru, keuangan BOS, dan kabar untuk orang tua ada di satu tempat. Menu dan istilahnya menyesuaikan jenjang sekolah Anda, dari TK sampai SMK.</p>
+        <div class="aksi">
+          <a class="btn btn-utama" href="#daftar">Coba gratis 14 hari</a>
+          <a class="btn btn-kedua" href="#tampilan">Lihat tampilannya</a>
+        </div>
+        <p class="catatan-kecil">Tanpa server sendiri. Bisa dipakai di HP dan komputer.</p>
+      </div>
+
+      <div class="jenjang" id="jenjang">
+        <div class="jenjang-pilih" role="tablist" aria-label="Pilih jenjang sekolah">
+          <button role="tab" type="button" data-j="TK" aria-selected="false">TK</button>
+          <button role="tab" type="button" data-j="SD" aria-selected="true">SD</button>
+          <button role="tab" type="button" data-j="SMP" aria-selected="false">SMP</button>
+          <button role="tab" type="button" data-j="SMA" aria-selected="false">SMA</button>
+          <button role="tab" type="button" data-j="SMK" aria-selected="false">SMK</button>
+        </div>
+        <div class="jenjang-isi" role="tabpanel" aria-live="polite">
+          <h3 id="j-judul">Sekolah Dasar</h3>
+          <p class="sub" id="j-sub">Kelas 1 sampai 6, dipegang guru kelas</p>
+          <ul class="jenjang-daftar" id="j-daftar"></ul>
+        </div>
+        <div class="jenjang-bawah" id="j-bawah">Jenjang dipilih saat pemasangan, lalu menu menyesuaikan.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fakta">
+    <div class="wrap">
+      <ul>
+        <li><b>5</b><span>Jenjang, TK sampai SMK<small>Menu menyesuaikan</small></span></li>
+        <li><b>14</b><span>Hari uji coba gratis<small>Dengan semua fitur Pro</small></span></li>
+        <li><b>HP</b><span>Dan komputer<small>Tanpa server sendiri</small></span></li>
+        <li><b>2</b><span>Paket, Standar dan Pro<small>Harga sesuai jumlah siswa</small></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="tampilan" class="layar">
+    <div class="wrap">
+      <div class="kepala-bagian">
+        <h2>Seperti ini tampilannya.</h2>
+        <p class="lead">Tangkapan layar dari aplikasi Sekolah-Ku yang sebenarnya, diisi data contoh sebuah SMP.</p>
+      </div>
+
+      <figure>
+        <a class="layar-utama" href="layar/beranda-guru.webp" target="_blank" rel="noopener"><img src="layar/beranda-guru.webp" alt="Beranda guru: kabar sekolah, jadwal mengajar hari ini, pengumuman, dan agenda akademik" width="1366" height="860" loading="lazy"></a>
+        <figcaption><strong>Beranda guru.</strong> Kabar dari sekolah dan kelas, jadwal mengajar hari ini, pengumuman, dan agenda akademik dalam satu layar.</figcaption>
+      </figure>
+
+      <div class="layar-hp">
+        <figure>
+          <a class="bingkai" href="layar/tugas-siswa.webp" target="_blank" rel="noopener"><img src="layar/tugas-siswa.webp" alt="Daftar tugas siswa per mata pelajaran" width="390" height="844" loading="lazy"></a>
+          <figcaption><strong>Tugas siswa.</strong> Dikelompokkan per mata pelajaran, lengkap dengan yang belum dikerjakan.</figcaption>
+        </figure>
+        <figure>
+          <a class="bingkai" href="layar/jadwal-siswa.webp" target="_blank" rel="noopener"><img src="layar/jadwal-siswa.webp" alt="Jadwal pelajaran harian siswa" width="390" height="844" loading="lazy"></a>
+          <figcaption><strong>Jadwal pelajaran.</strong> Per hari, dengan guru, ruang, dan jam istirahat.</figcaption>
+        </figure>
+        <figure>
+          <a class="bingkai" href="layar/nilai-siswa.webp" target="_blank" rel="noopener"><img src="layar/nilai-siswa.webp" alt="Ringkasan nilai, peringkat, dan kehadiran siswa" width="390" height="844" loading="lazy"></a>
+          <figcaption><strong>Nilai dan absensi.</strong> Rata-rata, peringkat kelas, kehadiran, dan target nilai.</figcaption>
+        </figure>
+        <figure>
+          <a class="bingkai" href="layar/portal-ortu.webp" target="_blank" rel="noopener"><img src="layar/portal-ortu.webp" alt="Portal orang tua: kehadiran, nilai, tugas, dan pengumuman anak" width="390" height="844" loading="lazy"></a>
+          <figcaption><strong>Portal orang tua.</strong> Kehadiran, nilai, tugas, dan pengumuman untuk anaknya.</figcaption>
+        </figure>
+      </div>
+
+      <div class="layar-dua">
+        <figure>
+          <a class="layar-utama" href="layar/input-nilai.webp" target="_blank" rel="noopener"><img src="layar/input-nilai.webp" alt="Input nilai guru: tugas, UTS, UAS, nilai akhir, dan predikat per siswa" width="1366" height="860" loading="lazy"></a>
+          <figcaption><strong>Input nilai.</strong> Nilai tugas, UTS, dan UAS per siswa; nilai akhir dan predikat dihitung otomatis.</figcaption>
+        </figure>
+        <figure>
+          <a class="kertas" href="layar/rapor.webp" target="_blank" rel="noopener"><img src="layar/rapor.webp" alt="Halaman rapor Kurikulum Merdeka siap cetak" width="794" height="650" loading="lazy"></a>
+          <figcaption><strong>Rapor siap cetak.</strong> Format Kurikulum Merdeka per jenjang, nilai diambil langsung dari guru mapel.</figcaption>
+        </figure>
+      </div>
+
+
+      <p class="layar-catatan">Nama sekolah, guru, siswa, dan angka pada gambar adalah contoh. Ketuk gambar untuk melihat ukuran penuh.</p>
+    </div>
+  </section>
+
+  <section id="demo" hidden>
+    <div class="wrap">
+      <div class="kepala-bagian">
+        <h2>Coba langsung, tanpa mendaftar.</h2>
+        <p class="lead">Buka aplikasi demo Sekolah-Ku dan rasakan sendiri sebagai guru, siswa, orang tua, atau admin. Semua data di demo adalah contoh.</p>
+      </div>
+      <div class="demo-peran" id="demo-peran"></div>
+    </div>
+  </section>
+
+  <section id="fitur">
+    <div class="wrap">
+      <div class="kepala-bagian">
+        <h2>Setiap orang di sekolah punya tempatnya sendiri.</h2>
+        <p class="lead">Guru, siswa, orang tua, tata usaha, dan kepala sekolah masuk dengan akun masing-masing dan hanya melihat yang memang tugasnya.</p>
+      </div>
+      <div class="pemakai">
+        <div>
+          <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9H8"/><path d="M8 20h8M12 15v5"/></svg></span>
+          <h3>Guru</h3>
+          <p>Mengajar, menilai, dan mengisi rapor tanpa berkas berserakan.</p>
+          <ul>
+            <li>Jadwal mengajar dan absensi kelas</li>
+            <li>Absensi guru dengan pindai QR</li>
+            <li>Tugas dengan pengumpulan dan penilaian</li>
+            <li>Bank soal dan ujian di aplikasi</li>
+            <li>Rapor dengan format sesuai jenjang</li>
+            <li>Kelas daring dan papan tulis bersama</li>
+          </ul>
+        </div>
+        <div>
+          <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.3-4.5 3-4.5s3 2 3 4.5"/></svg></span>
+          <h3>Siswa dan orang tua</h3>
+          <p>Tahu apa yang harus dikerjakan dan bagaimana perkembangannya.</p>
+          <ul>
+            <li>Jadwal, tugas, dan nilai di HP</li>
+            <li>Pengajuan izin tidak masuk</li>
+            <li>Portal orang tua untuk memantau anak</li>
+            <li>Pengumuman sekolah dan notifikasi</li>
+            <li>Pemilihan ketua OSIS secara daring</li>
+          </ul>
+        </div>
+        <div>
+          <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+          <h3>Tata usaha dan admin</h3>
+          <p>Data sekolah rapi dan bisa dicari kapan saja.</p>
+          <ul>
+            <li>Data siswa, guru, kelas, dan jadwal</li>
+            <li>Penerimaan siswa baru (PMB) daring</li>
+            <li>Pembukuan BOSP dan BOSDA</li>
+            <li>Perpustakaan dan peminjaman buku</li>
+            <li>Surat dan arsip tata usaha</li>
+            <li>Situs sekolah untuk pengunjung umum</li>
+          </ul>
+        </div>
+        <div>
+          <span class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <h3>Kepala sekolah dan wakasek</h3>
+          <p>Melihat keadaan sekolah tanpa menunggu laporan dikumpulkan.</p>
+          <ul>
+            <li>Laporan kehadiran dan nilai</li>
+            <li>Ruang kerja kurikulum dan kesiswaan</li>
+            <li>Pengawasan jadwal ujian</li>
+            <li>Catatan perubahan data (log audit)</li>
+            <li>Asisten AI untuk menyusun soal dan materi (paket Pro)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="paket" class="abu">
+    <div class="wrap">
+      <div class="kepala-bagian">
+        <h2>Dua paket. Semua fitur sekolah ada di keduanya.</h2>
+        <p class="lead">Harga dihitung dari jumlah siswa aktif dan bisa dibayar bulanan atau tahunan. Pro menambahkan asisten AI dan kelas daring untuk satu kelas penuh.</p>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="paket-tabel">
+          <thead>
+            <tr><th scope="col"><span class="visually-hidden">Fitur</span></th><th scope="col" class="nama-paket">Standar</th><th scope="col" class="nama-paket pro">Pro</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Semua menu sekolah sesuai jenjang</td><td class="ya">Termasuk</td><td class="ya pro">Termasuk</td></tr>
+            <tr><td>Portal orang tua dan notifikasi</td><td class="ya">Termasuk</td><td class="ya pro">Termasuk</td></tr>
+            <tr><td>Kelas daring</td><td>Sesi kecil<span class="kecil">Sampai 6 peserta, cocok untuk bimbingan dan rapat</span></td><td class="pro">Satu kelas penuh<span class="kecil">Dengan kuota menit per bulan sesuai jumlah siswa</span></td></tr>
+            <tr><td>Asisten AI</td><td>Tidak termasuk</td><td class="ya pro">Termasuk<span class="kecil">Kuota per bulan sesuai jumlah siswa</span></td></tr>
+            <tr><td>Harga</td><td><span class="harga">Hubungi kami</span></td><td class="pro"><span class="harga">Hubungi kami</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="paket-catatan">Semua sekolah mulai dengan uji coba 14 hari tanpa bayar, dengan semua fitur Pro. Pembayaran pertama bisa dikembalikan penuh dalam 7 hari.</p>
+    </div>
+  </section>
+
+  <section id="mulai">
+    <div class="wrap">
+      <div class="kepala-bagian">
+        <h2>Mulai dalam tiga langkah.</h2>
+      </div>
+      <ol class="langkah">
+        <li>
+          <h3>Daftar uji coba</h3>
+          <p>Isi formulir di bawah. Kami menghubungi Anda lewat WhatsApp untuk memastikan nama sekolah, jenjang, dan jumlah siswa.</p>
+        </li>
+        <li>
+          <h3>Kami pasangkan</h3>
+          <p>Aplikasi sekolah Anda disiapkan dengan database sendiri, lalu akun admin pertama kami kirimkan.</p>
+        </li>
+        <li>
+          <h3>Pakai 14 hari, lalu pilih paket</h3>
+          <p>Masukkan data guru dan siswa, coba semua fitur, lalu pilih Standar atau Pro dari menu Langganan.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abu">
+    <div class="wrap data">
+      <div class="kepala-bagian" style="margin:0">
+        <h2>Data sekolah tetap milik sekolah.</h2>
+        <p class="lead">Kami merancang Sekolah-Ku agar data tidak hilang dan tidak bercampur, termasuk saat langganan berhenti.</p>
+      </div>
+      <dl>
+        <div><dt>Database terpisah</dt><dd>Setiap sekolah punya database sendiri. Data Anda tidak berada di satu tabel bersama sekolah lain.</dd></div>
+        <div><dt>Akses sesuai tugas</dt><dd>Setiap akun hanya melihat menu dan data sesuai perannya. Orang tua hanya melihat data anaknya sendiri.</dd></div>
+        <div><dt>Tidak langsung terkunci</dt><dd>Bila langganan lewat, ada masa tenggang 7 hari, lalu aplikasi menjadi baca-saja selama 60 hari. Data tetap bisa dilihat dan terbuka kembali begitu dibayar.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="tanya">
+    <div class="wrap">
+      <div class="kepala-bagian">
+        <h2>Tanya jawab</h2>
+      </div>
+      <div class="tanya">
+        <details>
+          <summary>Apakah sekolah perlu menyiapkan server atau komputer khusus?</summary>
+          <p>Tidak. Sekolah-Ku berjalan di internet dan dibuka lewat browser di HP atau komputer. Aplikasi juga bisa dipasang di layar utama HP seperti aplikasi biasa.</p>
+        </details>
+        <details>
+          <summary>Apa bedanya untuk TK, SD, SMP, SMA, dan SMK?</summary>
+          <p>Tingkat kelas, sebutan, dan menu mengikuti jenjang. Contohnya, TK memakai kelas KB, TK A, dan TK B tanpa menu ujian, SD tidak memakai OSIS dan BK, sedangkan SMK mendapat menu jurusan dan PKL. Jenjang ditetapkan saat pemasangan.</p>
+        </details>
+        <details>
+          <summary>Bagaimana harga dihitung?</summary>
+          <p>Dari jumlah siswa aktif dan paket yang dipilih, dibayar bulanan atau tahunan. Hubungi kami lewat WhatsApp untuk penawaran sesuai jumlah siswa sekolah Anda.</p>
+        </details>
+        <details>
+          <summary>Apakah bisa dibeli dengan dana BOS?</summary>
+          <p>Hubungi kami untuk membicarakan cara pembelian yang sesuai aturan pengadaan di sekolah Anda.</p>
+        </details>
+        <details>
+          <summary>Apa yang terjadi setelah 14 hari uji coba?</summary>
+          <p>Bila belum memilih paket, aplikasi menjadi baca-saja: data aman dan tetap bisa dilihat, tetapi tidak bisa diubah. Begitu paket dibayar, semuanya terbuka kembali tanpa kehilangan data.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="daftar" class="daftar">
+    <div class="wrap">
+      <div>
+        <h2>Coba Sekolah-Ku gratis selama 14 hari.</h2>
+        <p class="lead" style="margin-top:14px">Isi data singkat ini. Formulir akan membuka WhatsApp dengan pesan yang sudah terisi, tinggal tekan kirim.</p>
+        <ul>
+          <li>Tanpa biaya dan tanpa kartu kredit</li>
+          <li>Semua fitur Pro selama uji coba</li>
+          <li>Data uji coba tetap terpakai bila lanjut berlangganan</li>
+        </ul>
+      </div>
+      <form class="formulir" id="formulir" name="uji-coba" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="uji-coba">
+        <p class="tersembunyi" aria-hidden="true"><label>Jangan diisi<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label>Nama sekolah<input name="sekolah" autocomplete="organization" required placeholder="mis. SMP Negeri 1 Gorontalo"></label>
+        <div class="dua">
+          <label>Jenjang
+            <select name="jenjang" required>
+              <option value="">Pilih</option>
+              <option>TK / PAUD</option><option>SD</option><option>SMP</option><option>SMA</option><option>SMK</option>
+            </select>
+          </label>
+          <label>Jumlah siswa (perkiraan)<input name="siswa" inputmode="numeric" placeholder="mis. 350"></label>
+        </div>
+        <label>Kabupaten / kota<input name="kota" autocomplete="address-level2" placeholder="mis. Kota Gorontalo"></label>
+        <div class="dua">
+          <label>Nama Anda<input name="nama" autocomplete="name" required></label>
+          <label>Jabatan<input name="jabatan" placeholder="mis. Operator sekolah"></label>
+        </div>
+        <div class="dua">
+          <label>Nomor WhatsApp Anda <span class="opsional">(opsional)</span><input name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx"></label>
+          <label>Paket yang diminati
+            <select name="paket">
+              <option>Belum tahu, coba dulu</option><option>Standar</option><option>Pro</option>
+            </select>
+          </label>
+        </div>
+        <label>Pesan <span class="opsional">(opsional)</span><textarea name="pesan" placeholder="mis. fitur yang paling dibutuhkan"></textarea></label>
+        <p class="galat" id="galat" role="alert"></p>
+        <button class="btn btn-wa" type="submit" id="kirim">Kirim lewat WhatsApp</button>
+        <p class="wa-siap" id="wa-siap" role="status">Pesan sudah disiapkan. Jika WhatsApp belum terbuka, <a id="wa-tautan" href="#" target="_blank" rel="noopener">buka WhatsApp di sini</a>.</p>
+        <span class="kecil">Atau hubungi langsung 0812-4647-3002</span>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="merek" href="#"><img src="../icons/icon-192.png" alt="" width="32" height="32">Sekolah-Ku</a>
+    <a href="/">Produk lain dari Meseang Digital Products</a>
+    <span>© <span id="tahun">2026</span> Sekolah-Ku</span>
+    <a href="https://sekolah-ku-id.vercel.app/masuk" rel="noopener">Masuk ke aplikasi</a>
+    <a href="https://wa.me/6281246473002">WhatsApp 0812-4647-3002</a>
+  </div>
+</footer>
+
+<style>.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+<script>
+(function () {
+  var WA = "6281246473002";
+
+  // Alamat aplikasi demo. Isi di sini, maka bagian "Coba demo" dan menunya muncul.
+  // Kalau tiap peran punya alamat sendiri, isi di DEMO_PERAN; kalau kosong, semua memakai DEMO_URL.
+  var DEMO_URL = "https://sekolah-ku-id.vercel.app/coba";
+  var DEMO_PERAN = [
+    { peran: "Guru",       ket: "Jadwal mengajar, tugas, input nilai, dan rapor", url: "https://sekolah-ku-id.vercel.app/coba?peran=guru" },
+    { peran: "Siswa",      ket: "Jadwal, tugas, nilai, dan absensi di HP",        url: "https://sekolah-ku-id.vercel.app/coba?peran=siswa" },
+    { peran: "Orang tua",  ket: "Pantau kehadiran, nilai, dan tugas anak",        url: "https://sekolah-ku-id.vercel.app/coba?peran=ortu" },
+    { peran: "Admin",      ket: "Atur sekolah, kelas, guru, dan format rapor",    url: "https://sekolah-ku-id.vercel.app/coba?peran=admin" }
+  ];
+  if (DEMO_URL || DEMO_PERAN.some(function (d) { return d.url; })) {
+    var wadah = document.getElementById("demo-peran");
+    DEMO_PERAN.forEach(function (d) {
+      var a = document.createElement("a");
+      a.href = d.url || DEMO_URL; a.target = "_blank"; a.rel = "noopener";
+      var b = document.createElement("b"); b.textContent = d.peran;
+      var s = document.createElement("span"); s.textContent = d.ket;
+      var m = document.createElement("em"); m.textContent = "Masuk sebagai " + d.peran.toLowerCase();
+      a.appendChild(b); a.appendChild(s); a.appendChild(m); wadah.appendChild(a);
+    });
+    document.getElementById("demo").hidden = false;
+    document.querySelectorAll(".tautan-demo").forEach(function (t) { t.hidden = false; });
+  }
+  // Warna seragam sekolah per jenjang; isi mengikuti profil jenjang di aplikasi.
+  var JENJANG = {
+    TK:  { warna: "#2F7D4E", judul: "TK dan PAUD", sub: "Kelompok KB, TK A, dan TK B, dipegang guru kelas",
+           ya: ["Kehadiran dan jadwal kegiatan harian", "Rapor perkembangan anak didik", "Pengumuman, kehadiran, dan rapor untuk orang tua", "Pendaftaran murid baru daring"],
+           tidak: ["Tanpa menu ujian, OSIS, dan BK"],
+           bawah: "Istilah memakai “anak didik” dan “guru kelas”." },
+    SD:  { warna: "#B42318", judul: "Sekolah Dasar", sub: "Kelas 1 sampai 6, dipegang guru kelas",
+           ya: ["Absensi, tugas, dan nilai per mata pelajaran", "Ujian dan bank soal", "Rapor sesuai format SD", "Portal orang tua dan izin tidak masuk"],
+           tidak: ["Tanpa menu OSIS dan BK"],
+           bawah: "Wali murid memantau dari HP masing-masing." },
+    SMP: { warna: "#1D3E8A", judul: "Sekolah Menengah Pertama", sub: "Kelas VII sampai IX, dengan wali kelas",
+           ya: ["Absensi, tugas, nilai, dan rapor", "Ujian di aplikasi dengan pengawas", "Bimbingan konseling (BK)", "OSIS dan pemilihan ketua OSIS"],
+           tidak: [],
+           bawah: "Wakasek kurikulum dan kesiswaan punya ruang kerja sendiri." },
+    SMA: { warna: "#5F6773", judul: "Sekolah Menengah Atas", sub: "Kelas X sampai XII, dengan wali kelas",
+           ya: ["Absensi, tugas, nilai, dan rapor", "Ujian di aplikasi dengan pengawas", "BK, OSIS, dan pemilihan OSIS", "Penerimaan siswa baru daring"],
+           tidak: [],
+           bawah: "Rombel bebas dinamai, mis. X IPA 1." },
+    SMK: { warna: "#4A5568", judul: "Sekolah Menengah Kejuruan", sub: "Kelas X sampai XII, per program keahlian",
+           ya: ["Semua menu SMA", "Jurusan dan ketua program keahlian", "Praktik kerja lapangan (PKL)", "Data siswa dan kelas per jurusan"],
+           tidak: [],
+           bawah: "Kelas dinamai per jurusan, mis. X Teknik Komputer 1." }
+  };
+  var kartu = document.getElementById("jenjang");
+  var tombol = kartu.querySelectorAll("[data-j]");
+  function pilih(k) {
+    var j = JENJANG[k];
+    document.documentElement.style.setProperty("--seragam", j.warna);
+    document.getElementById("j-judul").textContent = j.judul;
+    document.getElementById("j-sub").textContent = j.sub;
+    document.getElementById("j-bawah").textContent = j.bawah;
+    var ul = document.getElementById("j-daftar");
+    ul.innerHTML = "";
+    j.ya.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    j.tidak.forEach(function (t) { var li = document.createElement("li"); li.className = "tidak"; li.textContent = t; ul.appendChild(li); });
+    tombol.forEach(function (b) { b.setAttribute("aria-selected", b.dataset.j === k ? "true" : "false"); b.tabIndex = b.dataset.j === k ? 0 : -1; });
+  }
+  tombol.forEach(function (b, i) {
+    b.addEventListener("click", function () { pilih(b.dataset.j); });
+    b.addEventListener("keydown", function (e) {
+      var arah = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!arah) return;
+      var n = tombol[(i + arah + tombol.length) % tombol.length];
+      n.focus(); pilih(n.dataset.j);
+    });
+  });
+  pilih("SD");
+
+  document.getElementById("tahun").textContent = new Date().getFullYear();
+
+  var form = document.getElementById("formulir");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = new FormData(form);
+    var ambil = function (k) { return String(d.get(k) || "").trim(); };
+    var galat = document.getElementById("galat");
+    if (ambil("bot-field")) return;
+    if (!ambil("sekolah") || !ambil("jenjang") || !ambil("nama")) {
+      galat.textContent = "Isi nama sekolah, jenjang, dan nama Anda.";
+      return;
+    }
+    galat.textContent = "";
+    var baris = [
+      "Halo, saya ingin mencoba Sekolah-Ku gratis 14 hari.",
+      "",
+      "Sekolah: " + ambil("sekolah"),
+      "Jenjang: " + ambil("jenjang"),
+      ambil("siswa") ? "Jumlah siswa: " + ambil("siswa") : "",
+      ambil("kota") ? "Kabupaten/kota: " + ambil("kota") : "",
+      "Nama: " + ambil("nama") + (ambil("jabatan") ? " (" + ambil("jabatan") + ")" : ""),
+      ambil("wa") ? "Nomor WhatsApp: " + ambil("wa") : "",
+      "Paket yang diminati: " + ambil("paket"),
+      ambil("pesan") ? "Pesan: " + ambil("pesan") : ""
+    ].filter(function (x, i) { return x !== "" || i === 1; });
+    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(baris.join("\n"));
+    document.getElementById("wa-tautan").href = url;
+    document.getElementById("wa-siap").classList.add("tampil");
+    var tombolKirim = document.getElementById("kirim");
+    tombolKirim.disabled = true;
+    var sudah = false;
+    var buka = function () {
+      if (sudah) return; sudah = true;
+      tombolKirim.disabled = false;
+      window.location.href = url;
+    };
+    // Catat pendaftar di Netlify Forms dulu; kalau gagal atau lebih dari 2,5 detik, WhatsApp tetap dibuka.
+    setTimeout(buka, 2500);
+    try {
+      fetch(window.location.pathname, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(d).toString() }).then(buka, buka);
+    } catch (err) { buka(); }
+  });
+})();
+</script>
+</body>
+</html>

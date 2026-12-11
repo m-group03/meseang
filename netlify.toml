@@ -1,0 +1,20 @@
+[build]
+  publish = "."
+
+# Satu templat untuk semua undangan: /undangan/<slug> memakai undangan/index.html,
+# datanya dibaca dari undangan/data/<slug>.json.
+[[redirects]]
+  from = "/undangan/:slug"
+  to = "/undangan/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/undangan/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=60"

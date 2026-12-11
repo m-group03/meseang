@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan · Meseang</title>
+<meta name="theme-color" content="#4F6B57">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--utama:#4F6B57;--aksen:#C9A45C;--latar:#F7F3EC;--tinta:#2A2A26;--redup:#6C6A62;
+  --serif:"Cormorant Garamond",Georgia,serif;--teks:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--latar);color:var(--tinta);font:400 16px/1.65 var(--teks);-webkit-font-smoothing:antialiased}
+body.terkunci{overflow:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--aksen);outline-offset:3px;border-radius:6px}
+.kolom{width:min(560px,100% - 40px);margin-inline:auto}
+
+/* Sampul */
+.sampul{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:32px;color:#fff;
+  background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--utama) 78%,#fff) 0%,var(--utama) 55%,color-mix(in srgb,var(--utama) 70%,#000) 100%);
+  transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.sampul.terbuka{transform:translateY(-100%)}
+.sampul .jenis{font-size:14px;letter-spacing:.08em;opacity:.8}
+.sampul h1{margin:10px 0 0;font:500 clamp(54px,14vw,96px)/1 var(--serif);font-style:italic}
+.sampul .tanggal{margin-top:14px;font-size:15px;opacity:.85}
+.tamu{margin:40px auto 0;padding:16px 22px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);max-width:320px}
+.tamu small{display:block;font-size:13px;opacity:.8}
+.tamu b{display:block;margin-top:4px;font:600 24px/1.2 var(--serif)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:700 15px/1 var(--teks);cursor:pointer;text-decoration:none}
+.btn-aksen{background:var(--aksen);color:#fff}
+.btn-garis{background:transparent;border:1.5px solid var(--utama);color:var(--utama)}
+.sampul .btn{margin-top:28px}
+
+/* Isi */
+section{padding:72px 0;text-align:center}
+.hiasan{width:64px;height:2px;background:var(--aksen);margin:0 auto 22px;border-radius:2px}
+h2{margin:0;font:600 clamp(34px,8vw,46px)/1.1 var(--serif);color:var(--utama)}
+.kutipan{font:italic 500 21px/1.5 var(--serif);color:var(--tinta)}
+.kutipan cite{display:block;margin-top:10px;font:600 14px/1 var(--teks);font-style:normal;color:var(--redup)}
+.pasangan{display:grid;gap:30px;margin-top:34px}
+.mempelai b{display:block;font:500 clamp(40px,11vw,56px)/1 var(--serif);font-style:italic;color:var(--utama)}
+.mempelai span{display:block;margin-top:6px;font-weight:700}
+.mempelai small{display:block;margin-top:4px;color:var(--redup);font-size:15px}
+.dan{font:italic 500 40px/1 var(--serif);color:var(--aksen)}
+.hitung{display:flex;justify-content:center;gap:10px;margin-top:28px}
+.hitung div{min-width:68px;padding:12px 6px;border-radius:14px;background:#fff;box-shadow:0 12px 30px -20px rgba(0,0,0,.4)}
+.hitung b{display:block;font:600 30px/1 var(--serif);color:var(--utama)}
+.hitung small{font-size:12px;color:var(--redup)}
+.acara{display:grid;gap:16px;margin-top:30px}
+.kartu{background:#fff;border-radius:22px;padding:26px 22px;box-shadow:0 20px 40px -30px rgba(0,0,0,.35);border-top:4px solid var(--aksen)}
+.kartu h3{margin:0;font:600 30px/1.1 var(--serif);color:var(--utama)}
+.kartu p{margin:10px 0 0}
+.kartu .aksi{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.redup{color:var(--redup)}
+form{display:grid;gap:12px;margin-top:26px;text-align:left}
+label{font-weight:600;font-size:14px}
+input,select,textarea{width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1.5px solid #DDD6C8;background:#fff;font:inherit;color:inherit}
+textarea{min-height:96px;resize:vertical}
+.rekening{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.rekening b{font-size:20px;letter-spacing:.03em}
+.kaki{padding:40px 0 60px;text-align:center;font-size:14px;color:var(--redup)}
+.kaki a{font-weight:700}
+.pita-contoh{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;background:var(--tinta);color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.pita-contoh a{color:var(--aksen);font-weight:700}
+.kosong{min-height:100vh;display:grid;place-items:center;text-align:center;padding:30px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sampul{transition:none}}
+</style>
+</head>
+<body class="terkunci">
+<div id="akar"><div class="kosong"><p class="redup">Memuat undangan…</p></div></div>
+
+<script>
+(function () {
+  var akar = document.getElementById("akar");
+  var q = new URLSearchParams(location.search);
+  // /undangan/<slug> (di Netlify) atau /undangan/?u=<slug> (saat dicoba di komputer)
+  var slug = (q.get("u") || location.pathname.split("/undangan/")[1] || "").replace(/\/$/, "");
+  var tamu = (q.get("untuk") || "").trim();
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function tgl(iso, opsi) { return new Date(iso).toLocaleDateString("id-ID", opsi || { weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
+  function jam(iso) { return new Date(iso).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }); }
+  function gcal(a, judul) {
+    var f = function (iso) { return new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(a.nama + " " + judul) +
+      "&dates=" + f(a.mulai) + "/" + f(a.selesai || a.mulai) + "&location=" + encodeURIComponent(a.tempat + ", " + a.alamat);
+  }
+  function tidakAda() {
+    document.body.classList.remove("terkunci");
+    akar.innerHTML = '<div class="kosong"><div><h2>Undangan tidak ditemukan</h2><p class="redup">Periksa kembali tautan yang Anda terima.</p><a class="btn btn-garis" href="/">Ke Meseang Digital Products</a></div></div>';
+  }
+
+  if (!/^[a-z0-9-]+$/.test(slug)) return tidakAda();
+
+  fetch("/undangan/data/" + slug + ".json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(tampil)
+    .catch(tidakAda);
+
+  function tampil(d) {
+    var w = d.warna || {};
+    if (w.utama) document.documentElement.style.setProperty("--utama", w.utama);
+    if (w.aksen) document.documentElement.style.setProperty("--aksen", w.aksen);
+    if (w.latar) document.documentElement.style.setProperty("--latar", w.latar);
+    document.title = d.judul + " · Undangan " + (d.jenis || "");
+    var acara = d.acara || [];
+    var pertama = acara[0];
+
+    var h = "";
+    h += '<div class="sampul" id="sampul"><div>';
+    h += '<div class="jenis">Undangan ' + esc(d.jenis || "") + '</div>';
+    h += '<h1>' + esc(d.judul) + '</h1>';
+    if (pertama) h += '<div class="tanggal">' + esc(tgl(pertama.mulai)) + '</div>';
+    if (tamu) h += '<div class="tamu"><small>Kepada Yth. Bapak/Ibu/Saudara/i</small><b>' + esc(tamu) + '</b></div>';
+    h += '<button class="btn btn-aksen" id="buka" type="button">Buka undangan</button>';
+    h += '</div></div>';
+
+    h += '<main>';
+    h += '<section><div class="kolom"><div class="hiasan"></div>';
+    if (d.kutipan) h += '<p class="kutipan">“' + esc(d.kutipan.teks) + '”<cite>' + esc(d.kutipan.sumber || "") + '</cite></p>';
+    h += '<p class="redup" style="margin-top:28px">' + esc(d.pembuka || "") + '</p>';
+    h += '<div class="pasangan">';
+    (d.mempelai || []).forEach(function (m, i) {
+      if (i) h += '<div class="dan">&amp;</div>';
+      h += '<div class="mempelai"><b>' + esc(m.panggilan || m.nama) + '</b><span>' + esc(m.nama) + '</span><small>' + esc(m.keterangan || "") + '</small></div>';
+    });
+    h += '</div></div></section>';
+
+    if (pertama) {
+      h += '<section style="padding-top:0"><div class="kolom"><div class="hiasan"></div><h2>Menuju hari bahagia</h2>';
+      h += '<div class="hitung" id="hitung" aria-live="polite"></div>';
+      h += '<div class="acara">';
+      acara.forEach(function (a) {
+        h += '<div class="kartu"><h3>' + esc(a.nama) + '</h3>';
+        h += '<p><b>' + esc(tgl(a.mulai)) + '</b><br>' + esc(jam(a.mulai)) + (a.selesai ? ' – ' + esc(jam(a.selesai)) : '') + ' WITA</p>';
+        h += '<p><b>' + esc(a.tempat) + '</b><br><span class="redup">' + esc(a.alamat) + '</span></p>';
+        h += '<div class="aksi">';
+        if (a.peta) h += '<a class="btn btn-aksen" href="' + esc(a.peta) + '" target="_blank" rel="noopener">Buka peta</a>';
+        h += '<a class="btn btn-garis" href="' + esc(gcal(a, d.judul)) + '" target="_blank" rel="noopener">Simpan ke kalender</a>';
+        h += '</div></div>';
+      });
+      h += '</div></div></section>';
+    }
+
+    if (d.rsvp_wa) {
+      h += '<section style="padding-top:0"><div class="kolom"><div class="hiasan"></div><h2>Konfirmasi kehadiran</h2>';
+      h += '<p class="redup">Jawaban Anda dikirim langsung ke keluarga lewat WhatsApp.</p>';
+      h += '<form id="rsvp"><label>Nama<input name="nama" required value="' + esc(tamu) + '"></label>';
+      h += '<label>Kehadiran<select name="hadir"><option>Insyaallah hadir</option><option>Belum bisa hadir</option></select></label>';
+      h += '<label>Jumlah orang<select name="jumlah"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>';
+      h += '<label>Ucapan dan doa<textarea name="ucapan" placeholder="Tulis ucapan untuk kedua mempelai"></textarea></label>';
+      h += '<button class="btn btn-aksen" type="submit">Kirim lewat WhatsApp</button></form></div></section>';
+    }
+
+    if (d.amplop && d.amplop.length) {
+      h += '<section style="padding-top:0"><div class="kolom"><div class="hiasan"></div><h2>Tanda kasih</h2>';
+      h += '<p class="redup">Doa restu Anda sudah sangat berarti. Bagi yang ingin memberi tanda kasih, dapat melalui:</p><div class="acara">';
+      d.amplop.forEach(function (r) {
+        h += '<div class="kartu rekening"><div><small class="redup">' + esc(r.bank) + ' · a.n. ' + esc(r.atas_nama) + '</small><br><b>' + esc(r.nomor) + '</b></div>';
+        h += '<button class="btn btn-garis salin" type="button" data-nomor="' + esc(String(r.nomor).replace(/\s/g, "")) + '">Salin</button></div>';
+      });
+      h += '</div></div></section>';
+    }
+
+    h += '<section style="padding-top:0"><div class="kolom"><div class="hiasan"></div><p>' + esc(d.penutup || "") + '</p>';
+    h += '<p style="font:italic 500 34px/1.2 var(--serif);color:var(--utama);margin-top:22px">' + esc(d.judul) + '</p></div></section>';
+    h += '</main>';
+    h += '<footer class="kaki">Undangan digital oleh <a href="/">Meseang Digital Products</a></footer>';
+    if (d.contoh) h += '<div class="pita-contoh">Ini contoh undangan. <a href="/#kategori">Pesan undangan Anda</a></div>';
+    akar.innerHTML = h;
+
+    document.getElementById("buka").addEventListener("click", function () {
+      document.getElementById("sampul").classList.add("terbuka");
+      document.body.classList.remove("terkunci");
+    });
+
+    if (pertama) {
+      var el = document.getElementById("hitung");
+      var target = new Date(pertama.mulai).getTime();
+      var putar = function () {
+        var s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+        var bagian = [[Math.floor(s / 86400), "hari"], [Math.floor(s % 86400 / 3600), "jam"], [Math.floor(s % 3600 / 60), "menit"], [s % 60, "detik"]];
+        el.innerHTML = s ? bagian.map(function (b) { return "<div><b>" + b[0] + "</b><small>" + b[1] + "</small></div>"; }).join("") : '<p class="redup">Acara telah berlangsung. Terima kasih atas doa restunya.</p>';
+      };
+      putar(); setInterval(putar, 1000);
+    }
+
+    var f = document.getElementById("rsvp");
+    if (f) f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = new FormData(f);
+      var pesan = "Konfirmasi undangan " + d.judul + "\nNama: " + v.get("nama") + "\nKehadiran: " + v.get("hadir") + "\nJumlah: " + v.get("jumlah") + " orang" + (v.get("ucapan") ? "\nUcapan: " + v.get("ucapan") : "");
+      window.open("https://wa.me/" + d.rsvp_wa + "?text=" + encodeURIComponent(pesan), "_blank", "noopener");
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll(".salin"), function (b) {
+      b.addEventListener("click", function () {
+        var jadi = function () { b.textContent = "Tersalin"; setTimeout(function () { b.textContent = "Salin"; }, 1800); };
+        if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.nomor).then(jadi, function () {});
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

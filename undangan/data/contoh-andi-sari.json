@@ -1,0 +1,38 @@
+{
+  "contoh": true,
+  "jenis": "Pernikahan",
+  "judul": "Andi & Sari",
+  "pembuka": "Dengan memohon rahmat dan ridha Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan pernikahan putra-putri kami.",
+  "kutipan": {
+    "teks": "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.",
+    "sumber": "QS. Ar-Rum: 21"
+  },
+  "mempelai": [
+    { "nama": "Andi Pratama", "panggilan": "Andi", "keterangan": "Putra pertama dari Bapak Hasan & Ibu Rahma" },
+    { "nama": "Sari Lestari", "panggilan": "Sari", "keterangan": "Putri kedua dari Bapak Yusuf & Ibu Nur" }
+  ],
+  "acara": [
+    {
+      "nama": "Akad Nikah",
+      "mulai": "2027-02-14T08:00:00+08:00",
+      "selesai": "2027-02-14T10:00:00+08:00",
+      "tempat": "Masjid Contoh",
+      "alamat": "Jl. Contoh No. 1, Kota Gorontalo",
+      "peta": "https://maps.google.com/?q=Kota+Gorontalo"
+    },
+    {
+      "nama": "Resepsi",
+      "mulai": "2027-02-14T11:00:00+08:00",
+      "selesai": "2027-02-14T14:00:00+08:00",
+      "tempat": "Gedung Contoh",
+      "alamat": "Jl. Contoh No. 2, Kota Gorontalo",
+      "peta": "https://maps.google.com/?q=Kota+Gorontalo"
+    }
+  ],
+  "rsvp_wa": "6281246473002",
+  "amplop": [
+    { "bank": "Bank Contoh", "nomor": "0000 1111 2222", "atas_nama": "Andi Pratama" }
+  ],
+  "penutup": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.",
+  "warna": { "utama": "#4F6B57", "aksen": "#C9A45C", "latar": "#F7F3EC" }
+}
