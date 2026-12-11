@@ -77,7 +77,7 @@
   var wa = el("a", "btn btn-wa", "Pesan lewat WhatsApp"); wa.rel = "noopener";
   wa.href = "https://wa.me/" + window.WA_MESEANG + "?text=" + encodeURIComponent("Halo Olpivandrey, saya ingin memesan " + p.nama + ".");
   aksi.appendChild(wa);
-  if (p.demo) { var d = el("a", "btn btn-garis", "Coba demo"); d.href = p.demo; d.target = "_blank"; d.rel = "noopener"; aksi.appendChild(d); }
+  if (p.demo) { var d = el("a", "btn btn-garis", p.labelDemo || "Coba demo"); d.href = p.demo; d.target = "_blank"; d.rel = "noopener"; aksi.appendChild(d); }
   teks.appendChild(aksi);
 
   grid.appendChild(galeri); grid.appendChild(teks); isi.appendChild(grid);

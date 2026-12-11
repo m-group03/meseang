@@ -69,7 +69,7 @@
   <section class="bagian" id="produk" style="padding-top:0">
     <div class="wrap">
       <div class="kepala-bagian">
-        <h2>Sudah bisa dipakai sekarang.</h2>
+        <h2>Sudah bisa dipesan sekarang.</h2>
         <p class="sub">Setiap produk punya halaman sendiri berisi tampilan, harga, dan cara mencobanya.</p>
       </div>
       <div class="daftar-produk" id="daftar-produk"></div>
@@ -145,7 +145,8 @@
   window.PRODUK.forEach(function (p) {
     var url = p.halaman || ("/produk.html?p=" + encodeURIComponent(p.slug));
     var kartu = el("article", "produk");
-    var foto = el("a", "produk-foto"); foto.href = url; foto.setAttribute("aria-label", "Lihat " + p.nama);
+    var kat = window.KATEGORI.filter(function (k) { return k.id === p.kategori; })[0];
+    var foto = el("a", "produk-foto"); foto.href = url; if (kat) foto.style.background = kat.warna; foto.setAttribute("aria-label", "Lihat " + p.nama);
     var img = el("img"); img.src = p.gambar[0]; img.alt = "Tampilan " + p.nama; img.width = 1366; img.height = 860; img.loading = "lazy";
     foto.appendChild(img);
     var teks = el("div");
@@ -157,7 +158,7 @@
     var lihat = el("a", "btn btn-isi", "Lihat " + p.nama); lihat.href = url;
     var w = el("a", "btn btn-wa", "Tanya lewat WhatsApp"); w.href = wa("Halo Olpivandrey, saya tertarik dengan " + p.nama + ". Boleh minta informasinya?"); w.rel = "noopener";
     aksi.appendChild(lihat); aksi.appendChild(w); teks.appendChild(aksi);
-    if (p.demo) { var d = el("a", "tautan-kecil", "Coba demonya tanpa mendaftar"); d.href = p.demo; d.target = "_blank"; d.rel = "noopener"; teks.appendChild(d); }
+    if (p.demo) { var d = el("a", "tautan-kecil", p.labelDemo || "Coba demonya tanpa mendaftar"); d.href = p.demo; d.target = "_blank"; d.rel = "noopener"; teks.appendChild(d); }
     kartu.appendChild(foto); kartu.appendChild(teks); wadah.appendChild(kartu);
   });
   document.getElementById("tahun").textContent = new Date().getFullYear();
