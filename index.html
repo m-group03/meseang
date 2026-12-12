@@ -160,7 +160,7 @@
     aksi.appendChild(lihat); aksi.appendChild(w); teks.appendChild(aksi);
     if (p.pilihan && p.pilihan.length) {
       var pl = el("p", "tautan-kecil"); pl.appendChild(document.createTextNode("Lihat contoh: "));
-      p.pilihan.forEach(function (t, i) { if (i) pl.appendChild(document.createTextNode(" · ")); var a = el("a", "", t.nama); a.href = t.contoh; a.target = "_blank"; a.rel = "noopener"; pl.appendChild(a); });
+      p.pilihan.forEach(function (t, i) { if (i) pl.appendChild(document.createTextNode(" · ")); var c = [].concat(t.contoh)[0]; var a = el("a", "", t.nama.replace(/^Desain /, "")); a.href = c.url || c; a.target = "_blank"; a.rel = "noopener"; pl.appendChild(a); });
       teks.appendChild(pl);
     } else if (p.demo) { var d = el("a", "tautan-kecil", p.labelDemo || "Coba demonya tanpa mendaftar"); d.href = p.demo; d.target = "_blank"; d.rel = "noopener"; teks.appendChild(d); }
     kartu.appendChild(foto); kartu.appendChild(teks); wadah.appendChild(kartu);

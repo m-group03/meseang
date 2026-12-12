@@ -127,6 +127,56 @@ textarea{min-height:96px;resize:vertical}
 .kosong{min-height:100vh;display:grid;place-items:center;text-align:center;padding:30px}
 .muncul{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .muncul.tampak{opacity:1;transform:none}
+
+/* ===== Desain "penuh": foto pelanggan memenuhi layar, teks di atas gradien ===== */
+.gaya-penuh .sampul{display:block;padding:0;background:#111}
+.gaya-penuh .sampul .latar{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gaya-penuh .sampul::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 42%,color-mix(in srgb,var(--utama) 55%,#000) 78%,color-mix(in srgb,var(--utama) 40%,#000) 100%)}
+.gaya-penuh .sampul .isi{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 24px max(36px,env(safe-area-inset-bottom));text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.gaya-penuh .sampul .jenis{position:absolute;z-index:1;top:max(28px,env(safe-area-inset-top));left:0;right:0;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.gaya-penuh .sampul .tamu{background:rgba(255,255,255,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.gaya-penuh .pasangan{gap:18px}
+.gaya-penuh .dan{display:none}
+.gaya-penuh .mempelai{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;color:#fff;text-align:left;box-shadow:0 30px 50px -34px rgba(0,0,0,.6)}
+.gaya-penuh .mempelai img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gaya-penuh .mempelai::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,color-mix(in srgb,var(--utama) 70%,#000) 100%)}
+.gaya-penuh .mempelai .teks{position:absolute;z-index:1;left:22px;right:22px;bottom:20px}
+.gaya-penuh .mempelai b{color:#fff}
+.gaya-penuh .mempelai small{color:rgba(255,255,255,.85)}
+.pita-foto{position:relative;min-height:70vh;display:grid;align-items:end;color:#fff;overflow:hidden}
+.pita-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pita-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 20%,color-mix(in srgb,var(--utama) 65%,#000) 100%)}
+.pita-foto .kolom{position:relative;z-index:1;padding:0 0 48px;text-align:center}
+.pita-foto .kutipan{color:#fff;margin:0}
+.pita-foto .kutipan cite{color:rgba(255,255,255,.8)}
+
+/* ===== Desain "editorial": foto persegi di atas, nama besar rata kiri ===== */
+.gaya-editorial .sampul{display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:stretch;padding:0;text-align:left;color:var(--tinta);background:var(--latar)}
+.gaya-editorial .sampul .foto{position:relative;margin:18px 18px 0;overflow:hidden;border-radius:4px;min-height:0}
+.gaya-editorial .sampul .foto img{width:100%;height:100%;object-fit:cover}
+.gaya-editorial .sampul .isi{padding:22px 26px max(28px,env(safe-area-inset-bottom))}
+.gaya-editorial .sampul .jenis{color:var(--aksen);font-weight:700;letter-spacing:.02em;opacity:1}
+.gaya-editorial .sampul h1{font-style:normal;font-weight:600;font-size:clamp(46px,13vw,80px);line-height:.95;color:var(--utama)}
+.gaya-editorial .sampul h1 .amp{display:block;font-style:italic;color:var(--aksen);font-size:.7em;line-height:1.1}
+.gaya-editorial .sampul .baris{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}
+.gaya-editorial .sampul .tanggal{margin:0;opacity:1;color:var(--redup);font-weight:600}
+.gaya-editorial .sampul .tamu{margin:0;padding:0 0 0 16px;border:0;border-left:2px solid var(--aksen);border-radius:0;background:none;text-align:left;max-width:none}
+.gaya-editorial .sampul .tamu b{color:var(--utama)}
+.gaya-editorial .sampul .btn{margin-top:20px}
+.gaya-editorial section{text-align:left}
+.gaya-editorial .hiasan{justify-content:flex-start}
+.gaya-editorial .hiasan::before{display:none}
+.gaya-editorial .hiasan::after{width:72px}
+.gaya-editorial .pasangan{grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.gaya-editorial .dan{display:none}
+.gaya-editorial .mempelai .bingkai{aspect-ratio:3/4;border-radius:4px;overflow:hidden;margin-bottom:14px;background:#ddd}
+.gaya-editorial .mempelai .bingkai img{width:100%;height:100%;object-fit:cover}
+.gaya-editorial .mempelai b{font-style:normal;font-size:clamp(30px,8vw,40px)}
+.gaya-editorial .mempelai small{font-size:14px}
+.gaya-editorial .hitung,.gaya-editorial .kartu .aksi{justify-content:flex-start}
+.gaya-editorial .kartu{border-top:0;border-left:4px solid var(--aksen);border-radius:6px}
+.gaya-editorial .rekening{text-align:left}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sampul{transition:none}.muncul{opacity:1;transform:none;transition:none}.musik.putar svg{animation:none}}
 </style>
 </head>
@@ -197,35 +247,57 @@ textarea{min-height:96px;resize:vertical}
     if (w.aksen) root.setProperty("--aksen", w.aksen);
     if (w.latar) root.setProperty("--latar", w.latar);
     var tema = TEMA[d.tema] || TEMA.umum;
+    var gaya = ["penuh", "editorial"].indexOf(d.gaya) >= 0 ? d.gaya : "lengkung";
+    document.body.classList.add("gaya-" + gaya);
+    var fotoPita = d.foto_pita || (d.galeri && d.galeri[0]) || d.foto_sampul;
     document.title = d.judul + " · Undangan " + (d.jenis || "");
     var acara = d.acara || [];
     var pertama = acara[0];
 
     var h = "";
     // Sampul
-    h += '<div class="sampul" id="sampul"><div>';
-    if (d.foto_sampul) h += '<div class="lengkung"><img src="' + esc(d.foto_sampul) + '" alt="Foto ' + esc(d.judul) + '"></div>';
-    h += '<div class="jenis">Undangan ' + esc(d.jenis || "") + '</div>';
-    h += '<h1>' + esc(d.judul) + '</h1>';
-    if (pertama) h += '<div class="tanggal">' + esc(tgl(pertama.mulai)) + '</div>';
-    if (tamu) h += '<div class="tamu"><small>Kepada Yth. Bapak/Ibu/Saudara/i</small><b>' + esc(tamu) + '</b></div>';
-    h += '<button class="btn btn-aksen" id="buka" type="button">Buka undangan</button>';
-    h += '</div></div>';
+    var blokTamu = tamu ? '<div class="tamu"><small>Kepada Yth. Bapak/Ibu/Saudara/i</small><b>' + esc(tamu) + '</b></div>' : '';
+    var blokTanggal = pertama ? '<div class="tanggal">' + esc(tgl(pertama.mulai)) + '</div>' : '';
+    var tombolBuka = '<button class="btn btn-aksen" id="buka" type="button">Buka undangan</button>';
+    if (gaya === "penuh") {
+      h += '<div class="sampul" id="sampul">';
+      if (d.foto_sampul) h += '<img class="latar" src="' + esc(d.foto_sampul) + '" alt="Foto ' + esc(d.judul) + '">';
+      h += '<div class="jenis">Undangan ' + esc(d.jenis || "") + '</div>';
+      h += '<div class="isi"><h1>' + esc(d.judul) + '</h1>' + blokTanggal + blokTamu + tombolBuka + '</div></div>';
+    } else if (gaya === "editorial") {
+      var nama = (d.mempelai || []).map(function (m) { return esc(m.panggilan || m.nama); });
+      var judulEd = nama.length === 2 ? nama[0] + '<span class="amp">&amp;</span>' + nama[1] : esc(d.judul);
+      h += '<div class="sampul" id="sampul">';
+      h += '<div class="foto">' + (d.foto_sampul ? '<img src="' + esc(d.foto_sampul) + '" alt="Foto ' + esc(d.judul) + '">' : '') + '</div>';
+      h += '<div class="isi"><div class="jenis">Undangan ' + esc(d.jenis || "") + '</div><h1>' + judulEd + '</h1>';
+      h += '<div class="baris">' + blokTanggal + blokTamu + '</div>' + tombolBuka + '</div></div>';
+    } else {
+      h += '<div class="sampul" id="sampul"><div>';
+      if (d.foto_sampul) h += '<div class="lengkung"><img src="' + esc(d.foto_sampul) + '" alt="Foto ' + esc(d.judul) + '"></div>';
+      h += '<div class="jenis">Undangan ' + esc(d.jenis || "") + '</div>';
+      h += '<h1>' + esc(d.judul) + '</h1>' + blokTanggal + blokTamu + tombolBuka + '</div></div>';
+    }
 
     h += '<main>';
     // Pembuka dan mempelai
     h += '<section class="muncul"><div class="kolom">' + HIASAN;
     if (tema.salam) h += '<p class="salam">' + esc(tema.salam) + '</p>';
-    if (d.kutipan) h += '<p class="kutipan">“' + esc(d.kutipan.teks) + '”<cite>' + esc(d.kutipan.sumber || "") + '</cite></p>';
+    var blokKutipan = d.kutipan ? '<p class="kutipan">“' + esc(d.kutipan.teks) + '”<cite>' + esc(d.kutipan.sumber || "") + '</cite></p>' : '';
+    if (gaya !== "penuh") h += blokKutipan;
     h += '<p class="redup" style="margin-top:24px">' + esc(d.pembuka || "") + '</p>';
     h += '<div class="pasangan">';
     (d.mempelai || []).forEach(function (m, i) {
       if (i) h += '<div class="dan">&amp;</div>';
-      h += '<div class="mempelai">';
-      if (m.foto) h += '<div class="lengkung"><img src="' + esc(m.foto) + '" alt="Foto ' + esc(m.nama) + '" loading="lazy"></div>';
-      h += '<b>' + esc(m.panggilan || m.nama) + '</b><span>' + esc(m.nama) + '</span><small>' + esc(m.keterangan || "") + '</small></div>';
+      var img = m.foto ? '<img src="' + esc(m.foto) + '" alt="Foto ' + esc(m.nama) + '" loading="lazy">' : '';
+      var teks = '<b>' + esc(m.panggilan || m.nama) + '</b><span>' + esc(m.nama) + '</span><small>' + esc(m.keterangan || "") + '</small>';
+      if (gaya === "penuh") h += '<div class="mempelai">' + img + '<div class="teks">' + teks + '</div></div>';
+      else if (gaya === "editorial") h += '<div class="mempelai">' + (img ? '<div class="bingkai">' + img + '</div>' : '') + teks + '</div>';
+      else h += '<div class="mempelai">' + (img ? '<div class="lengkung">' + img + '</div>' : '') + teks + '</div>';
     });
     h += '</div></div></section>';
+    if (gaya === "penuh" && (blokKutipan || fotoPita)) {
+      h += '<div class="pita-foto">' + (fotoPita ? '<img src="' + esc(fotoPita) + '" alt="" loading="lazy">' : '') + '<div class="kolom">' + blokKutipan + '</div></div>';
+    }
 
     // Hitung mundur dan acara
     if (pertama) {

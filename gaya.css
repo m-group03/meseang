@@ -156,6 +156,9 @@ a{color:inherit}
 .tema{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;padding:18px;background:var(--putih);border-radius:24px;box-shadow:0 30px 60px -44px rgba(15,42,36,.5)}
 .tema-foto{border-radius:999px 999px 14px 14px;overflow:hidden;aspect-ratio:4/5;border:3px solid var(--tema,#4F6B57)}
 .tema-foto img{width:100%;height:100%;object-fit:cover}
+.tema-foto.penuh{position:relative;border:0;border-radius:16px}
+.tema-foto.penuh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--tema) 85%,#000))}
+.tema-foto.persegi{border-radius:4px}
 .tema h3{margin:0;font:800 22px/1.15 var(--display);letter-spacing:-.02em;color:var(--tema,#13261F)}
 .tema p{margin:6px 0 0;font-size:15px;color:var(--tinta-2)}
 .tema .aksi{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}

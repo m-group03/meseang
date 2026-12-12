@@ -20,7 +20,9 @@ Website etalase produk digital + undangan digital. Situs statis (tanpa build), d
 2. **Data:** salin `undangan/data/contoh-andi-sari.json` (tema Islam) atau `contoh-daniel-grace.json` (tema Kristen) menjadi `undangan/data/<slug>.json`.
    `<slug>` huruf kecil, angka, tanda hubung (mis. `rudi-ayu`).
 3. Ganti isinya:
+   - `gaya` (desain): `lengkung` (bawaan, foto dalam bingkai melengkung), `penuh` (foto memenuhi layar dengan gradien di bawah teks), atau `editorial` (foto persegi di atas, nama besar rata kiri). Contoh: `contoh-rizky-nadia` (penuh), `contoh-kevin-angel` (editorial).
    - `tema`: `islam`, `kristen`, atau `umum` (mengatur salam dan pilihan kehadiran).
+   - Desain `penuh`: pakai foto sampul tegak (portrait) beresolusi baik; `foto_pita` (opsional) untuk foto lebar di belakang ayat, bila kosong memakai foto galeri pertama.
    - `foto_sampul`, `mempelai[].foto`, `galeri[]`: alamat foto, mis. `/undangan/foto/rudi-ayu/sampul.jpg`. Hapus bila tidak ada.
    - `acara[]`: tanggal ISO dengan zona waktu WITA, mis. `2027-02-14T08:00:00+08:00`.
    - `kisah[]`: bab kisah cinta (boleh dihapus). `amplop[]`: rekening (boleh dihapus).

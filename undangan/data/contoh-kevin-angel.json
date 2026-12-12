@@ -1,0 +1,83 @@
+{
+  "contoh": true,
+  "gaya": "editorial",
+  "tema": "kristen",
+  "jenis": "Pernikahan",
+  "judul": "Kevin & Angel",
+  "foto_sampul": "/undangan/foto/contoh-kevin-angel/sampul.svg",
+  "pembuka": "Dengan penuh sukacita dan atas kasih karunia Tuhan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam pemberkatan nikah kami.",
+  "kutipan": {
+    "teks": "Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.",
+    "sumber": "Matius 19:6"
+  },
+  "mempelai": [
+    {
+      "nama": "Kevin Wijaya",
+      "panggilan": "Kevin",
+      "keterangan": "Putra dari Bapak Robert & Ibu Lidia",
+      "foto": "/undangan/foto/contoh-kevin-angel/pria.svg"
+    },
+    {
+      "nama": "Angel Kristina",
+      "panggilan": "Angel",
+      "keterangan": "Putri dari Bapak Samuel & Ibu Debora",
+      "foto": "/undangan/foto/contoh-kevin-angel/wanita.svg"
+    }
+  ],
+  "acara": [
+    {
+      "nama": "Pemberkatan Nikah",
+      "mulai": "2027-05-22T10:00:00+08:00",
+      "selesai": "2027-05-22T12:00:00+08:00",
+      "tempat": "Gereja Contoh",
+      "alamat": "Jl. Contoh No. 3, Kota Gorontalo",
+      "peta": "https://maps.google.com/?q=Kota+Gorontalo"
+    },
+    {
+      "nama": "Resepsi",
+      "mulai": "2027-05-22T18:00:00+08:00",
+      "selesai": "2027-05-22T21:00:00+08:00",
+      "tempat": "Gedung Contoh",
+      "alamat": "Jl. Contoh No. 4, Kota Gorontalo",
+      "peta": "https://maps.google.com/?q=Kota+Gorontalo"
+    }
+  ],
+  "kisah": [
+    {
+      "judul": "Pertama bertemu",
+      "waktu": "2019",
+      "teks": "Kami bertemu di sebuah kelas bahasa Inggris dan sering mengerjakan tugas bersama."
+    },
+    {
+      "judul": "Mulai berpacaran",
+      "waktu": "2022",
+      "teks": "Pertemanan yang hangat perlahan tumbuh menjadi komitmen untuk berjalan bersama."
+    },
+    {
+      "judul": "Lamaran",
+      "waktu": "2026",
+      "teks": "Kevin melamar Angel di hadapan kedua keluarga, ditutup dengan doa bersama."
+    }
+  ],
+  "galeri": [
+    "/undangan/foto/contoh-kevin-angel/galeri-1.svg",
+    "/undangan/foto/contoh-kevin-angel/galeri-2.svg",
+    "/undangan/foto/contoh-kevin-angel/galeri-3.svg",
+    "/undangan/foto/contoh-kevin-angel/galeri-4.svg",
+    "/undangan/foto/contoh-kevin-angel/galeri-5.svg"
+  ],
+  "amplop": [
+    {
+      "bank": "Bank Contoh",
+      "nomor": "9999 0000 1111",
+      "atas_nama": "Kevin Wijaya"
+    }
+  ],
+  "penutup": "Kehadiran dan doa Bapak/Ibu/Saudara/i merupakan berkat dan kebahagiaan bagi kami.",
+  "musik": "/undangan/musik/lembut.mp3",
+  "warna": {
+    "utama": "#2F2A26",
+    "aksen": "#A7825A",
+    "latar": "#F6F1EA"
+  }
+}
