@@ -1,7 +1,7 @@
 # Meseang Digital Products
 
-Website etalase produk digital + undangan digital. Situs statis (tanpa build), di-host di **Cloudflare Pages** (proyek `meseang`, otomatis terpasang dari `main`).
-Aturan alamat ada di `_redirects` dan `_headers`. (`netlify.toml` sisa hosting lama di Netlify, boleh dihapus.)
+Website etalase produk digital + undangan digital. Situs statis (tanpa build), di-host di **Vercel** (otomatis terpasang dari `main`).
+Aturan alamat ada di `vercel.json`. (`netlify.toml` sisa hosting lama di Netlify, boleh dihapus.)
 
 ## Struktur
 | Path | Isi |
@@ -13,7 +13,7 @@ Aturan alamat ada di `_redirects` dan `_headers`. (`netlify.toml` sisa hosting l
 | `undangan/data/<slug>.json` | Data satu undangan. |
 | `undangan/foto/<slug>/` | Foto pasangan dan galeri. |
 | `undangan/musik/` | Musik latar bebas royalti. |
-| `_redirects`, `_headers` | Aturan `/undangan/<slug>` → templat undangan (Cloudflare Pages). |
+| `vercel.json` | Aturan `/undangan/<slug>` → templat undangan (Vercel). |
 
 ## Membuat undangan baru
 1. **Foto:** unggah foto pasangan ke folder `undangan/foto/<slug>/` (di GitHub: buka folder → *Add file* → *Upload files*).
@@ -30,8 +30,8 @@ Aturan alamat ada di `_redirects` dan `_headers`. (`netlify.toml` sisa hosting l
    - `musik`: `/undangan/musik/lembut.mp3` (musik bebas royalti bawaan) atau file MP3 lain yang boleh dipakai. Hapus bila tanpa musik.
    - `warna`: `utama`, `aksen`, `latar`.
 4. Hapus baris `"contoh": true`.
-5. Commit ke `main` → Cloudflare Pages memasang otomatis → bagikan
-   `https://meseang.pages.dev/undangan/<slug>?untuk=Nama+Tamu` (`?to=` juga bisa).
+5. Commit ke `main` → Vercel memasang otomatis → bagikan
+   `https://<alamat-vercel>/undangan/<slug>?untuk=Nama+Tamu` (`?to=` juga bisa).
 
 ## Buku tamu (Supabase)
 Ucapan dan konfirmasi kehadiran disimpan di Supabase proyek **Meseang** (`wqulchqfsdgltdvrowlh`):
@@ -45,7 +45,7 @@ Ucapan dan konfirmasi kehadiran disimpan di Supabase proyek **Meseang** (`wqulch
 ```
 python3 -m http.server 8000
 ```
-Buka `http://localhost:8000/undangan/?u=contoh-andi-sari&untuk=Pak+Rahmat` (di komputer pakai `?u=` karena aturan `_redirects` tidak berlaku).
+Buka `http://localhost:8000/undangan/?u=contoh-andi-sari&untuk=Pak+Rahmat` (di komputer pakai `?u=` karena aturan `vercel.json` tidak berlaku).
 
 ## Pembayaran
 Sementara lewat WhatsApp 0812-4647-3002.

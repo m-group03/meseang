@@ -1,3 +1,0 @@
-# Cloudflare Pages: satu templat untuk semua undangan.
-# /undangan/<slug> memakai undangan/index.html; data dibaca dari undangan/data/<slug>.json.
-/undangan/:slug  /undangan/  200
