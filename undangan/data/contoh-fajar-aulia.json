@@ -1,0 +1,83 @@
+{
+  "contoh": true,
+  "gaya": "editorial",
+  "tema": "islam",
+  "jenis": "Pernikahan",
+  "judul": "Fajar & Aulia",
+  "foto_sampul": "/undangan/foto/contoh-fajar-aulia/sampul.svg",
+  "pembuka": "Dengan memohon rahmat dan ridha Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan pernikahan putra-putri kami.",
+  "kutipan": {
+    "teks": "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.",
+    "sumber": "QS. Ar-Rum: 21"
+  },
+  "mempelai": [
+    {
+      "nama": "Fajar Hidayat",
+      "panggilan": "Fajar",
+      "keterangan": "Putra pertama dari Bapak Rahman & Ibu Siti",
+      "foto": "/undangan/foto/contoh-fajar-aulia/pria.svg"
+    },
+    {
+      "nama": "Aulia Rahmawati",
+      "panggilan": "Aulia",
+      "keterangan": "Putri ketiga dari Bapak Anwar & Ibu Zahra",
+      "foto": "/undangan/foto/contoh-fajar-aulia/wanita.svg"
+    }
+  ],
+  "acara": [
+    {
+      "nama": "Akad Nikah",
+      "mulai": "2027-07-03T08:00:00+08:00",
+      "selesai": "2027-07-03T10:00:00+08:00",
+      "tempat": "Masjid Contoh",
+      "alamat": "Jl. Contoh No. 1, Kota Gorontalo",
+      "peta": "https://maps.google.com/?q=Kota+Gorontalo"
+    },
+    {
+      "nama": "Resepsi",
+      "mulai": "2027-07-03T11:00:00+08:00",
+      "selesai": "2027-07-03T14:00:00+08:00",
+      "tempat": "Gedung Contoh",
+      "alamat": "Jl. Contoh No. 2, Kota Gorontalo",
+      "peta": "https://maps.google.com/?q=Kota+Gorontalo"
+    }
+  ],
+  "kisah": [
+    {
+      "judul": "Awal bertemu",
+      "waktu": "2021",
+      "teks": "Kami pertama kali bertemu di sebuah kajian pemuda."
+    },
+    {
+      "judul": "Saling mengenal",
+      "waktu": "2024",
+      "teks": "Melalui perantara keluarga, kami mulai saling mengenal dengan baik."
+    },
+    {
+      "judul": "Lamaran",
+      "waktu": "2026",
+      "teks": "Keluarga Fajar datang melamar, disambut hangat keluarga Aulia."
+    }
+  ],
+  "galeri": [
+    "/undangan/foto/contoh-fajar-aulia/galeri-1.svg",
+    "/undangan/foto/contoh-fajar-aulia/galeri-2.svg",
+    "/undangan/foto/contoh-fajar-aulia/galeri-3.svg",
+    "/undangan/foto/contoh-fajar-aulia/galeri-4.svg",
+    "/undangan/foto/contoh-fajar-aulia/galeri-5.svg"
+  ],
+  "amplop": [
+    {
+      "bank": "Bank Contoh",
+      "nomor": "5555 6666 7777",
+      "atas_nama": "Fajar Hidayat"
+    }
+  ],
+  "penutup": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.",
+  "musik": "/undangan/musik/lembut.mp3",
+  "warna": {
+    "utama": "#3E4A2E",
+    "aksen": "#A88B4F",
+    "latar": "#F7F5EC"
+  }
+}

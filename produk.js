@@ -55,9 +55,9 @@ window.PRODUK = [
       { nama: "Desain Lengkung", ket: "Foto pasangan dalam bingkai melengkung di tengah sampul. Lembut dan klasik.", gambar: "/undangan/foto/contoh-andi-sari/sampul.svg", warna: "#4F6B57",
         contoh: [{ label: "Contoh Islami", url: "/undangan/contoh-andi-sari?untuk=Tamu+Undangan" }, { label: "Contoh Kristiani", url: "/undangan/contoh-daniel-grace?untuk=Tamu+Undangan" }] },
       { nama: "Desain Foto Penuh", ket: "Foto pasangan memenuhi layar, teks di atas gradien agar tetap jelas dibaca.", gambar: "/undangan/foto/contoh-rizky-nadia/sampul.svg", bentuk: "penuh", warna: "#6E3B4A",
-        contoh: [{ label: "Lihat contoh", url: "/undangan/contoh-rizky-nadia?untuk=Tamu+Undangan" }] },
+        contoh: [{ label: "Contoh Islami", url: "/undangan/contoh-rizky-nadia?untuk=Tamu+Undangan" }, { label: "Contoh Kristiani", url: "/undangan/contoh-jonathan-kezia?untuk=Tamu+Undangan" }] },
       { nama: "Desain Editorial", ket: "Foto persegi di atas, nama besar rata kiri seperti sampul majalah.", gambar: "/undangan/foto/contoh-kevin-angel/sampul.svg", bentuk: "persegi", warna: "#2F2A26",
-        contoh: [{ label: "Lihat contoh", url: "/undangan/contoh-kevin-angel?untuk=Tamu+Undangan" }] }
+        contoh: [{ label: "Contoh Islami", url: "/undangan/contoh-fajar-aulia?untuk=Tamu+Undangan" }, { label: "Contoh Kristiani", url: "/undangan/contoh-kevin-angel?untuk=Tamu+Undangan" }] }
     ]
   }
 ];
