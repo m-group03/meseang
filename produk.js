@@ -30,18 +30,19 @@ window.PRODUK = [
     kategori: "undangan",
     nama: "Undangan Pernikahan",
     jenis: "Undangan digital",
-    ringkas: "Undangan digital yang dibagikan lewat WhatsApp. Nama tamu tampil di sampul, ada hitung mundur, peta lokasi, simpan ke kalender, konfirmasi kehadiran, dan tanda kasih.",
+    ringkas: "Undangan digital dengan foto pasangan, nama tamu di sampul, kisah cinta, galeri, musik, peta lokasi, dan buku tamu yang ucapannya tampil langsung.",
     deskripsi: [
       "Undangan pernikahan digital yang dibagikan lewat tautan WhatsApp. Setiap tamu menerima tautan dengan namanya sendiri, jadi sampul langsung menyapa \"Kepada Yth.\" sesuai nama tamu.",
       "Warna bisa disesuaikan dengan tema acara. Data dan foto Anda kirim lewat WhatsApp, undangan siap dibagikan setelah Anda setujui."
     ],
     isi: [
-      "Sampul dengan nama tamu",
-      "Profil kedua mempelai dan orang tua",
-      "Hitung mundur ke hari acara",
-      "Akad dan resepsi: waktu, tempat, tombol peta, simpan ke kalender",
-      "Konfirmasi kehadiran dan ucapan, terkirim ke WhatsApp keluarga",
-      "Tanda kasih dengan tombol salin nomor rekening (opsional)"
+      "Sampul dengan foto pasangan dan nama tamu",
+      "Foto dan profil kedua mempelai",
+      "Tema Islam, Kristen, atau umum",
+      "Hitung mundur, waktu dan tempat acara, tombol peta, simpan ke kalender",
+      "Kisah cinta dan galeri foto",
+      "Buku tamu: ucapan dan jumlah tamu hadir tampil langsung di undangan",
+      "Musik latar dan tanda kasih dengan tombol salin rekening (opsional)"
     ],
     harga: "Harga sesuai paket, tanyakan lewat WhatsApp",
     gambar: ["/gambar/undangan-contoh.webp"],

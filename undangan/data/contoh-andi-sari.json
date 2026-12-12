@@ -1,15 +1,27 @@
 {
   "contoh": true,
+  "tema": "islam",
   "jenis": "Pernikahan",
   "judul": "Andi & Sari",
+  "foto_sampul": "/undangan/foto/contoh-andi-sari/sampul.svg",
   "pembuka": "Dengan memohon rahmat dan ridha Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan pernikahan putra-putri kami.",
   "kutipan": {
     "teks": "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.",
     "sumber": "QS. Ar-Rum: 21"
   },
   "mempelai": [
-    { "nama": "Andi Pratama", "panggilan": "Andi", "keterangan": "Putra pertama dari Bapak Hasan & Ibu Rahma" },
-    { "nama": "Sari Lestari", "panggilan": "Sari", "keterangan": "Putri kedua dari Bapak Yusuf & Ibu Nur" }
+    {
+      "nama": "Andi Pratama",
+      "panggilan": "Andi",
+      "keterangan": "Putra pertama dari Bapak Hasan & Ibu Rahma",
+      "foto": "/undangan/foto/contoh-andi-sari/pria.svg"
+    },
+    {
+      "nama": "Sari Lestari",
+      "panggilan": "Sari",
+      "keterangan": "Putri kedua dari Bapak Yusuf & Ibu Nur",
+      "foto": "/undangan/foto/contoh-andi-sari/wanita.svg"
+    }
   ],
   "acara": [
     {
@@ -29,10 +41,42 @@
       "peta": "https://maps.google.com/?q=Kota+Gorontalo"
     }
   ],
-  "rsvp_wa": "6281246473002",
+  "kisah": [
+    {
+      "judul": "Awal bertemu",
+      "waktu": "2021",
+      "teks": "Kami pertama kali bertemu sebagai rekan kerja di sebuah kegiatan sosial di Gorontalo."
+    },
+    {
+      "judul": "Saling mengenal",
+      "waktu": "2023",
+      "teks": "Obrolan singkat sepulang kerja berubah menjadi kebiasaan, sampai kami yakin untuk melangkah lebih jauh."
+    },
+    {
+      "judul": "Lamaran",
+      "waktu": "2026",
+      "teks": "Dengan restu kedua keluarga, lamaran dilangsungkan sederhana di rumah keluarga mempelai wanita."
+    }
+  ],
+  "galeri": [
+    "/undangan/foto/contoh-andi-sari/galeri-1.svg",
+    "/undangan/foto/contoh-andi-sari/galeri-2.svg",
+    "/undangan/foto/contoh-andi-sari/galeri-3.svg",
+    "/undangan/foto/contoh-andi-sari/galeri-4.svg",
+    "/undangan/foto/contoh-andi-sari/galeri-5.svg"
+  ],
   "amplop": [
-    { "bank": "Bank Contoh", "nomor": "0000 1111 2222", "atas_nama": "Andi Pratama" }
+    {
+      "bank": "Bank Contoh",
+      "nomor": "0000 1111 2222",
+      "atas_nama": "Andi Pratama"
+    }
   ],
   "penutup": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.",
-  "warna": { "utama": "#4F6B57", "aksen": "#C9A45C", "latar": "#F7F3EC" }
+  "musik": "/undangan/musik/lembut.mp3",
+  "warna": {
+    "utama": "#4F6B57",
+    "aksen": "#C9A45C",
+    "latar": "#F7F3EC"
+  }
 }
