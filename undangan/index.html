@@ -129,11 +129,19 @@ textarea{min-height:96px;resize:vertical}
 .muncul.tampak{opacity:1;transform:none}
 
 /* ===== Desain "penuh": foto pelanggan memenuhi layar, teks di atas gradien ===== */
-.gaya-penuh .sampul{display:block;padding:0;background:#111}
-.gaya-penuh .sampul .latar{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.gaya-penuh .sampul::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 42%,color-mix(in srgb,var(--utama) 55%,#000) 78%,color-mix(in srgb,var(--utama) 40%,#000) 100%)}
-.gaya-penuh .sampul .isi{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 24px max(36px,env(safe-area-inset-bottom));text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+/* Foto mengisi bagian atas layar; teks berada di bawahnya di atas gradien, jadi wajah tidak tertutup. */
+.gaya-penuh .sampul{display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden;background:color-mix(in srgb,var(--utama) 40%,#000)}
+/* Foto diteruskan ke bawah teks; posisinya dikunci dari atas sehingga wajah tetap di area foto. */
+.gaya-penuh .sampul .foto-latar{position:relative;flex:1 1 auto;min-height:46vh}
+.gaya-penuh .sampul .latar{position:absolute;top:0;left:0;width:100%;height:calc(100% + 340px);object-fit:cover;object-position:var(--posisi-foto,50% 30%)}
+.gaya-penuh .sampul .foto-latar::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,0) 22%)}
+.gaya-penuh .sampul .isi{position:relative;z-index:1;flex:0 0 auto;margin-top:-56px;padding:56px 24px max(32px,env(safe-area-inset-bottom));text-align:center;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0,color-mix(in srgb,color-mix(in srgb,var(--utama) 40%,#000) 72%,transparent) 56px,color-mix(in srgb,color-mix(in srgb,var(--utama) 40%,#000) 86%,transparent) 100%);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.gaya-penuh .sampul h1{font-size:clamp(44px,12vw,80px)}
+.gaya-penuh .sampul .tamu{margin-top:18px}
+.gaya-penuh .sampul .btn{margin-top:18px}
 .gaya-penuh .sampul .jenis{position:absolute;z-index:1;top:max(28px,env(safe-area-inset-top));left:0;right:0;text-shadow:0 1px 10px rgba(0,0,0,.4)}
 .gaya-penuh .sampul .tamu{background:rgba(255,255,255,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .gaya-penuh .pasangan{gap:18px}
@@ -261,7 +269,8 @@ textarea{min-height:96px;resize:vertical}
     var tombolBuka = '<button class="btn btn-aksen" id="buka" type="button">Buka undangan</button>';
     if (gaya === "penuh") {
       h += '<div class="sampul" id="sampul">';
-      if (d.foto_sampul) h += '<img class="latar" src="' + esc(d.foto_sampul) + '" alt="Foto ' + esc(d.judul) + '">';
+      h += '<div class="foto-latar">' + (d.foto_sampul ? '<img class="latar" src="' + esc(d.foto_sampul) + '" alt="Foto ' + esc(d.judul) + '"' +
+        (d.posisi_foto ? ' style="--posisi-foto:' + esc(d.posisi_foto) + '"' : '') + '>' : '') + '</div>';
       h += '<div class="jenis">Undangan ' + esc(d.jenis || "") + '</div>';
       h += '<div class="isi"><h1>' + esc(d.judul) + '</h1>' + blokTanggal + blokTamu + tombolBuka + '</div></div>';
     } else if (gaya === "editorial") {
