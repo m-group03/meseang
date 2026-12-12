@@ -158,7 +158,11 @@
     var lihat = el("a", "btn btn-isi", "Lihat " + p.nama); lihat.href = url;
     var w = el("a", "btn btn-wa", "Tanya lewat WhatsApp"); w.href = wa("Halo Olpivandrey, saya tertarik dengan " + p.nama + ". Boleh minta informasinya?"); w.rel = "noopener";
     aksi.appendChild(lihat); aksi.appendChild(w); teks.appendChild(aksi);
-    if (p.demo) { var d = el("a", "tautan-kecil", p.labelDemo || "Coba demonya tanpa mendaftar"); d.href = p.demo; d.target = "_blank"; d.rel = "noopener"; teks.appendChild(d); }
+    if (p.pilihan && p.pilihan.length) {
+      var pl = el("p", "tautan-kecil"); pl.appendChild(document.createTextNode("Lihat contoh: "));
+      p.pilihan.forEach(function (t, i) { if (i) pl.appendChild(document.createTextNode(" · ")); var a = el("a", "", t.nama); a.href = t.contoh; a.target = "_blank"; a.rel = "noopener"; pl.appendChild(a); });
+      teks.appendChild(pl);
+    } else if (p.demo) { var d = el("a", "tautan-kecil", p.labelDemo || "Coba demonya tanpa mendaftar"); d.href = p.demo; d.target = "_blank"; d.rel = "noopener"; teks.appendChild(d); }
     kartu.appendChild(foto); kartu.appendChild(teks); wadah.appendChild(kartu);
   });
   document.getElementById("tahun").textContent = new Date().getFullYear();
