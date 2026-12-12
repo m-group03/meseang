@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kedai Senja · Contoh Template Landing Produk</title>
+<meta name="description" content="Contoh template website landing produk untuk UMKM minuman. Dibuat oleh Olpivandrey.">
+<meta name="theme-color" content="#7A4A2A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--latar:#7A4A2A;--latar-2:#4A2A16;--aksen:#F2C14E;--teks:#fff;
+  --besar:"Anton",Impact,"Arial Narrow",sans-serif;--isi:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:400 16px/1.55 var(--isi);color:var(--teks);background:var(--latar);overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+
+.panggung{position:relative;height:100%;min-height:560px;overflow:hidden;
+  background:radial-gradient(70% 70% at 50% 45%,var(--latar) 0%,var(--latar-2) 100%);transition:background .7s ease}
+
+/* Navigasi */
+.nav{position:absolute;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:16px;padding:20px clamp(18px,4vw,48px)}
+.logo{font:400 24px/1 var(--besar);letter-spacing:.02em;text-decoration:none}
+.menu{margin:0 auto;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.menu a{padding:7px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;opacity:.85}
+.menu a.aktif{background:#fff;color:var(--latar-2);opacity:1}
+.keranjang{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.16);display:grid;place-items:center;cursor:pointer}
+.keranjang svg{width:20px;height:20px}
+@media (max-width:720px){.menu{display:none}.nav{justify-content:space-between}}
+
+/* Kata raksasa di belakang produk */
+.kata{position:absolute;left:50%;top:50%;z-index:1;margin:0;transform:translate(-50%,-56%);
+  font:400 clamp(110px,24vw,340px)/.85 var(--besar);letter-spacing:-.01em;white-space:nowrap;color:#fff;text-transform:uppercase;
+  text-shadow:0 20px 60px rgba(0,0,0,.18);pointer-events:none}
+.kata span{display:inline-block}
+
+/* Produk dan bahan melayang */
+.produk{position:absolute;left:50%;top:50%;z-index:3;width:clamp(150px,22vw,280px);transform:translate(-50%,-50%) rotate(-8deg);filter:drop-shadow(0 40px 40px rgba(0,0,0,.35))}
+.produk svg{display:block;width:100%;height:auto}
+.bahan{position:absolute;z-index:2;width:clamp(44px,6vw,90px);pointer-events:none;filter:drop-shadow(0 16px 18px rgba(0,0,0,.25))}
+.bahan.depan{z-index:4}
+.bahan svg{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:no-preference){
+  .bahan{animation:melayang 6s ease-in-out infinite}
+  .bahan:nth-child(2n){animation-duration:7.5s;animation-delay:-2s}
+  .bahan:nth-child(3n){animation-duration:9s;animation-delay:-4s}
+  @keyframes melayang{50%{transform:translateY(-14px) rotate(8deg)}}
+}
+
+/* Pergantian */
+.keluar .kata span,.keluar .produk,.keluar .bahan{opacity:0}
+.keluar .kata span{transform:translateY(40px)}
+.keluar .produk{transform:translate(-50%,-38%) rotate(6deg) scale(.9)}
+.kata span,.produk,.bahan{transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+
+/* Info bawah */
+.info{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(20px,5vh,48px);z-index:6;max-width:300px}
+.info small{display:block;font-size:13px;font-weight:700;opacity:.8}
+.info h1{margin:4px 0 0;font:800 28px/1.1 var(--isi)}
+.info p{margin:8px 0 0;font-size:14px;opacity:.85}
+.info .btn{margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:var(--latar-2);font-weight:800;text-decoration:none;cursor:pointer}
+.harga{position:absolute;left:50%;bottom:clamp(20px,5vh,48px);z-index:6;transform:translateX(-50%);font:800 26px/1 var(--isi)}
+.kendali{position:absolute;right:clamp(18px,4vw,48px);bottom:clamp(20px,5vh,48px);z-index:6;display:grid;justify-items:end;gap:12px}
+.panah{display:flex;gap:8px}
+.panah button{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:transparent;cursor:pointer;display:grid;place-items:center}
+.panah svg{width:18px;height:18px}
+.kecil{display:flex;gap:8px}
+.kecil button{width:52px;height:52px;padding:6px;border-radius:14px;border:2px solid transparent;background:rgba(255,255,255,.16);cursor:pointer}
+.kecil button[aria-current="true"]{border-color:#fff;background:rgba(255,255,255,.28)}
+.kecil svg{width:100%;height:100%}
+@media (max-width:720px){
+  .info{right:18px;max-width:none;bottom:96px}
+  .info p{display:none}
+  .harga{left:auto;right:18px;transform:none;bottom:150px;font-size:22px}
+  .kendali{left:18px;right:18px;grid-auto-flow:column;justify-content:space-between;align-items:center}
+  .produk{top:44%}
+  .kata{top:44%}
+}
+.pita{position:fixed;left:50%;top:76px;z-index:20;transform:translateX(-50%);background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:7px 14px;border-radius:999px;font-size:13px;white-space:nowrap}
+.pita a{color:var(--aksen);font-weight:800}
+@media (prefers-reduced-motion:reduce){.panggung{transition:none}.kata span,.produk,.bahan{transition:none}}
+</style>
+</head>
+<body>
+<main class="panggung" id="panggung" aria-roledescription="carousel" aria-label="Produk Kedai Senja">
+  <nav class="nav">
+    <a class="logo" href="#">KEDAI SENJA</a>
+    <div class="menu"><a class="aktif" href="#">Menu</a><a href="#">Tentang</a><a href="#">Lokasi</a><a href="#">Kontak</a></div>
+    <button class="keranjang" type="button" aria-label="Keranjang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></button>
+  </nav>
+  <h2 class="kata" id="kata" aria-hidden="true"></h2>
+  <div id="lapisan-bahan"></div>
+  <div class="produk" id="produk" role="img"></div>
+  <div class="info" aria-live="polite">
+    <small id="jenis"></small>
+    <h1 id="nama"></h1>
+    <p id="ket"></p>
+    <a class="btn" id="pesan" href="#" rel="noopener">Pesan sekarang</a>
+  </div>
+  <div class="harga" id="harga"></div>
+  <div class="kendali">
+    <div class="panah">
+      <button type="button" id="sebelum" aria-label="Produk sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="berikut" aria-label="Produk berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="kecil" id="kecil" role="tablist" aria-label="Pilih produk"></div>
+  </div>
+</main>
+<div class="pita">Contoh template. <a href="/produk.html?p=template-landing-produk">Pesan template ini</a></div>
+
+<script>
+(function () {
+  // Ganti data di bawah untuk usaha Anda: nama, warna, harga, dan bahan yang melayang.
+  var WA = "6281246473002";
+  var PRODUK = [
+    { kata: "KOPI", jenis: "Kopi susu", nama: "Kopi Gula Aren", ket: "Espresso, susu segar, dan gula aren asli. Manis legit, tidak bikin enek.", harga: "Rp18.000",
+      latar: "#8A5A36", latar2: "#3E2414", kaleng: "#3B2416", pita: "#E7B97A", bahan: "biji" },
+    { kata: "MATCHA", jenis: "Teh hijau", nama: "Matcha Latte", ket: "Matcha Jepang dikocok dengan susu, lembut dan segar diminum dingin.", harga: "Rp22.000",
+      latar: "#6E9A57", latar2: "#2C4A24", kaleng: "#E9F2DF", pita: "#5B8A45", bahan: "daun" },
+    { kata: "MANGGA", jenis: "Jus buah", nama: "Mango Yakult", ket: "Mangga harum manis diblender dengan yakult. Asam segar untuk siang hari.", harga: "Rp20.000",
+      latar: "#F0A12A", latar2: "#B35E07", kaleng: "#FFF4DD", pita: "#F08A12", bahan: "mangga" }
+  ];
+
+  var BAHAN = {
+    biji: '<svg viewBox="0 0 60 80"><ellipse cx="30" cy="40" rx="24" ry="34" fill="#4A2A16"/><path d="M30 8c-10 14 10 30 0 64" stroke="#2A160A" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+    daun: '<svg viewBox="0 0 80 80"><path d="M10 70C10 30 40 8 72 8c0 34-24 62-62 62z" fill="#7DB35F"/><path d="M14 66C30 46 48 30 66 14" stroke="#4E7F38" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+    mangga: '<svg viewBox="0 0 80 80"><path d="M14 46C14 22 36 8 56 12c14 3 18 18 12 32-8 20-30 30-44 22-6-4-10-10-10-20z" fill="#FFB52E"/><path d="M22 48c4-14 14-24 30-28" stroke="#FFD27A" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#F08A12"><rect x="26" y="34" width="8" height="8" rx="2"/><rect x="38" y="30" width="8" height="8" rx="2"/><rect x="34" y="44" width="8" height="8" rx="2"/></g></svg>'
+  };
+  // Posisi bahan melayang (persen layar); "depan" berada di depan produk.
+  var POSISI = [
+    { x: 14, y: 22, s: 1, r: -20 }, { x: 78, y: 18, s: 1.2, r: 30 }, { x: 70, y: 66, s: .8, r: 10, depan: true },
+    { x: 22, y: 62, s: 1.3, r: 50 }, { x: 88, y: 44, s: .7, r: -40 }, { x: 36, y: 14, s: .6, r: 15, depan: true }
+  ];
+
+  function kaleng(p) {
+    return '<svg viewBox="0 0 200 360" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><linearGradient id="kilap-' + p.kata + '" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".25" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>' +
+      '<rect x="40" y="0" width="18" height="70" rx="6" fill="#fff" transform="rotate(12 49 35)"/>' +
+      '<ellipse cx="100" cy="40" rx="78" ry="16" fill="#C9CDD2"/>' +
+      '<path d="M22 40h156v280a78 16 0 0 1-156 0z" fill="' + p.kaleng + '"/>' +
+      '<rect x="22" y="130" width="156" height="120" fill="' + p.pita + '"/>' +
+      '<text x="100" y="186" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="34" fill="#fff" letter-spacing="1">' + p.kata + '</text>' +
+      '<text x="100" y="218" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="13" fill="#fff" opacity=".9">KEDAI SENJA</text>' +
+      '<rect x="40" y="270" width="48" height="26" rx="4" fill="#fff" opacity=".9"/><g fill="#222"><rect x="44" y="274" width="2" height="18"/><rect x="49" y="274" width="3" height="18"/><rect x="55" y="274" width="1.5" height="18"/><rect x="59" y="274" width="3" height="18"/><rect x="65" y="274" width="2" height="18"/><rect x="70" y="274" width="4" height="18"/><rect x="77" y="274" width="2" height="18"/><rect x="81" y="274" width="3" height="18"/></g>' +
+      '<path d="M22 40h156v280a78 16 0 0 1-156 0z" fill="url(#kilap-' + p.kata + ')"/>' +
+      '<ellipse cx="100" cy="40" rx="78" ry="16" fill="none" stroke="#9DA3AA" stroke-width="3"/>' +
+      '</svg>';
+  }
+
+  var el = function (id) { return document.getElementById(id); };
+  var panggung = el("panggung"), indeks = 0, sibuk = false;
+
+  PRODUK.forEach(function (p, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-label", p.nama);
+    b.innerHTML = kaleng(p);
+    b.addEventListener("click", function () { ke(i); });
+    el("kecil").appendChild(b);
+  });
+
+  function isi(p) {
+    document.documentElement.style.setProperty("--latar", p.latar);
+    document.documentElement.style.setProperty("--latar-2", p.latar2);
+    document.querySelector('meta[name="theme-color"]').content = p.latar2;
+    el("kata").innerHTML = "<span>" + p.kata + "</span>";
+    el("produk").innerHTML = kaleng(p);
+    el("produk").setAttribute("aria-label", "Kaleng " + p.nama);
+    el("jenis").textContent = p.jenis; el("nama").textContent = p.nama; el("ket").textContent = p.ket; el("harga").textContent = p.harga;
+    el("pesan").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Halo, saya mau pesan " + p.nama + ".");
+    el("lapisan-bahan").innerHTML = POSISI.map(function (q) {
+      return '<div class="bahan' + (q.depan ? ' depan' : '') + '" style="left:' + q.x + '%;top:' + q.y + '%;transform:rotate(' + q.r + 'deg) scale(' + q.s + ')">' + BAHAN[p.bahan] + '</div>';
+    }).join("");
+    Array.prototype.forEach.call(el("kecil").children, function (b, i) { b.setAttribute("aria-current", i === indeks ? "true" : "false"); });
+  }
+
+  var lambat = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function ke(i) {
+    var t = (i + PRODUK.length) % PRODUK.length;
+    if (sibuk || t === indeks) return;
+    indeks = t;
+    if (lambat) { isi(PRODUK[indeks]); return; }
+    sibuk = true; panggung.classList.add("keluar");
+    setTimeout(function () {
+      isi(PRODUK[indeks]);
+      requestAnimationFrame(function () { panggung.classList.remove("keluar"); sibuk = false; });
+    }, 380);
+  }
+  el("sebelum").addEventListener("click", function () { ke(indeks - 1); });
+  el("berikut").addEventListener("click", function () { ke(indeks + 1); });
+  document.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") ke(indeks + 1); if (e.key === "ArrowLeft") ke(indeks - 1); });
+  var x0 = null;
+  panggung.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  panggung.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) ke(indeks + (dx < 0 ? 1 : -1)); x0 = null; });
+
+  isi(PRODUK[0]);
+})();
+</script>
+</body>
+</html>
