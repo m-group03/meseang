@@ -1,0 +1,83 @@
+{
+  "contoh": true,
+  "gaya": "penuh",
+  "tema": "islam",
+  "jenis": "Pernikahan",
+  "judul": "Rizky & Nadia",
+  "foto_sampul": "/undangan/foto/contoh-rizky-nadia/sampul.svg",
+  "pembuka": "Dengan memohon rahmat dan ridha Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan pernikahan putra-putri kami.",
+  "kutipan": {
+    "teks": "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.",
+    "sumber": "QS. Ar-Rum: 21"
+  },
+  "mempelai": [
+    {
+      "nama": "Rizky Ramadhan",
+      "panggilan": "Rizky",
+      "keterangan": "Putra kedua dari Bapak Hamid & Ibu Fatimah",
+      "foto": "/undangan/foto/contoh-rizky-nadia/pria.svg"
+    },
+    {
+      "nama": "Nadia Putri",
+      "panggilan": "Nadia",
+      "keterangan": "Putri pertama dari Bapak Ismail & Ibu Aisyah",
+      "foto": "/undangan/foto/contoh-rizky-nadia/wanita.svg"
+    }
+  ],
+  "acara": [
+    {
+      "nama": "Akad Nikah",
+      "mulai": "2027-04-10T08:00:00+08:00",
+      "selesai": "2027-04-10T10:00:00+08:00",
+      "tempat": "Masjid Contoh",
+      "alamat": "Jl. Contoh No. 1, Kota Gorontalo",
+      "peta": "https://maps.google.com/?q=Kota+Gorontalo"
+    },
+    {
+      "nama": "Resepsi",
+      "mulai": "2027-04-10T11:00:00+08:00",
+      "selesai": "2027-04-10T14:00:00+08:00",
+      "tempat": "Gedung Contoh",
+      "alamat": "Jl. Contoh No. 2, Kota Gorontalo",
+      "peta": "https://maps.google.com/?q=Kota+Gorontalo"
+    }
+  ],
+  "kisah": [
+    {
+      "judul": "Awal bertemu",
+      "waktu": "2020",
+      "teks": "Kami dipertemukan saat sama-sama menjadi panitia kegiatan kampus."
+    },
+    {
+      "judul": "Saling mengenal",
+      "waktu": "2023",
+      "teks": "Dari diskusi kecil hingga perjalanan bersama keluarga, kami semakin yakin satu sama lain."
+    },
+    {
+      "judul": "Lamaran",
+      "waktu": "2026",
+      "teks": "Keluarga Rizky datang melamar dengan penuh kehangatan dan doa."
+    }
+  ],
+  "galeri": [
+    "/undangan/foto/contoh-rizky-nadia/galeri-1.svg",
+    "/undangan/foto/contoh-rizky-nadia/galeri-2.svg",
+    "/undangan/foto/contoh-rizky-nadia/galeri-3.svg",
+    "/undangan/foto/contoh-rizky-nadia/galeri-4.svg",
+    "/undangan/foto/contoh-rizky-nadia/galeri-5.svg"
+  ],
+  "amplop": [
+    {
+      "bank": "Bank Contoh",
+      "nomor": "6666 7777 8888",
+      "atas_nama": "Nadia Putri"
+    }
+  ],
+  "penutup": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.",
+  "musik": "/undangan/musik/lembut.mp3",
+  "warna": {
+    "utama": "#6E3B4A",
+    "aksen": "#D9A56B",
+    "latar": "#FBF4F1"
+  }
+}

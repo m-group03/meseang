@@ -38,7 +38,7 @@ window.PRODUK = [
     isi: [
       "Sampul dengan foto pasangan dan nama tamu",
       "Foto dan profil kedua mempelai",
-      "Pilihan tema Islami atau Kristiani (atau umum)",
+      "Tiga pilihan desain, masing-masing bisa tema Islami atau Kristiani",
       "Hitung mundur, waktu dan tempat acara, tombol peta, simpan ke kalender",
       "Kisah cinta dan galeri foto",
       "Buku tamu: ucapan dan jumlah tamu hadir tampil langsung di undangan",
@@ -49,10 +49,15 @@ window.PRODUK = [
     halaman: "",
     demo: "/undangan/contoh-andi-sari?untuk=Tamu+Undangan",
     labelDemo: "Lihat contoh undangan",
-    // Pilihan tema: tampil sebagai kartu di halaman produk, masing-masing dengan contoh dan tombol pesan.
+    // Pilihan desain: tampil sebagai kartu di halaman produk, masing-masing dengan contoh dan tombol pesan.
+    // Setiap desain bisa memakai tema Islami atau Kristiani.
     pilihan: [
-      { nama: "Tema Islami", ket: "Salam pembuka, ayat Al-Qur'an, akad nikah dan resepsi.", gambar: "/undangan/foto/contoh-andi-sari/sampul.svg", warna: "#4F6B57", contoh: "/undangan/contoh-andi-sari?untuk=Tamu+Undangan" },
-      { nama: "Tema Kristiani", ket: "Salam kasih, ayat Alkitab, pemberkatan nikah dan resepsi.", gambar: "/undangan/foto/contoh-daniel-grace/sampul.svg", warna: "#3E4E66", contoh: "/undangan/contoh-daniel-grace?untuk=Tamu+Undangan" }
+      { nama: "Desain Lengkung", ket: "Foto pasangan dalam bingkai melengkung di tengah sampul. Lembut dan klasik.", gambar: "/undangan/foto/contoh-andi-sari/sampul.svg", warna: "#4F6B57",
+        contoh: [{ label: "Contoh Islami", url: "/undangan/contoh-andi-sari?untuk=Tamu+Undangan" }, { label: "Contoh Kristiani", url: "/undangan/contoh-daniel-grace?untuk=Tamu+Undangan" }] },
+      { nama: "Desain Foto Penuh", ket: "Foto pasangan memenuhi layar, teks di atas gradien agar tetap jelas dibaca.", gambar: "/undangan/foto/contoh-rizky-nadia/sampul.svg", bentuk: "penuh", warna: "#6E3B4A",
+        contoh: [{ label: "Lihat contoh", url: "/undangan/contoh-rizky-nadia?untuk=Tamu+Undangan" }] },
+      { nama: "Desain Editorial", ket: "Foto persegi di atas, nama besar rata kiri seperti sampul majalah.", gambar: "/undangan/foto/contoh-kevin-angel/sampul.svg", bentuk: "persegi", warna: "#2F2A26",
+        contoh: [{ label: "Lihat contoh", url: "/undangan/contoh-kevin-angel?untuk=Tamu+Undangan" }] }
     ]
   }
 ];

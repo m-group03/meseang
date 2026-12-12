@@ -77,7 +77,7 @@
   var wa = el("a", "btn btn-wa", "Pesan lewat WhatsApp"); wa.rel = "noopener";
   wa.href = "https://wa.me/" + window.WA_MESEANG + "?text=" + encodeURIComponent("Halo Olpivandrey, saya ingin memesan " + p.nama + ".");
   aksi.appendChild(wa);
-  if (p.pilihan && p.pilihan.length) { var d0 = el("a", "btn btn-garis", "Pilih tema"); d0.href = "#pilihan"; aksi.appendChild(d0); }
+  if (p.pilihan && p.pilihan.length) { var d0 = el("a", "btn btn-garis", "Pilih desain"); d0.href = "#pilihan"; aksi.appendChild(d0); }
   else if (p.demo) { var d = el("a", "btn btn-garis", p.labelDemo || "Coba demo"); d.href = p.demo; d.target = "_blank"; d.rel = "noopener"; aksi.appendChild(d); }
   teks.appendChild(aksi);
 
@@ -86,20 +86,22 @@
   // Pilihan tema (mis. Islami / Kristiani), masing-masing dengan contoh dan tombol pesan
   if (p.pilihan && p.pilihan.length) {
     var bag = el("section", "pilihan-tema"); bag.id = "pilihan";
-    bag.appendChild(el("h2", "", "Pilih tema"));
-    bag.appendChild(el("p", "", "Buka contohnya dulu, lalu pesan tema yang Anda suka."));
+    bag.appendChild(el("h2", "", "Pilih desain"));
+    bag.appendChild(el("p", "", "Buka contohnya dulu, lalu pesan desain yang Anda suka. Semua desain bisa memakai tema Islami atau Kristiani."));
     var g = el("div", "tema-grid");
     p.pilihan.forEach(function (t) {
       var k = el("article", "tema"); k.style.setProperty("--tema", t.warna || "");
-      var f = el("div", "tema-foto"); var im = el("img"); im.src = t.gambar; im.alt = "Contoh " + t.nama; im.loading = "lazy"; f.appendChild(im);
+      var f = el("div", "tema-foto " + (t.bentuk || "")); var im = el("img"); im.src = t.gambar; im.alt = "Contoh " + t.nama; im.loading = "lazy"; f.appendChild(im);
       var tx = el("div");
       tx.appendChild(el("h3", "", t.nama));
       tx.appendChild(el("p", "", t.ket));
       var ak = el("div", "aksi");
-      var lc = el("a", "btn btn-garis", "Lihat contoh"); lc.href = t.contoh; lc.target = "_blank"; lc.rel = "noopener";
+      [].concat(t.contoh).forEach(function (c) {
+        var lc = el("a", "btn btn-garis", c.label || "Lihat contoh"); lc.href = c.url || c; lc.target = "_blank"; lc.rel = "noopener"; ak.appendChild(lc);
+      });
       var ps = el("a", "btn btn-wa", "Pesan"); ps.rel = "noopener";
       ps.href = "https://wa.me/" + window.WA_MESEANG + "?text=" + encodeURIComponent("Halo Olpivandrey, saya ingin memesan " + p.nama + " " + t.nama.toLowerCase() + ".");
-      ak.appendChild(lc); ak.appendChild(ps); tx.appendChild(ak);
+      ak.appendChild(ps); tx.appendChild(ak);
       k.appendChild(f); k.appendChild(tx); g.appendChild(k);
     });
     bag.appendChild(g); isi.appendChild(bag);
