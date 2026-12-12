@@ -134,7 +134,10 @@
     if (produkKat.length) { a.href = "#produk"; }
     else { a.href = wa("Halo Olpivandrey, saya tertarik dengan " + k.nama.toLowerCase() + ". Boleh minta informasinya?"); a.rel = "noopener"; }
     a.insertAdjacentHTML("beforeend", IKON[k.id] || "");
-    var st = el("span", "status" + (k.siap ? " siap" : ""), k.siap ? produkKat.length + " produk" : "Segera hadir");
+    // Produk yang punya pilihan desain dihitung per desain (mis. "3 desain"), selain itu per produk.
+    var nDesain = produkKat.reduce(function (n, p) { return n + (p.pilihan ? p.pilihan.length : 0); }, 0);
+    var label = nDesain ? nDesain + " desain" : produkKat.length + " produk";
+    var st = el("span", "status" + (k.siap ? " siap" : ""), k.siap ? label : "Segera hadir");
     a.appendChild(st);
     a.appendChild(el("h3", "", k.nama));
     a.appendChild(el("p", "", k.ket));
