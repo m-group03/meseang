@@ -82,6 +82,29 @@ window.PRODUK = [
     halaman: "",
     demo: "/template/landing-minuman/",
     labelDemo: "Lihat contoh: Kedai Senja"
+  },
+  {
+    slug: "template-landing-3d",
+    kategori: "website",
+    nama: "Landing 3D Interaktif",
+    jenis: "Template website",
+    ringkas: "Halaman pembuka dengan objek 3D yang bisa diputar, diperbesar, dan diganti warnanya oleh pengunjung. Cocok untuk merek teknologi, studio kreatif, dan peluncuran produk.",
+    deskripsi: [
+      "Website pembuka yang langsung memikat: objek 3D bercahaya di tengah layar, bisa digeser untuk diputar dan dicubit untuk diperbesar, lengkap dengan pilihan bentuk dan warna.",
+      "Dibuat dengan Three.js versi terbaru, tetap ringan di HP, dan otomatis berhenti beranimasi saat tidak dilihat agar hemat baterai. Nama merek, teks, warna, dan tombol WhatsApp disesuaikan untuk Anda."
+    ],
+    isi: [
+      "Objek 3D interaktif: putar dengan jari atau mouse, cubit atau gulir untuk zoom",
+      "Empat bentuk (torus, kristal, kubus, galaksi partikel) dan empat tema warna",
+      "Panel kontrol kaca, mode kerangka, tombol efek energi",
+      "Tampil rapi di HP dan komputer, hemat baterai",
+      "Tombol hubungi langsung ke WhatsApp"
+    ],
+    harga: "Harga sesuai paket, tanyakan lewat WhatsApp",
+    gambar: ["/gambar/layar-3d.webp"],
+    halaman: "",
+    demo: "/template/landing-3d/",
+    labelDemo: "Lihat contoh: Aetheria 3D"
   }
 ];
 
