@@ -1,6 +1,6 @@
-# Meseang Digital Products
+# Olpivandrey · Produk Digital
 
-Website etalase produk digital + undangan digital. Situs statis (tanpa build), di-host di **Vercel** (https://produk-digital.vercel.app, otomatis terpasang dari `main`).
+Website etalase produk digital + undangan digital. Situs statis (tanpa build), di-host di **Vercel** (https://olpivandrey.vercel.app, otomatis terpasang dari `main`).
 Aturan alamat ada di `vercel.json`. (`netlify.toml` sisa hosting lama di Netlify, boleh dihapus.)
 
 ## Struktur
@@ -31,7 +31,7 @@ Aturan alamat ada di `vercel.json`. (`netlify.toml` sisa hosting lama di Netlify
    - `warna`: `utama`, `aksen`, `latar`.
 4. Hapus baris `"contoh": true`.
 5. Commit ke `main` → Vercel memasang otomatis → bagikan
-   `https://produk-digital.vercel.app/undangan/<slug>?untuk=Nama+Tamu` (`?to=` juga bisa).
+   `https://olpivandrey.vercel.app/undangan/<slug>?untuk=Nama+Tamu` (`?to=` juga bisa).
 
 ## Buku tamu (Supabase)
 Ucapan dan konfirmasi kehadiran disimpan di Supabase proyek **Meseang** (`wqulchqfsdgltdvrowlh`):

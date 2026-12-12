@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Undangan · Meseang</title>
+<title>Undangan · Olpivandrey</title>
 <meta name="theme-color" content="#4F6B57">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -239,7 +239,7 @@ textarea{min-height:96px;resize:vertical}
 
   function tidakAda() {
     document.body.classList.remove("terkunci");
-    akar.innerHTML = '<div class="kosong"><div><h2>Undangan tidak ditemukan</h2><p class="redup">Periksa kembali tautan yang Anda terima.</p><a class="btn btn-garis" href="/">Ke Meseang Digital Products</a></div></div>';
+    akar.innerHTML = '<div class="kosong"><div><h2>Undangan tidak ditemukan</h2><p class="redup">Periksa kembali tautan yang Anda terima.</p><a class="btn btn-garis" href="/">Ke Olpivandrey · Produk Digital</a></div></div>';
   }
 
   if (!/^[a-z0-9-]+$/.test(slug)) return tidakAda();
@@ -367,7 +367,7 @@ textarea{min-height:96px;resize:vertical}
     h += '<section class="muncul"><div class="kolom">' + HIASAN + '<p>' + esc(d.penutup || "") + '</p>';
     h += '<p style="font:italic 500 38px/1.2 var(--serif);color:var(--utama);margin-top:22px">' + esc(d.judul) + '</p></div></section>';
     h += '</main>';
-    h += '<footer class="kaki">Undangan digital oleh <a href="/">Meseang Digital Products</a></footer>';
+    h += '<footer class="kaki">Undangan digital oleh <a href="/">Olpivandrey</a></footer>';
     if (d.musik) h += '<button class="musik" id="musik" type="button" aria-label="Putar musik" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg></button>';
     if (d.contoh) h += '<div class="pita-contoh">Ini contoh undangan. <a href="/produk.html?p=undangan-pernikahan">Pesan undangan Anda</a></div>';
     akar.innerHTML = h;
