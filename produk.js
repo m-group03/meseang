@@ -38,7 +38,7 @@ window.PRODUK = [
     isi: [
       "Sampul dengan foto pasangan dan nama tamu",
       "Foto dan profil kedua mempelai",
-      "Tema Islam, Kristen, atau umum",
+      "Pilihan tema Islami atau Kristiani (atau umum)",
       "Hitung mundur, waktu dan tempat acara, tombol peta, simpan ke kalender",
       "Kisah cinta dan galeri foto",
       "Buku tamu: ucapan dan jumlah tamu hadir tampil langsung di undangan",
@@ -48,6 +48,11 @@ window.PRODUK = [
     gambar: ["/gambar/undangan-contoh.webp"],
     halaman: "",
     demo: "/undangan/contoh-andi-sari?untuk=Tamu+Undangan",
-    labelDemo: "Lihat contoh undangan"
+    labelDemo: "Lihat contoh undangan",
+    // Pilihan tema: tampil sebagai kartu di halaman produk, masing-masing dengan contoh dan tombol pesan.
+    pilihan: [
+      { nama: "Tema Islami", ket: "Salam pembuka, ayat Al-Qur'an, akad nikah dan resepsi.", gambar: "/undangan/foto/contoh-andi-sari/sampul.svg", warna: "#4F6B57", contoh: "/undangan/contoh-andi-sari?untuk=Tamu+Undangan" },
+      { nama: "Tema Kristiani", ket: "Salam kasih, ayat Alkitab, pemberkatan nikah dan resepsi.", gambar: "/undangan/foto/contoh-daniel-grace/sampul.svg", warna: "#3E4E66", contoh: "/undangan/contoh-daniel-grace?untuk=Tamu+Undangan" }
+    ]
   }
 ];
