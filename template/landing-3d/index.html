@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aetheria 3D · Contoh Template Landing 3D Interaktif</title>
+<meta name="description" content="Contoh template website landing 3D interaktif (Three.js). Dibuat oleh Olpivandrey.">
+<meta name="theme-color" content="#030712">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+<style>
+:root{--a1:#22d3ee;--a2:#3b82f6;--a3:#6366f1;--latar:#030712;--teks:#e2e8f0;--redup:#94a3b8;
+  --display:"Space Grotesk",system-ui,sans-serif;--isi:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--latar);color:var(--teks);font:400 15px/1.6 var(--isi);-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px;border-radius:10px}
+
+#kanvas{position:fixed;inset:0;z-index:1;cursor:grab;touch-action:none}
+#kanvas:active{cursor:grabbing}
+.kaca{background:rgba(15,23,42,.45);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 32px rgba(0,0,0,.45)}
+
+/* Lapisan antarmuka: tidak menangkap sentuhan kecuali elemen interaktif */
+.ui{position:relative;z-index:10;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(14px,3vw,32px);pointer-events:none}
+.ui a,.ui button,.ui input,.ui .kaca{pointer-events:auto}
+.atas{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.merek{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:16px;font:700 15px/1 var(--display);letter-spacing:.06em}
+.merek i{width:10px;height:10px;border-radius:50%;background:var(--a1);box-shadow:0 0 12px var(--a1)}
+.merek span{background:linear-gradient(90deg,var(--a1),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.petunjuk{display:flex;gap:14px;padding:9px 16px;border-radius:16px;font-size:12.5px;color:#cbd5e1}
+.petunjuk b{color:var(--a1);font-weight:600}
+.ikon-btn{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.12)}
+.ikon-btn svg{width:20px;height:20px}
+@media (max-width:640px){.petunjuk{display:none}}
+
+.pahlawan{max-width:560px;transition:opacity .5s}
+.label{display:inline-block;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:500;color:#67e8f9}
+.pahlawan h1{margin:14px 0 0;font:700 clamp(36px,6vw,64px)/1.05 var(--display);letter-spacing:-.02em;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.pahlawan h1 span{display:block;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pahlawan p{margin:16px 0 0;max-width:46ch;color:#cbd5e1;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:14px;border:1px solid rgba(255,255,255,.14);font-weight:600;font-size:14px;text-decoration:none;color:inherit;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn svg{width:16px;height:16px}
+.btn-utama{border:0;color:#fff;background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 10px 30px -10px var(--a1)}
+.btn b{color:var(--a1)}
+
+.panel{width:100%;max-width:1040px;margin:0 auto;padding:clamp(14px,2.4vw,24px);border-radius:24px;display:grid;grid-template-columns:5fr 4fr 3fr;gap:20px;align-items:center;transition:opacity .5s,transform .5s}
+.panel h2{margin:0 0 10px;font-size:12.5px;font-weight:600;color:var(--redup)}
+.bentuk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bentuk button{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:transparent;font-size:13.5px;font-weight:500;text-align:left}
+.bentuk button[aria-pressed="true"]{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);box-shadow:0 0 15px -2px var(--a1)}
+.bentuk em{font-style:normal;color:var(--a1)}
+.tema{display:flex;gap:12px}
+.tema button{width:40px;height:40px;border-radius:50%;border:0;opacity:.7;transition:transform .15s,opacity .15s}
+.tema button[aria-pressed="true"]{opacity:1;outline:2px solid #fff;outline-offset:3px}
+.tema button:hover{transform:scale(1.1);opacity:1}
+.laju-atas{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.laju-atas h2{margin:0}
+.laju-atas output{font:500 12px/1 ui-monospace,monospace;color:var(--a1);padding:3px 8px;border-radius:6px;border:1px solid rgba(34,211,238,.3);background:rgba(8,51,68,.6)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:999px;background:rgba(255,255,255,.2)}
+input[type=range]::-moz-range-track{height:4px;border-radius:999px;background:rgba(255,255,255,.2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--a1);box-shadow:0 0 10px var(--a1)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--a1);box-shadow:0 0 10px var(--a1)}
+.skala{display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:4px}
+@media (max-width:860px){.panel{grid-template-columns:1fr;gap:14px}}
+@media (max-width:640px){
+  .pahlawan p{display:none}
+  .panel{padding:12px 14px;gap:10px}
+  .panel h2{margin-bottom:6px}
+  .bentuk{grid-template-columns:repeat(4,1fr);gap:6px}
+  .bentuk button{flex-direction:column;gap:2px;padding:8px 4px;font-size:11px;text-align:center;line-height:1.2}
+  .bentuk em{font-size:16px}
+  .tema button{width:34px;height:34px}
+  .panel > section:last-child{display:none}
+  .aksi .btn{min-height:42px;padding:0 14px;font-size:13px}
+}
+
+.sembunyi .pahlawan{opacity:0;pointer-events:none}
+.sembunyi .pahlawan *{pointer-events:none}
+.sembunyi .panel{opacity:0;transform:translateY(30px);pointer-events:none}
+.sembunyi .panel *{pointer-events:none}
+.cadangan{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 60% at 70% 50%,rgba(34,211,238,.25),transparent 70%),radial-gradient(50% 50% at 30% 40%,rgba(99,102,241,.25),transparent 70%)}
+.pita{position:fixed;left:50%;bottom:8px;z-index:20;transform:translateX(-50%);padding:6px 14px;border-radius:999px;font-size:12.5px;white-space:nowrap;background:rgba(0,0,0,.6)}
+.pita a{color:#facc15;font-weight:700}
+@media (max-width:860px){.pita{top:72px;bottom:auto}}
+</style>
+</head>
+<body>
+<div class="cadangan" aria-hidden="true"></div>
+<div id="kanvas" aria-label="Objek 3D interaktif. Geser untuk memutar, cubit atau gulir untuk memperbesar." role="img"></div>
+
+<div class="ui" id="ui">
+  <header class="atas">
+    <div class="merek kaca"><i aria-hidden="true"></i><span>AETHERIA 3D</span></div>
+    <div class="petunjuk kaca"><span><b>Geser</b> untuk memutar</span><span><b>Gulir / cubit</b> untuk zoom</span></div>
+    <button class="ikon-btn kaca" id="tombol-ui" type="button" aria-label="Sembunyikan kontrol" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 12C4 7.5 7.6 5 12 5s8 2.5 9.5 7c-1.5 4.5-5.1 7-9.5 7s-8-2.5-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+  </header>
+
+  <main class="pahlawan">
+    <span class="label kaca">✦ Pengalaman 3D langsung di browser</span>
+    <h1>Jelajahi <span>Dimensi 3D</span></h1>
+    <p>Tampilkan produk atau merek Anda dalam ruang tiga dimensi yang bisa diputar, diperbesar, dan diubah warnanya langsung oleh pengunjung.</p>
+    <div class="aksi">
+      <button class="btn btn-utama" id="tombol-denyut" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L4 14h7v7l9-11h-7z"/></svg>Ledakan energi</button>
+      <button class="btn kaca" id="tombol-kerangka" type="button" aria-pressed="false">Mode kerangka: <b id="status-kerangka">Mati</b></button>
+      <a class="btn kaca" href="https://wa.me/6281246473002?text=Halo%2C%20saya%20tertarik%20dengan%20website%203D." rel="noopener">Hubungi kami</a>
+    </div>
+  </main>
+
+  <footer class="panel kaca">
+    <section>
+      <h2>Pilih objek</h2>
+      <div class="bentuk" id="pilih-bentuk">
+        <button type="button" data-bentuk="torus" aria-pressed="true"><em>◎</em> Simpul torus</button>
+        <button type="button" data-bentuk="kristal" aria-pressed="false"><em>❖</em> Bola kristal</button>
+        <button type="button" data-bentuk="kubus" aria-pressed="false"><em>▣</em> Kubus siber</button>
+        <button type="button" data-bentuk="galaksi" aria-pressed="false"><em>✦</em> Galaksi partikel</button>
+      </div>
+    </section>
+    <section>
+      <h2>Warna dan cahaya</h2>
+      <div class="tema" id="pilih-tema">
+        <button type="button" data-tema="siber" aria-pressed="true" aria-label="Siber biru" style="background:linear-gradient(45deg,#06b6d4,#2563eb)"></button>
+        <button type="button" data-tema="nebula" aria-pressed="false" aria-label="Nebula ungu" style="background:linear-gradient(45deg,#d946ef,#7e22ce)"></button>
+        <button type="button" data-tema="zamrud" aria-pressed="false" aria-label="Zamrud" style="background:linear-gradient(45deg,#34d399,#0f766e)"></button>
+        <button type="button" data-tema="surya" aria-pressed="false" aria-label="Suar surya" style="background:linear-gradient(45deg,#fbbf24,#e11d48)"></button>
+      </div>
+    </section>
+    <section>
+      <div class="laju-atas"><h2><label for="laju">Kecepatan putar</label></h2><output id="nilai-laju" for="laju">1.0x</output></div>
+      <input type="range" id="laju" min="0" max="4" step="0.1" value="1">
+      <div class="skala"><span>Diam</span><span>Normal</span><span>Cepat</span></div>
+    </section>
+  </footer>
+</div>
+<div class="pita">Contoh template. <a href="/produk.html?p=template-landing-3d">Pesan template ini</a></div>
+
+<script type="module">
+import * as THREE from "three";
+
+// Warna tiap tema: ubah di sini untuk menyesuaikan merek.
+const TEMA = {
+  siber:  { utama: 0x06b6d4, kedua: 0x3b82f6, pijar: 0x0284c7, partikel: 0x38bdf8, kabut: 0x030712, css: ["#22d3ee", "#3b82f6", "#6366f1"] },
+  nebula: { utama: 0xd946ef, kedua: 0x8b5cf6, pijar: 0x9333ea, partikel: 0xe879f9, kabut: 0x090314, css: ["#e879f9", "#a855f7", "#ec4899"] },
+  zamrud: { utama: 0x10b981, kedua: 0x0d9488, pijar: 0x059669, partikel: 0x34d399, kabut: 0x02120c, css: ["#34d399", "#2dd4bf", "#06b6d4"] },
+  surya:  { utama: 0xf59e0b, kedua: 0xe11d48, pijar: 0xd97706, partikel: 0xfbbf24, kabut: 0x120604, css: ["#fbbf24", "#f97316", "#f43f5e"] }
+};
+
+const hemat = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const status = { bentuk: "torus", tema: "siber", laju: hemat ? 0.3 : 1, kerangka: false, denyut: 1 };
+const putarTarget = { x: 0.2, y: 0.3 }, putar = { x: 0.2, y: 0.3 }, paralaks = { x: 0, y: 0 };
+let zoomTarget = innerWidth < 640 ? 8 : 6.5, zoom = zoomTarget;
+
+const wadah = document.getElementById("kanvas");
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+} catch (e) {
+  wadah.setAttribute("aria-label", "Perangkat ini tidak mendukung tampilan 3D.");
+  throw e;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+wadah.appendChild(renderer.domElement);
+document.querySelector(".cadangan").remove();
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(TEMA.siber.kabut, 0.045);
+const kamera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);
+kamera.position.z = zoom;
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+// decay 0 = cahaya tidak meredup oleh jarak (tampilan seperti Three.js lama)
+const lampu1 = new THREE.PointLight(TEMA.siber.utama, 3, 25, 0); lampu1.position.set(4, 4, 4); scene.add(lampu1);
+const lampu2 = new THREE.PointLight(TEMA.siber.kedua, 3, 25, 0); lampu2.position.set(-4, -3, 3); scene.add(lampu2);
+
+function teksturPijar() {
+  const c = document.createElement("canvas"); c.width = c.height = 32;
+  const g = c.getContext("2d"), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.4, "rgba(255,255,255,.5)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
+  return new THREE.CanvasTexture(c);
+}
+const pijar = teksturPijar();
+
+// Bintang latar
+const bintang = (() => {
+  const n = innerWidth < 640 ? 800 : 1500, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const r = 8 + Math.random() * 25, t = Math.random() * Math.PI * 2, f = Math.acos(Math.random() * 2 - 1);
+    pos.set([r * Math.sin(f) * Math.cos(t), r * Math.sin(f) * Math.sin(t), r * Math.cos(f)], i * 3);
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const p = new THREE.Points(geo, new THREE.PointsMaterial({ size: .14, color: TEMA.siber.partikel, map: pijar, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false }));
+  scene.add(p); return p;
+})();
+
+let utama = null, pendamping = null;
+function buang(o) { if (!o) return; scene.remove(o); o.geometry.dispose(); o.material.dispose(); }
+
+function buatObjek(jenis) {
+  buang(utama); buang(pendamping); utama = pendamping = null;
+  const w = TEMA[status.tema];
+  const bahan = new THREE.MeshStandardMaterial({ color: w.utama, emissive: w.pijar, emissiveIntensity: .25, roughness: .2, metalness: .8, wireframe: status.kerangka });
+  if (jenis === "torus") {
+    utama = new THREE.Mesh(new THREE.TorusKnotGeometry(1.3, .42, 160, 24, 2, 3), bahan);
+    pendamping = new THREE.Mesh(new THREE.TorusGeometry(2.3, .02, 16, 100), new THREE.MeshBasicMaterial({ color: w.partikel, transparent: true, opacity: .4 }));
+    pendamping.rotation.x = Math.PI / 3;
+  } else if (jenis === "kristal") {
+    bahan.flatShading = true;
+    utama = new THREE.Mesh(new THREE.IcosahedronGeometry(1.75, 1), bahan);
+    pendamping = new THREE.Mesh(new THREE.OctahedronGeometry(.9, 0), new THREE.MeshBasicMaterial({ color: w.partikel, wireframe: true }));
+  } else if (jenis === "kubus") {
+    utama = new THREE.Mesh(new THREE.BoxGeometry(2.1, 2.1, 2.1, 4, 4, 4), bahan);
+    pendamping = new THREE.Mesh(new THREE.BoxGeometry(2.55, 2.55, 2.55), new THREE.MeshBasicMaterial({ color: w.partikel, wireframe: true, transparent: true, opacity: .45 }));
+  } else {
+    bahan.dispose();
+    const n = innerWidth < 640 ? 2500 : 4500, pos = new Float32Array(n * 3), war = new Float32Array(n * 3);
+    const dalam = new THREE.Color(w.partikel), luar = new THREE.Color(w.kedua);
+    const acak = () => Math.pow(Math.random(), 3) * (Math.random() < .5 ? 1 : -1) * .4;
+    for (let i = 0; i < n; i++) {
+      const r = Math.random() * 3.2, sudut = (i % 4) * Math.PI / 2 + r * 2.5;
+      pos.set([Math.cos(sudut) * r + acak(), acak() * (1.2 - r * .25), Math.sin(sudut) * r + acak()], i * 3);
+      const c = dalam.clone().lerp(luar, r / 3.2); war.set([c.r, c.g, c.b], i * 3);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(war, 3));
+    utama = new THREE.Points(geo, new THREE.PointsMaterial({ size: .06, vertexColors: true, map: pijar, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    utama.rotation.x = .45;
+  }
+  scene.add(utama); if (pendamping) scene.add(pendamping);
+  status.denyut = .3;
+}
+
+function gantiTema(k) {
+  status.tema = k; const w = TEMA[k];
+  scene.fog.color.setHex(w.kabut); lampu1.color.setHex(w.utama); lampu2.color.setHex(w.kedua); bintang.material.color.setHex(w.partikel);
+  const r = document.documentElement.style; r.setProperty("--a1", w.css[0]); r.setProperty("--a2", w.css[1]); r.setProperty("--a3", w.css[2]);
+  if (status.bentuk === "galaksi") return buatObjek("galaksi");
+  utama.material.color.setHex(w.utama); utama.material.emissive.setHex(w.pijar);
+  if (pendamping) pendamping.material.color.setHex(w.partikel);
+}
+
+// Interaksi: satu jari/mouse untuk memutar, dua jari (cubit) atau roda untuk zoom
+const jari = new Map(); let jarakCubit = 0;
+wadah.addEventListener("pointerdown", e => { wadah.setPointerCapture(e.pointerId); jari.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
+wadah.addEventListener("pointermove", e => {
+  paralaks.x = e.clientX / innerWidth * 2 - 1; paralaks.y = -(e.clientY / innerHeight) * 2 + 1;
+  const lama = jari.get(e.pointerId); if (!lama) return;
+  jari.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (jari.size === 1) {
+    const k = e.pointerType === "touch" ? .01 : .008;
+    putarTarget.y += (e.clientX - lama.x) * k; putarTarget.x += (e.clientY - lama.y) * k;
+  } else if (jari.size === 2) {
+    const [a, b] = [...jari.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (jarakCubit) zoomTarget = Math.max(3.2, Math.min(12, zoomTarget - (d - jarakCubit) * .02));
+    jarakCubit = d;
+  }
+});
+const lepas = e => { jari.delete(e.pointerId); if (jari.size < 2) jarakCubit = 0; };
+wadah.addEventListener("pointerup", lepas); wadah.addEventListener("pointercancel", lepas);
+wadah.addEventListener("wheel", e => { e.preventDefault(); zoomTarget = Math.max(3.2, Math.min(12, zoomTarget + e.deltaY * .004)); }, { passive: false });
+addEventListener("resize", () => { kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+function pilihTunggal(wadahTombol, atribut, aksi) {
+  wadahTombol.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    wadahTombol.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    aksi(b.dataset[atribut]);
+  });
+}
+pilihTunggal(document.getElementById("pilih-bentuk"), "bentuk", v => { status.bentuk = v; buatObjek(v); });
+pilihTunggal(document.getElementById("pilih-tema"), "tema", gantiTema);
+const laju = document.getElementById("laju"), nilaiLaju = document.getElementById("nilai-laju");
+laju.value = status.laju; nilaiLaju.textContent = status.laju.toFixed(1) + "x";
+laju.addEventListener("input", () => { status.laju = +laju.value; nilaiLaju.textContent = status.laju.toFixed(1) + "x"; });
+document.getElementById("tombol-denyut").addEventListener("click", () => { status.denyut = 1.45; putarTarget.y += 1.2; });
+document.getElementById("tombol-kerangka").addEventListener("click", e => {
+  status.kerangka = !status.kerangka;
+  e.currentTarget.setAttribute("aria-pressed", String(status.kerangka));
+  document.getElementById("status-kerangka").textContent = status.kerangka ? "Aktif" : "Mati";
+  if (status.bentuk !== "galaksi") utama.material.wireframe = status.kerangka;
+});
+document.getElementById("tombol-ui").addEventListener("click", e => {
+  const sembunyi = document.getElementById("ui").classList.toggle("sembunyi");
+  e.currentTarget.setAttribute("aria-pressed", String(sembunyi));
+  e.currentTarget.setAttribute("aria-label", sembunyi ? "Tampilkan kontrol" : "Sembunyikan kontrol");
+});
+
+buatObjek(status.bentuk);
+const jam = new THREE.Clock();
+// setAnimationLoop otomatis berhenti saat tab tidak terlihat (hemat baterai)
+renderer.setAnimationLoop(() => {
+  const t = jam.getElapsedTime();
+  if (!jari.size) { putarTarget.y += .005 * status.laju; putarTarget.x += .002 * status.laju; }
+  putar.x += (putarTarget.x - putar.x) * .08; putar.y += (putarTarget.y - putar.y) * .08; zoom += (zoomTarget - zoom) * .08;
+  kamera.position.set(kamera.position.x + (paralaks.x * .6 - kamera.position.x) * .05, kamera.position.y + (paralaks.y * .6 - kamera.position.y) * .05, zoom);
+  kamera.lookAt(scene.position);
+  status.denyut += (1 - status.denyut) * .08;
+  const apung = hemat ? 0 : Math.sin(t * 1.5) * .12;
+  if (utama) { utama.rotation.set(putar.x + (status.bentuk === "galaksi" ? .45 : 0), putar.y, 0); utama.position.y = apung; utama.scale.setScalar(status.denyut); }
+  if (pendamping) { pendamping.rotation.set(-putar.x * 1.2 + (status.bentuk === "torus" ? Math.PI / 3 : 0), -putar.y * 1.2, 0); pendamping.position.y = apung; pendamping.scale.setScalar(status.denyut); }
+  bintang.rotation.set(t * .015, t * .03, 0);
+  lampu1.position.x = Math.sin(t * .8) * 5; lampu1.position.z = Math.cos(t * .8) * 5;
+  renderer.render(scene, kamera);
+});
+</script>
+</body>
+</html>
