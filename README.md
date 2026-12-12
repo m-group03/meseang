@@ -9,6 +9,7 @@ Aturan alamat ada di `vercel.json`. (`netlify.toml` sisa hosting lama di Netlify
 | `index.html`, `gaya.css`, `produk.js` | Etalase. Kategori dan produk diatur di `produk.js`. |
 | `produk.html?p=<slug>` | Templat halaman produk biasa. |
 | `sekolah-ku/` | Website Sekolah-Ku (demo, paket, formulir uji coba). |
+| `template/landing-minuman/` | Contoh template website "Landing Produk Interaktif" (Kedai Senja). Data produk di bagian atas skripnya. |
 | `undangan/index.html` | Templat undangan digital (satu file untuk semua undangan). |
 | `undangan/data/<slug>.json` | Data satu undangan. |
 | `undangan/foto/<slug>/` | Foto pasangan dan galeri. |

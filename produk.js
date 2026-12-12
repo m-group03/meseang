@@ -9,7 +9,7 @@ window.WA_MESEANG = "6281246473002";
 window.KATEGORI = [
   { id: "langganan", nama: "Langganan aplikasi", ket: "Aplikasi siap pakai yang dibayar bulanan atau tahunan, sudah termasuk pembaruan.", warna: "#BFE3FF", siap: true },
   { id: "undangan", nama: "Undangan digital", ket: "Template undangan pernikahan, aqiqah, dan acara lain, atau dibuatkan sesuai pesanan.", warna: "#FFD3E2", siap: true },
-  { id: "website", nama: "Template website", ket: "Website siap pakai untuk usaha, sekolah, dan profil pribadi. Tinggal ganti isi.", warna: "#C9F0D9", siap: false },
+  { id: "website", nama: "Template website", ket: "Website siap pakai untuk usaha, sekolah, dan profil pribadi. Tinggal ganti isi.", warna: "#C9F0D9", siap: true },
   { id: "aplikasi", nama: "Template aplikasi", ket: "Kode aplikasi siap dikembangkan, dibeli sekali dan jadi milik Anda.", warna: "#FFE6A8", siap: false }
 ];
 
@@ -60,4 +60,37 @@ window.PRODUK = [
         contoh: [{ label: "Contoh Islami", url: "/undangan/contoh-fajar-aulia?untuk=Tamu+Undangan" }, { label: "Contoh Kristiani", url: "/undangan/contoh-kevin-angel?untuk=Tamu+Undangan" }] }
     ]
   }
+  ,{
+    slug: "template-landing-produk",
+    kategori: "website",
+    nama: "Landing Produk Interaktif",
+    jenis: "Template website",
+    ringkas: "Halaman jualan satu layar: nama produk raksasa di belakang kemasan, bahan melayang, warna latar berganti tiap produk. Cocok untuk minuman, kue, kopi, dan produk UMKM lain.",
+    deskripsi: [
+      "Template halaman jualan yang langsung menarik perhatian. Setiap produk tampil besar dengan namanya di belakang kemasan, warna latar ikut berganti, dan pengunjung bisa geser antarproduk di HP.",
+      "Tombol pesan tiap produk langsung membuka WhatsApp Anda. Nama usaha, produk, harga, warna, dan gambar kemasan disesuaikan dengan usaha Anda."
+    ],
+    isi: [
+      "Satu halaman, tampil rapi di HP dan komputer",
+      "Ganti produk dengan tombol panah, gambar kecil, atau geser layar",
+      "Warna latar, nama raksasa, dan bahan melayang berbeda tiap produk",
+      "Tombol pesan langsung ke WhatsApp",
+      "Bisa dipasang di alamat gratis atau domain sendiri"
+    ],
+    harga: "Harga sesuai paket, tanyakan lewat WhatsApp",
+    gambar: ["/gambar/layar-landing.webp"],
+    halaman: "",
+    demo: "/template/landing-minuman/",
+    labelDemo: "Lihat contoh: Kedai Senja"
+  }
+];
+
+// Sorotan di halaman depan: kata raksasa di belakang layar perangkat, warna latar berganti.
+window.SOROTAN = [
+  { kata: "UNDANGAN", nama: "Undangan digital", ket: "Tiga desain, tema Islami atau Kristiani, buku tamu langsung.", latar: "#C24F72", latar2: "#7A1F3D",
+    perangkat: "hp", layar: "/gambar/layar-undangan.webp", tautan: "/produk.html?p=undangan-pernikahan", hiasan: "hati" },
+  { kata: "SEKOLAH-KU", nama: "Aplikasi sekolah", ket: "Jadwal, absensi, ujian, rapor, dan portal orang tua dalam satu aplikasi.", latar: "#2F6FD0", latar2: "#163A7A",
+    perangkat: "laptop", layar: "/sekolah-ku/layar/beranda-guru.webp", tautan: "/sekolah-ku/", hiasan: "sekolah" },
+  { kata: "WEBSITE", nama: "Template website", ket: "Halaman jualan interaktif untuk UMKM, tinggal ganti produk dan warna.", latar: "#1F8A5B", latar2: "#0E4A30",
+    perangkat: "laptop", layar: "/gambar/layar-landing.webp", tautan: "/produk.html?p=template-landing-produk", hiasan: "web" }
 ];
