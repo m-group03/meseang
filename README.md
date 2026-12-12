@@ -11,6 +11,7 @@ Aturan alamat ada di `vercel.json`. (`netlify.toml` sisa hosting lama di Netlify
 | `sekolah-ku/` | Website Sekolah-Ku (demo, paket, formulir uji coba). |
 | `template/landing-minuman/` | Contoh template website "Landing Produk Interaktif" (Kedai Senja). Data produk di bagian atas skripnya. |
 | `template/landing-3d/` | Contoh template website "Landing 3D Interaktif" (Three.js 0.170). Warna tema di objek `TEMA` dalam skripnya. |
+| `template/showroom-3d/` | Contoh template "Showroom 3D Multi-Industri" (Three.js 0.170 + OrbitControls). Data kartu info di objek `INFO`. |
 | `undangan/index.html` | Templat undangan digital (satu file untuk semua undangan). |
 | `undangan/data/<slug>.json` | Data satu undangan. |
 | `undangan/foto/<slug>/` | Foto pasangan dan galeri. |
