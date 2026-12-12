@@ -1,0 +1,82 @@
+{
+  "contoh": true,
+  "tema": "kristen",
+  "jenis": "Pernikahan",
+  "judul": "Daniel & Grace",
+  "foto_sampul": "/undangan/foto/contoh-daniel-grace/sampul.svg",
+  "pembuka": "Dengan penuh sukacita dan atas kasih karunia Tuhan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam pemberkatan nikah kami.",
+  "kutipan": {
+    "teks": "Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.",
+    "sumber": "Matius 19:6"
+  },
+  "mempelai": [
+    {
+      "nama": "Daniel Christian",
+      "panggilan": "Daniel",
+      "keterangan": "Putra dari Bapak Markus & Ibu Ruth",
+      "foto": "/undangan/foto/contoh-daniel-grace/pria.svg"
+    },
+    {
+      "nama": "Grace Natalia",
+      "panggilan": "Grace",
+      "keterangan": "Putri dari Bapak Petrus & Ibu Maria",
+      "foto": "/undangan/foto/contoh-daniel-grace/wanita.svg"
+    }
+  ],
+  "acara": [
+    {
+      "nama": "Pemberkatan Nikah",
+      "mulai": "2027-03-20T10:00:00+08:00",
+      "selesai": "2027-03-20T12:00:00+08:00",
+      "tempat": "Gereja Contoh",
+      "alamat": "Jl. Contoh No. 3, Kota Gorontalo",
+      "peta": "https://maps.google.com/?q=Kota+Gorontalo"
+    },
+    {
+      "nama": "Resepsi",
+      "mulai": "2027-03-20T18:00:00+08:00",
+      "selesai": "2027-03-20T21:00:00+08:00",
+      "tempat": "Gedung Contoh",
+      "alamat": "Jl. Contoh No. 4, Kota Gorontalo",
+      "peta": "https://maps.google.com/?q=Kota+Gorontalo"
+    }
+  ],
+  "kisah": [
+    {
+      "judul": "Pertama bertemu",
+      "waktu": "2020",
+      "teks": "Kami bertemu di kegiatan pemuda gereja dan langsung cocok saat bertugas di tim yang sama."
+    },
+    {
+      "judul": "Mulai berpacaran",
+      "waktu": "2022",
+      "teks": "Setelah dua tahun berteman, kami memutuskan untuk saling mengenal lebih dekat."
+    },
+    {
+      "judul": "Lamaran",
+      "waktu": "2026",
+      "teks": "Di hadapan keluarga besar, Daniel melamar Grace dalam acara sederhana yang hangat."
+    }
+  ],
+  "galeri": [
+    "/undangan/foto/contoh-daniel-grace/galeri-1.svg",
+    "/undangan/foto/contoh-daniel-grace/galeri-2.svg",
+    "/undangan/foto/contoh-daniel-grace/galeri-3.svg",
+    "/undangan/foto/contoh-daniel-grace/galeri-4.svg",
+    "/undangan/foto/contoh-daniel-grace/galeri-5.svg"
+  ],
+  "amplop": [
+    {
+      "bank": "Bank Contoh",
+      "nomor": "3333 4444 5555",
+      "atas_nama": "Grace Natalia"
+    }
+  ],
+  "penutup": "Kehadiran dan doa Bapak/Ibu/Saudara/i merupakan berkat dan kebahagiaan bagi kami.",
+  "musik": "/undangan/musik/lembut.mp3",
+  "warna": {
+    "utama": "#3E4E66",
+    "aksen": "#B8956A",
+    "latar": "#F4F2EE"
+  }
+}
