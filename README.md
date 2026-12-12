@@ -1,4 +1,4 @@
-# Meseang Digital Products
+# Olpivandrey · Produk Digital
 
 Website etalase produk digital + undangan digital. Situs statis (tanpa build), di-host di **Vercel** (https://produk-digital.vercel.app, otomatis terpasang dari `main`).
 Aturan alamat ada di `vercel.json`. (`netlify.toml` sisa hosting lama di Netlify, boleh dihapus.)

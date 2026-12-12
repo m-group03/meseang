@@ -31,13 +31,14 @@ a{color:inherit}
 .kepala .wrap{display:flex;align-items:center;gap:24px}
 .merek{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px/1 var(--display);letter-spacing:-.02em;color:#fff}
 .merek img{width:34px;height:34px;border-radius:10px}
-.merek small{font:600 13px/1 var(--teks);color:rgba(255,255,255,.6);letter-spacing:0}
+.merek span{display:grid;gap:3px}
+.merek small{font:600 12px/1 var(--teks);color:rgba(255,255,255,.6);letter-spacing:0}
 .kepala nav{margin-left:auto;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px)}
 .kepala nav a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:rgba(255,255,255,.82)}
 .kepala nav a:hover{background:rgba(255,255,255,.1);color:#fff}
 .kepala nav .nav-wa{background:var(--emas);color:var(--hutan)}
 .kepala nav .nav-wa:hover{background:var(--emas-2);color:var(--hutan)}
-@media (max-width:760px){.kepala nav{padding:4px}.kepala nav a:not(.nav-wa){display:none}.merek small{display:none}}
+@media (max-width:760px){.kepala nav{padding:4px}.kepala nav a:not(.nav-wa){display:none}.merek{font-size:20px}}
 
 /* Pahlawan */
 .pahlawan{position:relative;background:var(--hutan);color:#fff;overflow:hidden;
@@ -118,6 +119,12 @@ a{color:inherit}
 .cara b{display:block;font-size:18px}
 .cara span{display:block;margin-top:6px;color:var(--tinta-2);font-size:16px}
 @media (max-width:760px){.cara{grid-template-columns:1fr}.cara-wadah{padding:24px}}
+
+.tentang-isi{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:center;background:var(--putih);border-radius:32px;padding:32px 40px 0 32px;overflow:hidden}
+.tentang-isi img{align-self:end;width:100%;height:auto;max-height:300px;object-fit:contain;object-position:bottom}
+.tentang-isi > div{padding-bottom:32px}
+.tentang-isi p{margin:14px 0 0;color:var(--tinta-2);max-width:60ch}
+@media (max-width:700px){.tentang-isi{grid-template-columns:1fr;gap:0;padding:28px 24px 0}.tentang-isi img{order:2;max-height:240px;margin:16px auto 0;width:auto}.tentang-isi > div{padding-bottom:0}}
 
 /* Ajakan penutup */
 .ajakan{background:var(--hutan);color:#fff;border-radius:36px;padding:56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center;

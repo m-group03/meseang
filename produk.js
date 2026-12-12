@@ -1,4 +1,4 @@
-// Data etalase Meseang Digital Products.
+// Data etalase produk digital Olpivandrey.
 // - KATEGORI: jenis produk yang ditawarkan. "siap: true" bila sudah bisa dipesan.
 // - PRODUK: tambah produk baru cukup dengan menambah satu objek.
 //   Produk yang punya website sendiri (seperti Sekolah-Ku): isi "halaman".
