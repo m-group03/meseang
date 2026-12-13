@@ -5,39 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pengacak Nama &amp; Pembagi Kelompok</title>
 <meta name="description" content="Tempel daftar nama, lalu undi pemenang atau bagi ke beberapa kelompok secara adil. Cocok untuk guru, panitia, dan komunitas.">
-<meta name="theme-color" content="#0F2A24">
+<meta name="theme-color" content="#B69CFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../alat.css">
+<style>:root{--aksen:#B69CFF;--aksen-muda:#ECE4FF}</style>
 <style>
-.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--lembut);margin-bottom:12px}
-.seg button{flex:1;border:0;background:transparent;padding:10px;border-radius:10px;font-weight:700;font-size:15px}
-.seg button[aria-pressed="true"]{background:#fff;box-shadow:0 2px 8px -4px rgba(0,0,0,.3)}
-.panggung{display:grid;place-items:center;min-height:170px;border-radius:20px;background:var(--utama);color:#fff;text-align:center;padding:18px;overflow:hidden}
-.panggung small{display:block;font-size:13px;opacity:.7;margin-bottom:6px}
-.panggung b{display:block;font:800 clamp(30px,8vw,46px)/1.1 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
-.panggung.acak b{opacity:.85;filter:blur(.4px)}
-.panggung.menang b{color:var(--emas);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
-@keyframes pop{from{transform:scale(.6);opacity:0}}
+.seg{display:flex;gap:4px;padding:4px;border:2px solid var(--tinta);border-radius:16px;background:#fff;margin-bottom:14px}
+.seg button{flex:1;border:0;background:transparent;padding:10px;border-radius:11px;font-weight:800;font-size:15px}
+.seg button[aria-pressed="true"]{background:var(--aksen)}
+.panggung{position:relative;display:grid;justify-items:center;gap:12px;border:2.5px solid var(--tinta);border-radius:24px;background:var(--tinta);color:#fff;text-align:center;padding:22px 16px 18px;overflow:hidden;box-shadow:6px 6px 0 var(--aksen)}
+.roda{position:relative;width:min(280px,78vw);aspect-ratio:1}
+.roda canvas{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--aksen)}
+.roda::before{content:"";position:absolute;left:50%;top:-14px;z-index:2;transform:translateX(-50%);border:13px solid transparent;border-top:24px solid #fff;filter:drop-shadow(0 2px 0 var(--tinta))}
+.roda::after{content:"";position:absolute;left:50%;top:50%;width:42px;height:42px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:4px solid var(--tinta)}
+.panggung small{display:block;font-size:13px;color:rgba(255,255,255,.7);margin-bottom:4px}
+.panggung b{display:block;font:800 clamp(26px,7vw,40px)/1.1 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.panggung.menang b{color:var(--aksen);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
 .riwayat{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.riwayat span{padding:4px 10px;border-radius:999px;background:var(--lembut);font-size:13px;font-weight:600}
-.kelompok{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
-.kelompok div{border:1.5px solid var(--garis);border-radius:16px;padding:12px}
-.kelompok b{display:block;font:800 15px/1.2 var(--display);margin-bottom:6px;color:var(--utama)}
-.kelompok ol{margin:0;padding-left:20px;font-size:14px}
-.saklar{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}
-.saklar input{width:20px;height:20px;accent-color:var(--utama)}
-.atur{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.riwayat span{padding:4px 10px;border:2px solid var(--tinta);border-radius:999px;background:var(--aksen-muda);font-size:13px;font-weight:700}
+.kelompok{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.kelompok div{border:2px solid var(--tinta);border-radius:18px;padding:12px;box-shadow:3px 3px 0 var(--tinta);animation:masuk .35s cubic-bezier(.2,1.3,.4,1) backwards}
+.kelompok b{display:block;font:800 16px/1.2 var(--display);margin-bottom:6px}
+.kelompok ol{margin:0;padding-left:20px;font-size:14px;font-weight:600}
+@keyframes masuk{from{transform:translateY(10px) rotate(-3deg);opacity:0}}
+.saklar{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-top:12px}
+.saklar input{width:20px;height:20px;accent-color:var(--tinta)}
+.atur{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
 .atur .isian{width:90px}
 .konfeti{position:fixed;inset:0;pointer-events:none;z-index:40}
 </style>
 </head>
 <body>
 <div class="wadah">
+  <div class="puncak"><a href="/kategori.html?k=aplikasi">Aplikasi lain</a><a href="/produk.html?p=alat-pengacak">Tentang aplikasi ini</a></div>
   <header class="kepala">
+    <span class="lencana-app" aria-hidden="true">🎡</span>
     <div><h1>Pengacak &amp; Kelompok</h1><p>Undi pemenang atau bagi kelompok secara adil.</p></div>
-    <a class="kembali" href="/produk.html?p=alat-pengacak">Tentang</a>
   </header>
 
   <section class="kartu">
@@ -56,7 +62,7 @@
     </div>
 
     <div id="mode-undi">
-      <div class="panggung" id="panggung" aria-live="polite"><div><small id="label-panggung">Siap mengundi</small><b id="hasil-undi">?</b></div></div>
+      <div class="panggung" id="panggung" aria-live="polite"><div class="roda"><canvas id="roda" width="560" height="560" aria-hidden="true"></canvas></div><div><small id="label-panggung">Siap mengundi</small><b id="hasil-undi">?</b></div></div>
       <label class="saklar"><input type="checkbox" id="kecualikan" checked> Jangan undi lagi nama yang sudah menang</label>
       <div class="baris" style="margin-top:12px">
         <button class="btn btn-emas isi" type="button" id="undi" style="min-height:54px;font-size:17px">Undi nama</button>
@@ -90,7 +96,36 @@
   function daftarNama() { return $("nama").value.split(/[\n,;]+/).map(function (s) { return s.replace(/^\s*\d+[.)]\s*/, "").trim(); }).filter(Boolean); }
   function perbaruiJumlah() { var n = daftarNama().length; $("jumlah-nama").textContent = n + " nama"; }
   $("nama").value = d.teks; perbaruiJumlah();
-  $("nama").addEventListener("input", function () { d.teks = this.value; A.simpan(KUNCI, d); perbaruiJumlah(); });
+  $("nama").addEventListener("input", function () { d.teks = this.value; A.simpan(KUNCI, d); perbaruiJumlah(); gambarRoda(); });
+
+  // ===== Roda undian =====
+  var WARNA = ["#B69CFF", "#FFB547", "#7DB8FF", "#3DDC97", "#FF8FB1", "#FFE14D", "#FF7A59", "#5ED3F3"];
+  var putaranRoda = 0, isiRoda = [];
+  function calonUndi() { var semua = daftarNama(); return $("kecualikan").checked ? semua.filter(function (n) { return d.terpilih.indexOf(n) < 0; }) : semua; }
+  function gambarRoda(daftar) {
+    isiRoda = daftar || calonUndi();
+    var c = $("roda"), x = c.getContext("2d"), R = c.width / 2, n = Math.max(1, isiRoda.length), seg = Math.PI * 2 / n;
+    x.clearRect(0, 0, c.width, c.height); x.save(); x.translate(R, R); x.rotate(putaranRoda);
+    for (var i = 0; i < n; i++) {
+      var a0 = -Math.PI / 2 + i * seg;
+      x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R, a0, a0 + seg); x.closePath();
+      x.fillStyle = isiRoda.length ? WARNA[(n % WARNA.length === 1 && i === n - 1) ? 2 : i % WARNA.length] : "#3A4A43"; x.fill();
+      x.lineWidth = 4; x.strokeStyle = "#14201B"; x.stroke();
+      if (isiRoda.length && n <= 30) {
+        x.save(); x.rotate(a0 + seg / 2); x.textAlign = "right"; x.textBaseline = "middle"; x.fillStyle = "#14201B";
+        var uk = Math.max(14, Math.min(30, 300 / n + 8)); x.font = "800 " + uk + "px 'Bricolage Grotesque', Figtree, sans-serif";
+        var t = isiRoda[i]; if (t.length > 14) t = t.slice(0, 13) + "…";
+        x.fillText(t, R - 22, 0); x.restore();
+      }
+    }
+    if (!isiRoda.length) { x.fillStyle = "rgba(255,255,255,.6)"; x.font = "700 26px Figtree, sans-serif"; x.textAlign = "center"; x.fillText("Tempel nama dulu", 0, -R / 2); }
+    x.restore();
+  }
+  function namaDiPenunjuk() {
+    var n = isiRoda.length; if (!n) return "";
+    var sudut = ((-putaranRoda) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    return isiRoda[Math.floor(sudut / (Math.PI * 2 / n)) % n];
+  }
   $("rapikan").addEventListener("click", function () {
     var lihat = {}, hasil = daftarNama().filter(function (n) { var k = n.toLowerCase(); if (lihat[k]) return false; lihat[k] = 1; return true; });
     var dibuang = daftarNama().length - hasil.length;
@@ -100,7 +135,7 @@
   $("contoh").addEventListener("click", function () {
     if ($("nama").value.trim() && !confirm("Ganti daftar nama dengan contoh?")) return;
     $("nama").value = ["Andi", "Budi", "Citra", "Dewi", "Eka", "Fajar", "Gita", "Hadi", "Indah", "Joko", "Kiki", "Lina"].join("\n");
-    d.teks = $("nama").value; A.simpan(KUNCI, d); perbaruiJumlah();
+    d.teks = $("nama").value; A.simpan(KUNCI, d); perbaruiJumlah(); gambarRoda();
   });
 
   document.querySelectorAll("[data-mode]").forEach(function (b) {
@@ -124,21 +159,28 @@
     var pemenang = calon[A.acakIndeks(calon.length)], panggung = $("panggung"), el = $("hasil-undi");
     sedangUndi = true; $("undi").disabled = true;
     panggung.classList.remove("menang"); panggung.classList.add("acak"); $("label-panggung").textContent = "Mengundi…";
-    var mulai = performance.now(), lama = hemat ? 0 : 2200, jeda = 50;
+    gambarRoda(calon);
+    var seg = Math.PI * 2 / calon.length, iw = calon.indexOf(pemenang), dua = Math.PI * 2;
+    var acakDalam = (0.2 + 0.6 * (A.acakIndeks(1000) / 1000)) * seg;
+    var awal = putaranRoda, tujuan = awal + dua * 6 + ((((-(iw * seg + acakDalam)) - awal) % dua) + dua) % dua;
+    var mulai = performance.now(), lama = hemat ? 0 : 3400;
     (function putar() {
-      var t = performance.now() - mulai;
-      if (t < lama) { el.textContent = calon[A.acakIndeks(calon.length)]; jeda = 50 + Math.pow(t / lama, 2) * 260; setTimeout(putar, jeda); return; }
+      var t = Math.min(1, lama ? (performance.now() - mulai) / lama : 1);
+      putaranRoda = awal + (tujuan - awal) * (1 - Math.pow(1 - t, 4)); gambarRoda(calon);
+      if (t < 1) { el.textContent = namaDiPenunjuk(); requestAnimationFrame(putar); return; }
       el.textContent = pemenang; panggung.classList.remove("acak"); void panggung.offsetWidth; panggung.classList.add("menang");
       $("label-panggung").textContent = "Terpilih!";
       d.terpilih.push(pemenang); A.simpan(KUNCI, d); gambarRiwayat(); konfeti();
       sedangUndi = false; $("undi").disabled = false; $("undi").textContent = "Undi lagi";
+      setTimeout(function () { if (!sedangUndi) gambarRoda(); }, 1600);
     })();
   });
-  $("ulang-undi").addEventListener("click", function () { d.terpilih = []; A.simpan(KUNCI, d); gambarRiwayat(); $("hasil-undi").textContent = "?"; $("label-panggung").textContent = "Siap mengundi"; $("panggung").classList.remove("menang"); $("undi").textContent = "Undi nama"; });
+  $("ulang-undi").addEventListener("click", function () { d.terpilih = []; A.simpan(KUNCI, d); gambarRiwayat(); $("hasil-undi").textContent = "?"; $("label-panggung").textContent = "Siap mengundi"; $("panggung").classList.remove("menang"); $("undi").textContent = "Undi nama"; gambarRoda(); });
+  $("kecualikan").addEventListener("change", function () { if (!sedangUndi) gambarRoda(); });
 
   function konfeti() {
     if (hemat) return;
-    var c = $("konfeti"), x = c.getContext("2d"), W = c.width = innerWidth, H = c.height = innerHeight, warna = ["#F5B323", "#1E9E55", "#C2412D", "#2F6FD0", "#ffffff"];
+    var c = $("konfeti"), x = c.getContext("2d"), W = c.width = innerWidth, H = c.height = innerHeight, warna = WARNA.concat(["#ffffff"]);
     var p = Array.from({ length: 120 }, function () { return { x: W / 2, y: H * .35, vx: (Math.random() - .5) * 12, vy: -Math.random() * 12 - 4, r: Math.random() * 6 + 3, w: warna[Math.floor(Math.random() * warna.length)], a: Math.random() * 6 }; });
     var mulai = performance.now();
     (function gerak(t) {
@@ -164,6 +206,7 @@
     var w = $("hasil-kelompok"); w.innerHTML = "";
     hasilKelompok.forEach(function (g, i) {
       var div = document.createElement("div"), ol = document.createElement("ol");
+      div.style.background = WARNA[i % WARNA.length]; div.style.animationDelay = (i * 60) + "ms";
       div.innerHTML = "<b>Kelompok " + (i + 1) + " <span class='redup kecil'>(" + g.length + ")</span></b>";
       g.forEach(function (nm) { var li = document.createElement("li"); li.textContent = nm; ol.appendChild(li); });
       div.appendChild(ol); w.appendChild(div);
@@ -174,7 +217,8 @@
     if (!hasilKelompok.length) return;
     A.salin(hasilKelompok.map(function (g, i) { return "*Kelompok " + (i + 1) + "*\n" + g.map(function (nm, j) { return (j + 1) + ". " + nm; }).join("\n"); }).join("\n\n"), "Hasil kelompok tersalin");
   });
-  gambarRiwayat();
+  gambarRiwayat(); gambarRoda();
+  if (document.fonts) document.fonts.ready.then(function () { if (!sedangUndi) gambarRoda(); });
 })();
 </script>
 </body>

@@ -23,7 +23,7 @@
     <a class="merek" href="/"><img src="favicon.svg" alt=""><span>olpivandrey<small>produk digital</small></span></a>
     <nav aria-label="Menu utama">
       <a href="#kategori">Kategori</a>
-      <a href="#produk">Produk</a>
+      <a href="#kategori">Produk</a>
       <a href="#cara-beli">Cara beli</a>
       <a href="#tentang">Tentang</a>
       <a class="nav-wa" href="https://wa.me/6281246473002" rel="noopener">WhatsApp</a>
@@ -75,19 +75,9 @@
     <div class="wrap">
       <div class="kepala-bagian">
         <h2>Pilih yang Anda butuhkan.</h2>
-        <p class="sub">Kategori yang belum dibuka tetap bisa ditanyakan atau dipesan khusus lewat WhatsApp.</p>
+        <p class="sub">Ketuk produk untuk melihat detailnya, atau buka kategori untuk melihat semuanya.</p>
       </div>
       <div class="petak" id="petak"></div>
-    </div>
-  </section>
-
-  <section class="bagian" id="produk" style="padding-top:0">
-    <div class="wrap">
-      <div class="kepala-bagian">
-        <h2>Sudah bisa dipesan sekarang.</h2>
-        <p class="sub">Setiap produk punya halaman sendiri berisi tampilan, harga, dan cara mencobanya.</p>
-      </div>
-      <div class="daftar-produk" id="daftar-produk"></div>
     </div>
   </section>
 
@@ -156,44 +146,37 @@
     var li = el("li", "", k.nama); li.style.background = k.warna; mini.appendChild(li);
 
     var produkKat = window.PRODUK.filter(function (p) { return p.kategori === k.id; });
-    var a = el("a", "kat"); a.style.background = k.warna;
-    if (produkKat.length) { a.href = "#produk"; }
-    else { a.href = wa("Halo Olpivandrey, saya tertarik dengan " + k.nama.toLowerCase() + ". Boleh minta informasinya?"); a.rel = "noopener"; }
-    a.insertAdjacentHTML("beforeend", IKON[k.id] || "");
+    var kartu = el("article", "kat"); kartu.style.background = k.warna;
+    var atas = el("div", "kat-atas");
+    atas.insertAdjacentHTML("beforeend", IKON[k.id] || "");
     // Produk yang punya pilihan desain dihitung per desain (mis. "3 desain"), selain itu per produk.
     var nDesain = produkKat.reduce(function (n, p) { return n + (p.pilihan ? p.pilihan.length : 0); }, 0);
     var label = nDesain ? nDesain + " desain" : produkKat.length + " produk";
-    var st = el("span", "status" + (k.siap ? " siap" : ""), k.siap ? label : "Segera hadir");
-    a.appendChild(st);
-    a.appendChild(el("h3", "", k.nama));
-    a.appendChild(el("p", "", k.ket));
-    petak.appendChild(a);
+    atas.appendChild(el("span", "status" + (k.siap ? " siap" : ""), k.siap ? label : "Segera hadir"));
+    kartu.appendChild(atas);
+    var judul = el("h3"), tautJudul = el("a", "", k.nama);
+    tautJudul.href = produkKat.length ? "/kategori.html?k=" + k.id : wa("Halo Olpivandrey, saya tertarik dengan " + k.nama.toLowerCase() + ". Boleh minta informasinya?");
+    judul.appendChild(tautJudul); kartu.appendChild(judul);
+    kartu.appendChild(el("p", "", k.ket));
+    if (produkKat.length) {
+      // Paling banyak 3 produk di kartu; sisanya di halaman kategori, jadi beranda tetap pendek
+      var ul = el("ul", "kat-daftar");
+      produkKat.slice(0, 3).forEach(function (pr) {
+        var li = el("li"), t = el("a"); t.href = pr.halaman || ("/produk.html?p=" + encodeURIComponent(pr.slug));
+        var im = el("img"); im.src = pr.gambar[0]; im.alt = ""; im.loading = "lazy"; im.width = 72; im.height = 46;
+        var tx = el("span"); tx.appendChild(el("b", "", pr.nama)); tx.appendChild(el("small", "", pr.pilihan ? pr.pilihan.length + " pilihan desain" : pr.jenis));
+        t.appendChild(im); t.appendChild(tx); li.appendChild(t); ul.appendChild(li);
+      });
+      kartu.appendChild(ul);
+      var semua = el("a", "kat-semua", produkKat.length > 3 ? "Lihat semua " + produkKat.length + " produk" : "Buka kategori");
+      semua.href = "/kategori.html?k=" + k.id; kartu.appendChild(semua);
+    } else {
+      var tanya = el("a", "kat-semua", "Tanya lewat WhatsApp");
+      tanya.href = wa("Halo Olpivandrey, saya tertarik dengan " + k.nama.toLowerCase() + ". Boleh minta informasinya?"); tanya.rel = "noopener"; kartu.appendChild(tanya);
+    }
+    petak.appendChild(kartu);
   });
 
-  var wadah = document.getElementById("daftar-produk");
-  window.PRODUK.forEach(function (p) {
-    var url = p.halaman || ("/produk.html?p=" + encodeURIComponent(p.slug));
-    var kartu = el("article", "produk");
-    var kat = window.KATEGORI.filter(function (k) { return k.id === p.kategori; })[0];
-    var foto = el("a", "produk-foto"); foto.href = url; if (kat) foto.style.background = kat.warna; foto.setAttribute("aria-label", "Lihat " + p.nama);
-    var img = el("img"); img.src = p.gambar[0]; img.alt = "Tampilan " + p.nama; img.width = 1366; img.height = 860; img.loading = "lazy";
-    foto.appendChild(img);
-    var teks = el("div");
-    teks.appendChild(el("span", "jenis", p.jenis));
-    teks.appendChild(el("h3", "", p.nama));
-    teks.appendChild(el("p", "", p.ringkas));
-    teks.appendChild(el("p", "harga", p.harga));
-    var aksi = el("div", "aksi");
-    var lihat = el("a", "btn btn-isi", "Lihat detail"); lihat.href = url; lihat.setAttribute("aria-label", "Lihat detail " + p.nama);
-    var w = el("a", "btn btn-wa", "Tanya lewat WhatsApp"); w.href = wa("Halo Olpivandrey, saya tertarik dengan " + p.nama + ". Boleh minta informasinya?"); w.rel = "noopener";
-    aksi.appendChild(lihat); aksi.appendChild(w); teks.appendChild(aksi);
-    if (p.pilihan && p.pilihan.length) {
-      var pl = el("p", "tautan-kecil"); pl.appendChild(document.createTextNode("Lihat contoh: "));
-      p.pilihan.forEach(function (t, i) { if (i) pl.appendChild(document.createTextNode(" · ")); var c = [].concat(t.contoh)[0]; var a = el("a", "", t.nama.replace(/^Desain /, "")); a.href = c.url || c; a.target = "_blank"; a.rel = "noopener"; pl.appendChild(a); });
-      teks.appendChild(pl);
-    } else if (p.demo) { var d = el("a", "tautan-kecil", p.labelDemo || "Coba demonya tanpa mendaftar"); d.href = p.demo; d.target = "_blank"; d.rel = "noopener"; teks.appendChild(d); }
-    kartu.appendChild(foto); kartu.appendChild(teks); wadah.appendChild(kartu);
-  });
   document.getElementById("tahun").textContent = new Date().getFullYear();
 
   // Sorotan: kata raksasa di belakang layar perangkat, warna latar berganti tiap produk

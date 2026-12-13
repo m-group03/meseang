@@ -1,50 +1,68 @@
-/* Gaya bersama untuk alat-alat kecil Olpivandrey */
+/* Kit visual aplikasi Olpivandrey: kertas hangat, garis tinta tebal, bayangan padat, satu warna aksen per aplikasi */
 :root{
-  --latar:#F4F5F1;--putih:#fff;--tinta:#13261F;--tinta-2:#3B4F48;--redup:#6A7872;--garis:#DCE2DA;
-  --utama:#0F2A24;--emas:#F5B323;--hijau:#1E9E55;--merah:#C2412D;--lembut:#E9EEE7;
+  --kertas:#FBF7EE;--putih:#fff;--tinta:#14201B;--tinta-2:#3A4A43;--redup:#6B7570;--garis:#14201B;--lembut:#EFE9DC;
+  --aksen:#3DDC97;--aksen-muda:#D7F7E8;--hijau:#169B5B;--merah:#D7402B;--emas:#F5B323;
+  --bayang:4px 4px 0 var(--tinta);--bayang-besar:6px 6px 0 var(--tinta);
   --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;--teks:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--latar);color:var(--tinta);font:400 16px/1.5 var(--teks);-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--tinta);font:400 16px/1.5 var(--teks);-webkit-font-smoothing:antialiased;
+  background-color:var(--kertas);background-image:radial-gradient(rgba(20,32,27,.13) 1.2px,transparent 1.4px);background-size:22px 22px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--emas);outline-offset:2px;border-radius:8px}
-.wadah{width:min(560px,100% - 28px);margin:0 auto;padding:16px 0 96px}
-.wadah.lebar{width:min(1080px,100% - 28px)}
-.kepala{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.kepala h1{margin:0;font:800 24px/1.1 var(--display);letter-spacing:-.02em}
-.kepala p{margin:2px 0 0;font-size:14px;color:var(--redup)}
-.kepala a.kembali{font-size:13px;font-weight:600;color:var(--tinta-2);text-decoration:none;white-space:nowrap}
-.kartu{background:var(--putih);border-radius:20px;padding:16px;box-shadow:0 18px 40px -34px rgba(15,42,36,.6)}
-.kartu + .kartu{margin-top:12px}
-.kartu h2{margin:0 0 10px;font:800 17px/1.2 var(--display)}
-.label{display:block;font-size:13px;font-weight:600;color:var(--tinta-2);margin-bottom:6px}
-.isian{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--garis);background:#fff}
-.isian:focus{border-color:var(--utama);outline:none}
+:focus-visible{outline:3px solid var(--aksen);outline-offset:2px;border-radius:10px}
+.wadah{width:min(580px,100% - 28px);margin:0 auto;padding:14px 0 96px}
+.wadah.lebar{width:min(1100px,100% - 28px)}
+
+/* Kepala aplikasi */
+.puncak{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.puncak a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:2px solid var(--tinta);border-radius:999px;background:var(--putih);font-size:13px;font-weight:700;text-decoration:none;color:var(--tinta);box-shadow:2px 2px 0 var(--tinta)}
+.kepala{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.lencana-app{width:62px;height:62px;flex:none;display:grid;place-items:center;font-size:32px;border:2.5px solid var(--tinta);border-radius:20px;background:var(--aksen);box-shadow:var(--bayang);transform:rotate(-5deg)}
+.kepala h1{margin:0;font:800 clamp(26px,6vw,34px)/1 var(--display);letter-spacing:-.03em}
+.kepala p{margin:5px 0 0;font-size:14.5px;color:var(--tinta-2)}
+.kepala a.kembali{display:none}
+
+/* Kartu */
+.kartu{background:var(--putih);border:2px solid var(--tinta);border-radius:22px;padding:16px;box-shadow:var(--bayang)}
+.kartu + .kartu,.kartu + section,section + .kartu{margin-top:16px}
+.kartu h2{margin:0 0 12px;font:800 18px/1.2 var(--display);letter-spacing:-.01em}
+.kartu-aksen{background:var(--aksen)}
+.label{display:block;font-size:13px;font-weight:700;color:var(--tinta-2);margin-bottom:6px}
+.isian{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--tinta);background:#fff;transition:box-shadow .15s}
+.isian:focus{outline:none;box-shadow:0 0 0 4px var(--aksen-muda),0 0 0 6px var(--aksen)}
+.isian::placeholder{color:#9AA19D}
 textarea.isian{resize:vertical;min-height:120px;line-height:1.5}
+select.isian{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--tinta) 50%),linear-gradient(135deg,var(--tinta) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
 .baris{display:flex;gap:8px;align-items:center}
 .baris > *{min-width:0}
 .isi{flex:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--garis);background:#fff;font-weight:700;font-size:15px;text-decoration:none;color:var(--tinta);transition:transform .1s}
-.btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn-utama{background:var(--utama);border-color:var(--utama);color:#fff}
-.btn-emas{background:var(--emas);border-color:var(--emas);color:var(--utama)}
-.btn-hijau{background:var(--hijau);border-color:var(--hijau);color:#fff}
-.btn-kecil{min-height:36px;padding:0 12px;font-size:13px;border-radius:10px}
-.btn-hapus{border:0;background:transparent;color:var(--redup);min-height:32px;padding:0 8px;font-size:18px;line-height:1}
-.btn-hapus:hover{color:var(--merah)}
+
+/* Tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:14px;border:2px solid var(--tinta);background:#fff;font-weight:800;font-size:15px;text-decoration:none;color:var(--tinta);box-shadow:3px 3px 0 var(--tinta);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--tinta)}
+.btn:disabled{background:var(--lembut);color:var(--redup);border-style:dashed;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-utama{background:var(--tinta);color:#fff}
+.btn-emas{background:var(--aksen);color:var(--tinta)}
+.btn-hijau{background:var(--hijau);color:#fff}
+.btn-kecil{min-height:38px;padding:0 12px;font-size:13.5px;border-radius:11px;box-shadow:2px 2px 0 var(--tinta)}
+.btn-kecil:active{transform:translate(2px,2px)}
+.btn-hapus{border:0;background:transparent;color:var(--redup);min-height:34px;width:34px;padding:0;font-size:20px;line-height:1;border-radius:10px}
+.btn-hapus:hover{color:var(--merah);background:#FDE8E4}
 .penuh{width:100%}
-.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--garis);background:#fff;font-weight:600;font-size:14px}
-.chip[aria-pressed="true"]{background:var(--utama);border-color:var(--utama);color:#fff}
+
+/* Chip pilihan */
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:999px;border:2px solid var(--tinta);background:#fff;font-weight:700;font-size:14px;transition:transform .08s,background .15s}
+.chip[aria-pressed="true"]{background:var(--aksen);box-shadow:2px 2px 0 var(--tinta);transform:translate(-1px,-1px)}
+
 .redup{color:var(--redup)}
 .kecil{font-size:13px}
 .angka{font-variant-numeric:tabular-nums}
 .kosong{padding:18px;text-align:center;color:var(--redup);font-size:14px}
-.toast{position:fixed;left:50%;bottom:20px;z-index:50;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:999px;background:var(--utama);color:#fff;font-size:14px;font-weight:600;transition:opacity .2s,transform .2s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:22px;z-index:50;transform:translate(-50%,20px);opacity:0;padding:11px 18px;border-radius:14px;border:2px solid var(--tinta);background:var(--aksen);color:var(--tinta);font-size:14px;font-weight:800;box-shadow:var(--bayang);transition:opacity .2s,transform .2s;pointer-events:none;max-width:calc(100% - 32px)}
 .toast.tampil{opacity:1;transform:translate(-50%,0)}
-.pita{margin-top:28px;text-align:center;font-size:12.5px;color:var(--redup)}
-.pita a{color:var(--tinta);font-weight:700}
+.pita{margin-top:30px;text-align:center;font-size:12.5px;color:var(--redup)}
+.pita a{color:var(--tinta);font-weight:800}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
