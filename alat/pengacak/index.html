@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengacak Nama &amp; Pembagi Kelompok</title>
+<meta name="description" content="Tempel daftar nama, lalu undi pemenang atau bagi ke beberapa kelompok secara adil. Cocok untuk guru, panitia, dan komunitas.">
+<meta name="theme-color" content="#0F2A24">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../alat.css">
+<style>
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--lembut);margin-bottom:12px}
+.seg button{flex:1;border:0;background:transparent;padding:10px;border-radius:10px;font-weight:700;font-size:15px}
+.seg button[aria-pressed="true"]{background:#fff;box-shadow:0 2px 8px -4px rgba(0,0,0,.3)}
+.panggung{display:grid;place-items:center;min-height:170px;border-radius:20px;background:var(--utama);color:#fff;text-align:center;padding:18px;overflow:hidden}
+.panggung small{display:block;font-size:13px;opacity:.7;margin-bottom:6px}
+.panggung b{display:block;font:800 clamp(30px,8vw,46px)/1.1 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.panggung.acak b{opacity:.85;filter:blur(.4px)}
+.panggung.menang b{color:var(--emas);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.riwayat{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.riwayat span{padding:4px 10px;border-radius:999px;background:var(--lembut);font-size:13px;font-weight:600}
+.kelompok{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kelompok div{border:1.5px solid var(--garis);border-radius:16px;padding:12px}
+.kelompok b{display:block;font:800 15px/1.2 var(--display);margin-bottom:6px;color:var(--utama)}
+.kelompok ol{margin:0;padding-left:20px;font-size:14px}
+.saklar{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}
+.saklar input{width:20px;height:20px;accent-color:var(--utama)}
+.atur{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.atur .isian{width:90px}
+.konfeti{position:fixed;inset:0;pointer-events:none;z-index:40}
+</style>
+</head>
+<body>
+<div class="wadah">
+  <header class="kepala">
+    <div><h1>Pengacak &amp; Kelompok</h1><p>Undi pemenang atau bagi kelompok secara adil.</p></div>
+    <a class="kembali" href="/produk.html?p=alat-pengacak">Tentang</a>
+  </header>
+
+  <section class="kartu">
+    <div class="baris" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0"><label for="nama">Daftar nama</label></h2><span class="redup kecil angka" id="jumlah-nama">0 nama</span></div>
+    <textarea class="isian" id="nama" placeholder="Tempel daftar nama, satu nama per baris (atau dipisah koma)&#10;Andi&#10;Budi&#10;Citra"></textarea>
+    <div class="baris" style="margin-top:8px;flex-wrap:wrap">
+      <button class="btn btn-kecil" type="button" id="rapikan">Rapikan &amp; hapus nama ganda</button>
+      <button class="btn btn-kecil" type="button" id="contoh">Isi contoh</button>
+    </div>
+  </section>
+
+  <section class="kartu">
+    <div class="seg" role="group" aria-label="Mode">
+      <button type="button" data-mode="undi" aria-pressed="true">🎉 Undi pemenang</button>
+      <button type="button" data-mode="kelompok" aria-pressed="false">👥 Bagi kelompok</button>
+    </div>
+
+    <div id="mode-undi">
+      <div class="panggung" id="panggung" aria-live="polite"><div><small id="label-panggung">Siap mengundi</small><b id="hasil-undi">?</b></div></div>
+      <label class="saklar"><input type="checkbox" id="kecualikan" checked> Jangan undi lagi nama yang sudah menang</label>
+      <div class="baris" style="margin-top:12px">
+        <button class="btn btn-emas isi" type="button" id="undi" style="min-height:54px;font-size:17px">Undi nama</button>
+        <button class="btn" type="button" id="ulang-undi">Ulang</button>
+      </div>
+      <div id="wadah-riwayat" hidden><p class="redup kecil" style="margin:14px 0 0">Sudah terpilih (urutan undian):</p><div class="riwayat" id="riwayat"></div></div>
+    </div>
+
+    <div id="mode-kelompok" hidden>
+      <div class="atur">
+        <label for="jumlah-kelompok">Bagi menjadi</label>
+        <input class="isian angka" id="jumlah-kelompok" type="number" min="2" max="50" value="4">
+        <select class="isian" id="satuan" style="width:auto" aria-label="Satuan pembagian"><option value="kelompok">kelompok</option><option value="orang">orang per kelompok</option></select>
+      </div>
+      <button class="btn btn-emas penuh" type="button" id="bagi" style="margin-top:12px;min-height:54px;font-size:17px">Bagi kelompok</button>
+      <div class="kelompok" id="hasil-kelompok" aria-live="polite"></div>
+      <button class="btn btn-hijau penuh" type="button" id="salin-kelompok" style="margin-top:12px" hidden>Salin hasil</button>
+    </div>
+  </section>
+  <p class="pita">Dibuat oleh <a href="/">Olpivandrey</a> · Pengacakan memakai generator acak bawaan browser</p>
+</div>
+<canvas class="konfeti" id="konfeti" aria-hidden="true"></canvas>
+
+<script src="../alat.js"></script>
+<script>
+(function () {
+  var A = window.Alat, KUNCI = "olpi-pengacak-v1", $ = function (id) { return document.getElementById(id); };
+  var hemat = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var d = A.ambil(KUNCI, { teks: "", terpilih: [], jumlah: 4, satuan: "kelompok" });
+
+  function daftarNama() { return $("nama").value.split(/[\n,;]+/).map(function (s) { return s.replace(/^\s*\d+[.)]\s*/, "").trim(); }).filter(Boolean); }
+  function perbaruiJumlah() { var n = daftarNama().length; $("jumlah-nama").textContent = n + " nama"; }
+  $("nama").value = d.teks; perbaruiJumlah();
+  $("nama").addEventListener("input", function () { d.teks = this.value; A.simpan(KUNCI, d); perbaruiJumlah(); });
+  $("rapikan").addEventListener("click", function () {
+    var lihat = {}, hasil = daftarNama().filter(function (n) { var k = n.toLowerCase(); if (lihat[k]) return false; lihat[k] = 1; return true; });
+    var dibuang = daftarNama().length - hasil.length;
+    $("nama").value = hasil.join("\n"); d.teks = $("nama").value; A.simpan(KUNCI, d); perbaruiJumlah();
+    A.toast(dibuang ? dibuang + " nama ganda dihapus" : "Daftar sudah rapi");
+  });
+  $("contoh").addEventListener("click", function () {
+    if ($("nama").value.trim() && !confirm("Ganti daftar nama dengan contoh?")) return;
+    $("nama").value = ["Andi", "Budi", "Citra", "Dewi", "Eka", "Fajar", "Gita", "Hadi", "Indah", "Joko", "Kiki", "Lina"].join("\n");
+    d.teks = $("nama").value; A.simpan(KUNCI, d); perbaruiJumlah();
+  });
+
+  document.querySelectorAll("[data-mode]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("[data-mode]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      $("mode-undi").hidden = b.dataset.mode !== "undi"; $("mode-kelompok").hidden = b.dataset.mode !== "kelompok";
+    });
+  });
+
+  // ===== Undi pemenang =====
+  var sedangUndi = false;
+  function gambarRiwayat() {
+    $("wadah-riwayat").hidden = !d.terpilih.length;
+    $("riwayat").innerHTML = ""; d.terpilih.forEach(function (n, i) { var s = document.createElement("span"); s.textContent = (i + 1) + ". " + n; $("riwayat").appendChild(s); });
+  }
+  $("undi").addEventListener("click", function () {
+    if (sedangUndi) return;
+    var semua = daftarNama(), calon = $("kecualikan").checked ? semua.filter(function (n) { return d.terpilih.indexOf(n) < 0; }) : semua;
+    if (!semua.length) return A.toast("Tempel daftar nama dulu");
+    if (!calon.length) return A.toast("Semua nama sudah terpilih. Tekan Ulang untuk mulai lagi.");
+    var pemenang = calon[A.acakIndeks(calon.length)], panggung = $("panggung"), el = $("hasil-undi");
+    sedangUndi = true; $("undi").disabled = true;
+    panggung.classList.remove("menang"); panggung.classList.add("acak"); $("label-panggung").textContent = "Mengundi…";
+    var mulai = performance.now(), lama = hemat ? 0 : 2200, jeda = 50;
+    (function putar() {
+      var t = performance.now() - mulai;
+      if (t < lama) { el.textContent = calon[A.acakIndeks(calon.length)]; jeda = 50 + Math.pow(t / lama, 2) * 260; setTimeout(putar, jeda); return; }
+      el.textContent = pemenang; panggung.classList.remove("acak"); void panggung.offsetWidth; panggung.classList.add("menang");
+      $("label-panggung").textContent = "Terpilih!";
+      d.terpilih.push(pemenang); A.simpan(KUNCI, d); gambarRiwayat(); konfeti();
+      sedangUndi = false; $("undi").disabled = false; $("undi").textContent = "Undi lagi";
+    })();
+  });
+  $("ulang-undi").addEventListener("click", function () { d.terpilih = []; A.simpan(KUNCI, d); gambarRiwayat(); $("hasil-undi").textContent = "?"; $("label-panggung").textContent = "Siap mengundi"; $("panggung").classList.remove("menang"); $("undi").textContent = "Undi nama"; });
+
+  function konfeti() {
+    if (hemat) return;
+    var c = $("konfeti"), x = c.getContext("2d"), W = c.width = innerWidth, H = c.height = innerHeight, warna = ["#F5B323", "#1E9E55", "#C2412D", "#2F6FD0", "#ffffff"];
+    var p = Array.from({ length: 120 }, function () { return { x: W / 2, y: H * .35, vx: (Math.random() - .5) * 12, vy: -Math.random() * 12 - 4, r: Math.random() * 6 + 3, w: warna[Math.floor(Math.random() * warna.length)], a: Math.random() * 6 }; });
+    var mulai = performance.now();
+    (function gerak(t) {
+      x.clearRect(0, 0, W, H);
+      p.forEach(function (q) { q.vy += .35; q.x += q.vx; q.y += q.vy; q.a += .2; x.save(); x.translate(q.x, q.y); x.rotate(q.a); x.fillStyle = q.w; x.fillRect(-q.r / 2, -q.r / 4, q.r, q.r / 2); x.restore(); });
+      if (t - mulai < 1800) requestAnimationFrame(gerak); else x.clearRect(0, 0, W, H);
+    })(mulai);
+  }
+
+  // ===== Bagi kelompok =====
+  $("jumlah-kelompok").value = d.jumlah; $("satuan").value = d.satuan;
+  var hasilKelompok = [];
+  $("bagi").addEventListener("click", function () {
+    var nama = daftarNama(), n = Math.max(1, parseInt($("jumlah-kelompok").value, 10) || 0);
+    d.jumlah = n; d.satuan = $("satuan").value; A.simpan(KUNCI, d);
+    if (nama.length < 2) return A.toast("Masukkan minimal 2 nama");
+    var k = d.satuan === "orang" ? Math.ceil(nama.length / n) : n;
+    if (k < 2) return A.toast("Jumlah kelompok minimal 2");
+    if (k > nama.length) return A.toast("Jumlah kelompok lebih banyak dari jumlah nama");
+    // Kocok lalu bagikan bergiliran, jadi selisih anggota antarkelompok paling banyak 1 orang
+    var kocok = A.kocok(nama); hasilKelompok = Array.from({ length: k }, function () { return []; });
+    kocok.forEach(function (nm, i) { hasilKelompok[i % k].push(nm); });
+    var w = $("hasil-kelompok"); w.innerHTML = "";
+    hasilKelompok.forEach(function (g, i) {
+      var div = document.createElement("div"), ol = document.createElement("ol");
+      div.innerHTML = "<b>Kelompok " + (i + 1) + " <span class='redup kecil'>(" + g.length + ")</span></b>";
+      g.forEach(function (nm) { var li = document.createElement("li"); li.textContent = nm; ol.appendChild(li); });
+      div.appendChild(ol); w.appendChild(div);
+    });
+    $("salin-kelompok").hidden = false; $("bagi").textContent = "Acak ulang";
+  });
+  $("salin-kelompok").addEventListener("click", function () {
+    if (!hasilKelompok.length) return;
+    A.salin(hasilKelompok.map(function (g, i) { return "*Kelompok " + (i + 1) + "*\n" + g.map(function (nm, j) { return (j + 1) + ". " + nm; }).join("\n"); }).join("\n\n"), "Hasil kelompok tersalin");
+  });
+  gambarRiwayat();
+})();
+</script>
+</body>
+</html>

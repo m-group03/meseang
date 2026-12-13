@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patungan &amp; Bagi Tagihan</title>
+<meta name="description" content="Hitung patungan makan atau acara: pajak, service, diskon, dan ongkir dibagi adil sesuai pesanan tiap orang. Salin rinciannya ke grup chat.">
+<meta name="theme-color" content="#0F2A24">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../alat.css">
+<style>
+.orang{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.orang .chip{min-height:38px;padding:0 6px 0 14px}
+.orang .chip button{border:0;background:transparent;width:28px;height:28px;border-radius:50%;font-size:16px;color:var(--redup)}
+.item{border:1.5px solid var(--garis);border-radius:16px;padding:12px;margin-bottom:10px}
+.item .baris + .siapa{margin-top:10px}
+.siapa{display:flex;flex-wrap:wrap;gap:6px}
+.siapa .chip{min-height:36px;font-size:13px;padding:0 12px}
+.siapa .semua{border-style:dashed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hasil{list-style:none;margin:0;padding:0}
+.hasil li{padding:12px 0;border-bottom:1px solid var(--lembut)}
+.hasil li:last-child{border-bottom:0}
+.hasil .atas{display:flex;justify-content:space-between;font-weight:700;font-size:16px}
+.hasil small{display:block;color:var(--redup);font-size:12.5px;margin-top:2px}
+.total-akhir{display:flex;justify-content:space-between;align-items:baseline;padding:14px;border-radius:16px;background:var(--utama);color:#fff;margin-top:10px}
+.total-akhir b{font:800 24px/1 var(--display)}
+.peringatan{margin-top:8px;padding:8px 12px;border-radius:12px;background:#FFF4D6;color:#7A5300;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wadah">
+  <header class="kepala">
+    <div><h1>Patungan</h1><p>Pajak, service, diskon, ongkir dibagi adil.</p></div>
+    <a class="kembali" href="/produk.html?p=alat-patungan">Tentang</a>
+  </header>
+
+  <section class="kartu">
+    <h2>1. Siapa saja yang ikut?</h2>
+    <form class="baris" id="form-orang" autocomplete="off">
+      <label class="sr" for="nama-orang">Nama</label>
+      <input class="isian isi" id="nama-orang" placeholder="Ketik nama, tekan Enter" enterkeyhint="enter">
+      <button class="btn btn-utama" type="submit">Tambah</button>
+    </form>
+    <div class="orang" id="daftar-orang"></div>
+  </section>
+
+  <section class="kartu">
+    <h2>2. Pesanan</h2>
+    <p class="redup kecil" style="margin-top:-4px">Ketuk nama yang ikut memesan. Item yang dipesan berdua dibagi rata ke keduanya.</p>
+    <div id="daftar-item"></div>
+    <button class="btn btn-kecil" type="button" id="tambah-item">+ Tambah pesanan</button>
+  </section>
+
+  <section class="kartu">
+    <h2>3. Biaya tambahan &amp; potongan</h2>
+    <div class="grid2">
+      <div><label class="label" for="pajak">Pajak (%)</label><input class="isian angka" id="pajak" inputmode="decimal" placeholder="11"></div>
+      <div><label class="label" for="service">Service (%)</label><input class="isian angka" id="service" inputmode="decimal" placeholder="5"></div>
+      <div><label class="label" for="diskon">Diskon (Rp atau %)</label><input class="isian" id="diskon" placeholder="20% atau 15.000"></div>
+      <div><label class="label" for="ongkir">Ongkir / parkir (Rp)</label><input class="isian angka" id="ongkir" inputmode="numeric" placeholder="0"></div>
+    </div>
+    <label class="label" for="cara-ongkir" style="margin-top:10px">Ongkir dibagi</label>
+    <select class="isian" id="cara-ongkir"><option value="proporsional">Sesuai besar pesanan</option><option value="rata">Rata ke semua orang</option></select>
+  </section>
+
+  <section class="kartu" aria-live="polite">
+    <h2>Tagihan per orang</h2>
+    <ul class="hasil" id="hasil"></ul>
+    <div id="peringatan"></div>
+    <div class="total-akhir"><span>Total semua</span><b id="total" class="angka">Rp0</b></div>
+    <div class="baris" style="margin-top:12px">
+      <button class="btn btn-hijau isi" type="button" id="salin">Salin rincian</button>
+      <button class="btn" type="button" id="reset">Mulai baru</button>
+    </div>
+  </section>
+  <p class="pita">Dibuat oleh <a href="/">Olpivandrey</a> · Tanpa login, tanpa iklan</p>
+</div>
+
+<script src="../alat.js"></script>
+<script>
+(function () {
+  var A = window.Alat, KUNCI = "olpi-patungan-v1", $ = function (id) { return document.getElementById(id); };
+  function baru() { return { orang: [], item: [{ nama: "", harga: 0, siapa: [] }], pajak: "", service: "", diskon: "", ongkir: 0, caraOngkir: "proporsional" }; }
+  var d = A.ambil(KUNCI, null) || baru();
+  var tunda; function simpan() { clearTimeout(tunda); tunda = setTimeout(function () { A.simpan(KUNCI, d); }, 250); }
+
+  $("form-orang").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nama = $("nama-orang").value.trim().slice(0, 30); if (!nama) return;
+    var dasar = nama, n = 2; while (d.orang.indexOf(nama) >= 0) nama = dasar + " " + n++;
+    d.orang.push(nama); $("nama-orang").value = ""; gambarOrang(); gambarItem(); hitung();
+  });
+  function gambarOrang() {
+    var w = $("daftar-orang"); w.innerHTML = "";
+    if (!d.orang.length) { w.innerHTML = '<span class="redup kecil">Belum ada peserta.</span>'; return; }
+    d.orang.forEach(function (o) {
+      var s = document.createElement("span"); s.className = "chip"; s.textContent = o;
+      var b = document.createElement("button"); b.type = "button"; b.textContent = "×"; b.setAttribute("aria-label", "Hapus " + o);
+      b.addEventListener("click", function () { d.orang = d.orang.filter(function (x) { return x !== o; }); d.item.forEach(function (it) { it.siapa = it.siapa.filter(function (x) { return x !== o; }); }); gambarOrang(); gambarItem(); hitung(); });
+      s.appendChild(b); w.appendChild(s);
+    });
+  }
+  function gambarItem() {
+    var w = $("daftar-item"); w.innerHTML = "";
+    d.item.forEach(function (it, i) {
+      var box = document.createElement("div"); box.className = "item";
+      box.innerHTML = '<div class="baris"><input class="isian isi" placeholder="Nama pesanan" aria-label="Nama pesanan ' + (i + 1) + '"><input class="isian angka" style="width:120px;flex:none" inputmode="numeric" placeholder="Harga" aria-label="Harga"><button class="btn-hapus" type="button" aria-label="Hapus pesanan">×</button></div><div class="siapa"></div>';
+      var f = box.querySelectorAll("input");
+      f[0].value = it.nama; f[1].value = it.harga ? A.format(it.harga) : "";
+      f[0].addEventListener("input", function () { it.nama = this.value; hitung(); });
+      A.isianRupiah(f[1]); f[1].addEventListener("input", function () { it.harga = A.angka(this.value); hitung(); });
+      box.querySelector(".btn-hapus").addEventListener("click", function () { d.item.splice(i, 1); if (!d.item.length) d.item.push({ nama: "", harga: 0, siapa: [] }); gambarItem(); hitung(); });
+      var siapa = box.querySelector(".siapa");
+      if (!d.orang.length) siapa.innerHTML = '<span class="redup kecil">Tambahkan peserta dulu di langkah 1.</span>';
+      d.orang.forEach(function (o) {
+        var c = document.createElement("button"); c.type = "button"; c.className = "chip"; c.textContent = o; c.setAttribute("aria-pressed", String(it.siapa.indexOf(o) >= 0));
+        c.addEventListener("click", function () { var k = it.siapa.indexOf(o); if (k >= 0) it.siapa.splice(k, 1); else it.siapa.push(o); c.setAttribute("aria-pressed", String(k < 0)); hitung(); });
+        siapa.appendChild(c);
+      });
+      if (d.orang.length > 1) {
+        var s = document.createElement("button"); s.type = "button"; s.className = "chip semua"; s.textContent = "Semua";
+        s.addEventListener("click", function () { it.siapa = it.siapa.length === d.orang.length ? [] : d.orang.slice(); gambarItem(); hitung(); });
+        siapa.appendChild(s);
+      }
+      w.appendChild(box);
+    });
+  }
+  $("tambah-item").addEventListener("click", function () { d.item.push({ nama: "", harga: 0, siapa: [] }); gambarItem(); hitung(); var b = $("daftar-item").lastChild; b.querySelector("input").focus(); });
+
+  ["pajak", "service", "diskon"].forEach(function (k) { $(k).value = d[k] || ""; $(k).addEventListener("input", function () { d[k] = this.value; hitung(); }); });
+  A.isianRupiah($("ongkir")); $("ongkir").value = d.ongkir ? A.format(d.ongkir) : "";
+  $("ongkir").addEventListener("input", function () { d.ongkir = A.angka(this.value); hitung(); });
+  $("cara-ongkir").value = d.caraOngkir; $("cara-ongkir").addEventListener("change", function () { d.caraOngkir = this.value; hitung(); });
+
+  var hasilTerakhir = null;
+  function persen(t) { return Math.max(0, parseFloat(String(t || "").replace(",", ".")) || 0); }
+  function hitung() {
+    var porsi = {}; d.orang.forEach(function (o) { porsi[o] = 0; });
+    var tanpaPemilik = 0;
+    d.item.forEach(function (it) {
+      if (!it.harga) return;
+      var s = it.siapa.filter(function (o) { return o in porsi; });
+      if (!s.length) { tanpaPemilik += it.harga; return; }
+      s.forEach(function (o) { porsi[o] += it.harga / s.length; });
+    });
+    var sub = Object.keys(porsi).reduce(function (a, o) { return a + porsi[o]; }, 0);
+    var t = String(d.diskon || "").trim(), diskon = /%$/.test(t) ? sub * Math.min(100, persen(t)) / 100 : Math.min(sub, A.angka(t));
+    var setelahDiskon = sub - diskon;
+    // Urutan umum restoran: diskon dulu, lalu service, lalu pajak dari (harga + service)
+    var service = setelahDiskon * persen(d.service) / 100, pajak = (setelahDiskon + service) * persen(d.pajak) / 100;
+    var ongkir = d.ongkir || 0, n = d.orang.length;
+    var hasil = d.orang.map(function (o) {
+      var bagian = sub ? porsi[o] / sub : 0;
+      var dk = diskon * bagian, sv = service * bagian, pj = pajak * bagian;
+      var og = d.caraOngkir === "rata" ? (n ? ongkir / n : 0) : (sub ? ongkir * bagian : (n ? ongkir / n : 0));
+      return { nama: o, pesanan: porsi[o], diskon: dk, service: sv, pajak: pj, ongkir: og, total: porsi[o] - dk + sv + pj + og };
+    });
+    // Bulatkan ke rupiah, selisih pembulatan ditaruh ke tagihan terbesar agar jumlahnya pas
+    var totalAsli = setelahDiskon + service + pajak + (n ? ongkir : 0);
+    hasil.forEach(function (h) { h.bulat = Math.round(h.total); });
+    var selisih = Math.round(totalAsli) - hasil.reduce(function (a, h) { return a + h.bulat; }, 0);
+    if (hasil.length && selisih) { hasil.slice().sort(function (a, b) { return b.total - a.total; })[0].bulat += selisih; }
+    hasilTerakhir = { hasil: hasil, total: Math.round(totalAsli), diskon: diskon, service: service, pajak: pajak, ongkir: ongkir };
+
+    var ul = $("hasil"); ul.innerHTML = "";
+    if (!hasil.length) ul.innerHTML = '<li class="kosong">Tambahkan peserta dan pesanan untuk melihat tagihan.</li>';
+    hasil.forEach(function (h) {
+      var li = document.createElement("li"), rinci = ["pesanan " + A.rupiah(h.pesanan)];
+      if (h.diskon) rinci.push("diskon −" + A.rupiah(h.diskon));
+      if (h.service) rinci.push("service " + A.rupiah(h.service));
+      if (h.pajak) rinci.push("pajak " + A.rupiah(h.pajak));
+      if (h.ongkir) rinci.push("ongkir " + A.rupiah(h.ongkir));
+      li.innerHTML = '<div class="atas"><span></span><span class="angka"></span></div><small></small>';
+      li.querySelector(".atas span").textContent = h.nama; li.querySelector(".angka").textContent = A.rupiah(h.bulat); li.querySelector("small").textContent = rinci.join(" · ");
+      ul.appendChild(li);
+    });
+    $("total").textContent = A.rupiah(hasilTerakhir.total);
+    $("peringatan").innerHTML = tanpaPemilik ? '<div class="peringatan">Ada pesanan senilai ' + A.rupiah(tanpaPemilik) + ' yang belum dipilih pemesannya, jadi belum dihitung.</div>' : "";
+    simpan();
+  }
+
+  $("salin").addEventListener("click", function () {
+    var h = hasilTerakhir; if (!h || !h.hasil.length || !h.total) return A.toast("Belum ada tagihan untuk disalin");
+    var teks = "🧾 *Rincian patungan*\n" + h.hasil.map(function (x) { return "• " + x.nama + ": *" + A.rupiah(x.bulat) + "*"; }).join("\n") +
+      "\n\nTotal: " + A.rupiah(h.total) +
+      (h.diskon || h.service || h.pajak || h.ongkir ? "\n(" + [h.diskon ? "diskon " + A.rupiah(h.diskon) : "", h.service ? "service " + A.rupiah(h.service) : "", h.pajak ? "pajak " + A.rupiah(h.pajak) : "", h.ongkir ? "ongkir " + A.rupiah(h.ongkir) : ""].filter(Boolean).join(", ") + " sudah termasuk)" : "");
+    A.salin(teks, "Rincian tersalin, tempel di grup chat");
+  });
+  $("reset").addEventListener("click", function () {
+    if (!confirm("Mulai patungan baru? Daftar peserta tetap disimpan.")) return;
+    var o = d.orang; d = baru(); d.orang = o;
+    ["pajak", "service", "diskon"].forEach(function (k) { $(k).value = ""; }); $("ongkir").value = ""; $("cara-ongkir").value = d.caraOngkir;
+    gambarOrang(); gambarItem(); hitung();
+  });
+  gambarOrang(); gambarItem(); hitung();
+})();
+</script>
+</body>
+</html>

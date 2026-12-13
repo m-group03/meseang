@@ -10,7 +10,7 @@ window.KATEGORI = [
   { id: "langganan", nama: "Langganan aplikasi", ket: "Aplikasi siap pakai yang dibayar bulanan atau tahunan, sudah termasuk pembaruan.", warna: "#BFE3FF", siap: true },
   { id: "undangan", nama: "Undangan digital", ket: "Template undangan pernikahan, aqiqah, dan acara lain, atau dibuatkan sesuai pesanan.", warna: "#FFD3E2", siap: true },
   { id: "website", nama: "Template website", ket: "Website siap pakai untuk usaha, sekolah, dan profil pribadi. Tinggal ganti isi.", warna: "#C9F0D9", siap: true },
-  { id: "aplikasi", nama: "Template aplikasi", ket: "Kode aplikasi siap dikembangkan, dibeli sekali dan jadi milik Anda.", warna: "#FFE6A8", siap: false }
+  { id: "aplikasi", nama: "Template aplikasi", ket: "Aplikasi web ringan yang bisa langsung dicoba gratis, atau dipasang dengan nama dan logo usaha Anda.", warna: "#FFE6A8", siap: true }
 ];
 
 window.PRODUK = [
@@ -127,6 +127,76 @@ window.PRODUK = [
     halaman: "",
     demo: "/template/showroom-3d/",
     labelDemo: "Lihat contoh: Studio Showcase"
+  },
+  {
+    slug: "alat-catatan-pengeluaran",
+    kategori: "aplikasi",
+    nama: "Catatan Pengeluaran Kilat",
+    jenis: "Aplikasi web",
+    ringkas: "Catat pengeluaran kurang dari 5 detik: ketik nominal, ketuk kategori, simpan. Sisa anggaran harian dan mingguan langsung terlihat.",
+    deskripsi: ["Aplikasi catatan keuangan yang sengaja dibuat sesederhana mungkin, karena kebanyakan orang berhenti mencatat ketika aplikasinya terlalu ribet.", "Tanpa login: data tersimpan di HP atau komputer pengguna sendiri, dan bisa diekspor ke Excel kapan saja."],
+    isi: ["Input nominal dan kategori dalam satu layar", "Sisa anggaran harian/mingguan otomatis, bilah berubah merah saat lewat batas", "Riwayat hari ini dan minggu ini, bisa dihapus per catatan", "Ekspor CSV yang langsung rapi di Excel", "Tanpa login, tanpa iklan"],
+    harga: "Gratis dipakai. Versi dengan nama, logo, dan alamat web sendiri: tanyakan lewat WhatsApp",
+    gambar: ["/gambar/alat-pengeluaran.webp"],
+    halaman: "",
+    demo: "/alat/catatan-pengeluaran/",
+    labelDemo: "Buka aplikasinya"
+  },
+  {
+    slug: "alat-kwitansi",
+    kategori: "aplikasi",
+    nama: "Kwitansi & Invoice Instan",
+    jenis: "Aplikasi web",
+    ringkas: "Isi penjual, pembeli, dan barang; total, diskon, dan ongkir terhitung otomatis. Stempel Lunas/Belum Lunas, unduh gambar atau PDF siap kirim ke WhatsApp.",
+    deskripsi: ["Bukti transaksi rapi untuk UMKM, freelancer, dan penjual online tanpa perlu mengedit dokumen manual.", "Hasilnya bisa diunduh sebagai gambar, disimpan sebagai PDF, atau langsung dibagikan ke WhatsApp dari HP."],
+    isi: ["Invoice atau kwitansi, nomor dan tanggal otomatis", "Daftar barang/jasa dengan subtotal, diskon (Rp atau %), dan ongkir", "Stempel visual Lunas / Belum Lunas", "Unduh gambar PNG, simpan PDF, atau kirim langsung", "Data penjual diingat untuk dokumen berikutnya"],
+    harga: "Gratis dipakai. Versi dengan nama, logo, dan alamat web sendiri: tanyakan lewat WhatsApp",
+    gambar: ["/gambar/alat-kwitansi.webp"],
+    halaman: "",
+    demo: "/alat/kwitansi/",
+    labelDemo: "Buka aplikasinya"
+  },
+  {
+    slug: "alat-patungan",
+    kategori: "aplikasi",
+    nama: "Patungan & Bagi Tagihan",
+    jenis: "Aplikasi web",
+    ringkas: "Masukkan peserta dan pesanan, centang siapa yang memesan. Pajak, service, diskon, dan ongkir dibagi adil sesuai pesanan, lalu salin rinciannya ke grup chat.",
+    deskripsi: ["Tidak perlu lagi menghitung manual saat makan bersama atau patungan acara.", "Pesanan yang dimakan bersama dibagi rata ke pemesannya, biaya tambahan dibagi proporsional, dan pembulatan rupiah dibuat pas dengan total struk."],
+    isi: ["Daftar peserta dan pesanan, satu pesanan bisa untuk beberapa orang", "Pajak, service, diskon, dan ongkir dibagi proporsional (ongkir juga bisa rata)", "Rincian per orang yang mudah dicek", "Salin teks rapi untuk grup WhatsApp dengan satu ketukan"],
+    harga: "Gratis dipakai. Versi dengan nama, logo, dan alamat web sendiri: tanyakan lewat WhatsApp",
+    gambar: ["/gambar/alat-patungan.webp"],
+    halaman: "",
+    demo: "/alat/patungan/",
+    labelDemo: "Buka aplikasinya"
+  },
+  {
+    slug: "alat-catatan-kilat",
+    kategori: "aplikasi",
+    nama: "Catatan Kilat & To-Do Harian",
+    jenis: "Aplikasi web",
+    ringkas: "Papan catatan sementara dan daftar tugas harian dalam satu layar, dengan timer fokus 25 menit. Bersih otomatis besok, dan bisa dibagikan sebagai tautan baca-saja.",
+    deskripsi: ["Tempat menulis cepat untuk pekerja dan pelajar: tempel teks sementara, susun tugas hari ini, lalu fokus dengan timer Pomodoro.", "Catatan bisa dikirim sebagai tautan baca-saja tanpa membuat file. Isinya tersimpan di dalam tautan itu sendiri, bukan di server."],
+    isi: ["Papan teks bebas dan checklist tugas", "Timer fokus 25 menit dan istirahat 5 menit, dengan bunyi dan getar", "Bersih otomatis saat hari berganti (bisa dipulihkan)", "Tautan baca-saja tanpa server", "Tersimpan otomatis di perangkat"],
+    harga: "Gratis dipakai. Versi dengan nama, logo, dan alamat web sendiri: tanyakan lewat WhatsApp",
+    gambar: ["/gambar/alat-catatan-kilat.webp"],
+    halaman: "",
+    demo: "/alat/catatan-kilat/",
+    labelDemo: "Buka aplikasinya"
+  },
+  {
+    slug: "alat-pengacak",
+    kategori: "aplikasi",
+    nama: "Pengacak Nama & Pembagi Kelompok",
+    jenis: "Aplikasi web",
+    ringkas: "Tempel daftar nama, lalu undi pemenang dengan animasi atau bagi ke beberapa kelompok secara adil. Cocok untuk guru, panitia, dan komunitas.",
+    deskripsi: ["Pengacakan memakai generator acak bawaan browser, jadi hasilnya adil dan tidak bisa ditebak.", "Pembagian kelompok dibuat seimbang: selisih jumlah anggota antarkelompok paling banyak satu orang."],
+    isi: ["Tempel nama langsung dari daftar teks, nama ganda bisa dirapikan", "Undi 1 pemenang dengan animasi dan konfeti", "Nama yang sudah menang bisa dikecualikan di putaran berikutnya", "Bagi ke X kelompok atau X orang per kelompok", "Salin hasil kelompok untuk dibagikan"],
+    harga: "Gratis dipakai. Versi dengan nama, logo, dan alamat web sendiri: tanyakan lewat WhatsApp",
+    gambar: ["/gambar/alat-pengacak.webp"],
+    halaman: "",
+    demo: "/alat/pengacak/",
+    labelDemo: "Buka aplikasinya"
   }
 ];
 

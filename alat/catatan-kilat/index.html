@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catatan Kilat &amp; To-Do Harian</title>
+<meta name="description" content="Papan catatan sementara dan daftar tugas harian dengan timer fokus 25 menit. Bersih otomatis besok, bisa dibagikan sebagai tautan baca-saja.">
+<meta name="theme-color" content="#0F2A24">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../alat.css">
+<style>
+.timer{display:flex;align-items:center;gap:14px;background:var(--utama);color:#fff;border-radius:22px;padding:14px 16px}
+.timer .waktu{font:800 40px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:118px}
+.timer .ket{flex:1;font-size:13px;opacity:.8}
+.timer .ket b{display:block;font-size:15px;opacity:1}
+.timer .btn{min-height:42px}
+.timer .btn-garis{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.timer .bilah{height:4px;border-radius:999px;background:rgba(255,255,255,.2);margin-top:8px;overflow:hidden}
+.timer .bilah i{display:block;height:100%;background:var(--emas)}
+.tugas{list-style:none;margin:0;padding:0}
+.tugas li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--lembut)}
+.tugas li:last-child{border-bottom:0}
+.tugas input[type=checkbox]{width:22px;height:22px;accent-color:var(--hijau);flex:none}
+.tugas span{flex:1;min-width:0;overflow-wrap:anywhere}
+.tugas li.selesai span{text-decoration:line-through;color:var(--redup)}
+.kemajuan{font-size:13px;color:var(--redup)}
+.spanduk{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#FFF4D6;color:#7A5300;font-size:14px;margin-bottom:12px}
+.spanduk span{flex:1}
+.baca{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.6;padding:14px;border-radius:14px;background:var(--lembut)}
+.saklar{display:flex;align-items:center;gap:8px;font-size:14px}
+.saklar input{width:20px;height:20px;accent-color:var(--utama)}
+</style>
+</head>
+<body>
+<div class="wadah">
+  <header class="kepala">
+    <div><h1>Catatan Kilat</h1><p id="tanggal-hari"></p></div>
+    <a class="kembali" href="/produk.html?p=alat-catatan-kilat">Tentang</a>
+  </header>
+
+  <!-- Tampilan baca-saja (dibuka dari tautan bagikan) -->
+  <section id="mode-baca" hidden>
+    <div class="spanduk"><span>Ini catatan baca-saja yang dibagikan kepada Anda.</span></div>
+    <div class="kartu">
+      <h2>Catatan</h2>
+      <div class="baca" id="baca-teks"></div>
+      <h2 style="margin-top:16px" id="baca-judul-tugas">Tugas</h2>
+      <ul class="tugas" id="baca-tugas"></ul>
+      <div class="baris" style="margin-top:14px;flex-wrap:wrap">
+        <button class="btn btn-utama" type="button" id="salin-baca">Salin teks</button>
+        <button class="btn" type="button" id="jadikan-milik">Simpan sebagai catatan saya</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="mode-tulis">
+    <div id="spanduk-kemarin"></div>
+    <section class="timer" aria-live="polite">
+      <div><div class="waktu" id="waktu">25:00</div><div class="bilah"><i id="bilah-timer" style="width:0"></i></div></div>
+      <div class="ket"><b id="fase">Fokus</b><span id="putaran">Putaran 1</span></div>
+      <button class="btn btn-emas" type="button" id="mulai">Mulai</button>
+      <button class="btn btn-garis btn-kecil" type="button" id="ulang" aria-label="Atur ulang timer">↺</button>
+    </section>
+
+    <section class="kartu" style="margin-top:12px">
+      <div class="baris" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Tugas hari ini</h2><span class="kemajuan angka" id="kemajuan"></span></div>
+      <form class="baris" id="form-tugas" autocomplete="off">
+        <label class="sr" for="tugas-baru">Tugas baru</label>
+        <input class="isian isi" id="tugas-baru" placeholder="Tambah tugas, tekan Enter" enterkeyhint="enter" maxlength="140">
+        <button class="btn btn-utama" type="submit">Tambah</button>
+      </form>
+      <ul class="tugas" id="daftar-tugas" style="margin-top:6px"></ul>
+    </section>
+
+    <section class="kartu">
+      <div class="baris" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0"><label for="teks">Papan catatan</label></h2><span class="redup kecil" id="status-simpan">Tersimpan otomatis</span></div>
+      <textarea class="isian" id="teks" style="min-height:200px" placeholder="Tempel teks sementara atau tulis apa saja di sini…"></textarea>
+      <div class="baris" style="margin-top:10px;flex-wrap:wrap">
+        <button class="btn btn-kecil" type="button" id="salin-teks">Salin teks</button>
+        <button class="btn btn-kecil" type="button" id="bagikan">Bagikan tautan baca-saja</button>
+      </div>
+    </section>
+
+    <section class="kartu">
+      <label class="saklar"><input type="checkbox" id="otomatis"> Bersihkan otomatis saat hari berganti</label>
+      <button class="btn btn-kecil" type="button" id="bersihkan" style="margin-top:12px;color:var(--merah)">Bersihkan sekarang</button>
+    </section>
+  </div>
+  <p class="pita">Dibuat oleh <a href="/">Olpivandrey</a> · Catatan hanya tersimpan di perangkat ini</p>
+</div>
+
+<script src="../alat.js"></script>
+<script>
+(function () {
+  var A = window.Alat, KUNCI = "olpi-catatan-kilat-v1", $ = function (id) { return document.getElementById(id); };
+  var hariIni = A.tanggalKunci();
+  $("tanggal-hari").textContent = new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" });
+  var d = A.ambil(KUNCI, null) || { tanggal: hariIni, teks: "", tugas: [], otomatis: true, kemarin: null };
+
+  // ===== Tautan baca-saja: isi dimampatkan ke dalam alamat (#baca=...), tanpa server =====
+  function keBase64Url(bytes) { var s = ""; bytes.forEach(function (b) { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function dariBase64Url(t) { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; var s = atob(t), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+  function mampatkan(obj) {
+    var data = new TextEncoder().encode(JSON.stringify(obj));
+    if (!window.CompressionStream) return Promise.resolve("0" + keBase64Url(data));
+    var aliran = new Blob([data]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+    return new Response(aliran).arrayBuffer().then(function (b) { return "1" + keBase64Url(new Uint8Array(b)); });
+  }
+  function bukaMampatan(t) {
+    var jenis = t[0], bytes = dariBase64Url(t.slice(1));
+    var jadi = function (u) { return JSON.parse(new TextDecoder().decode(u)); };
+    if (jenis === "0") return Promise.resolve(jadi(bytes));
+    var aliran = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Response(aliran).arrayBuffer().then(function (b) { return jadi(new Uint8Array(b)); });
+  }
+
+  var hash = location.hash.match(/^#baca=(.+)$/);
+  if (hash) {
+    $("mode-tulis").hidden = true; $("mode-baca").hidden = false;
+    bukaMampatan(hash[1]).then(function (isi) {
+      $("baca-teks").textContent = isi.t || "(tidak ada teks)";
+      var ul = $("baca-tugas"); (isi.c || []).forEach(function (x) {
+        var li = document.createElement("li"); if (x[1]) li.className = "selesai";
+        li.innerHTML = '<input type="checkbox" disabled><span></span>'; li.querySelector("input").checked = !!x[1]; li.querySelector("span").textContent = x[0]; ul.appendChild(li);
+      });
+      if (!(isi.c || []).length) $("baca-judul-tugas").hidden = true;
+      $("salin-baca").onclick = function () { A.salin((isi.t || "") + ((isi.c || []).length ? "\n\n" + isi.c.map(function (x) { return (x[1] ? "☑ " : "☐ ") + x[0]; }).join("\n") : "")); };
+      $("jadikan-milik").onclick = function () {
+        if ((d.teks || d.tugas.length) && !confirm("Ganti catatan Anda di perangkat ini dengan catatan ini?")) return;
+        d.teks = isi.t || ""; d.tugas = (isi.c || []).map(function (x) { return { teks: x[0], selesai: !!x[1] }; }); d.tanggal = hariIni;
+        A.simpan(KUNCI, d); location.replace(location.pathname);
+      };
+    }).catch(function () { $("baca-teks").textContent = "Tautan ini rusak atau tidak lengkap."; });
+    return;
+  }
+
+  // ===== Hari berganti =====
+  if (d.tanggal !== hariIni) {
+    if (d.otomatis && (d.teks || d.tugas.length)) { d.kemarin = { teks: d.teks, tugas: d.tugas, tanggal: d.tanggal }; d.teks = ""; d.tugas = []; }
+    d.tanggal = hariIni; simpan();
+  }
+  function spandukKemarin() {
+    var w = $("spanduk-kemarin"); w.innerHTML = "";
+    if (!d.kemarin) return;
+    var s = document.createElement("div"); s.className = "spanduk";
+    s.innerHTML = '<span>Catatan kemarin sudah dibersihkan otomatis.</span><button class="btn btn-kecil" type="button">Pulihkan</button><button class="btn-hapus" type="button" aria-label="Tutup">×</button>';
+    var b = s.querySelectorAll("button");
+    b[0].onclick = function () { d.teks = d.kemarin.teks; d.tugas = d.kemarin.tugas; d.kemarin = null; simpan(); tampil(); };
+    b[1].onclick = function () { d.kemarin = null; simpan(); spandukKemarin(); };
+    w.appendChild(s);
+  }
+
+  var tunda;
+  function simpan() { A.simpan(KUNCI, d); }
+  $("teks").addEventListener("input", function () {
+    d.teks = this.value; $("status-simpan").textContent = "Menyimpan…";
+    clearTimeout(tunda); tunda = setTimeout(function () { simpan(); $("status-simpan").textContent = "Tersimpan otomatis"; }, 400);
+  });
+  $("form-tugas").addEventListener("submit", function (e) {
+    e.preventDefault(); var t = $("tugas-baru").value.trim(); if (!t) return;
+    d.tugas.push({ teks: t, selesai: false }); $("tugas-baru").value = ""; simpan(); gambarTugas();
+  });
+  function gambarTugas() {
+    var ul = $("daftar-tugas"); ul.innerHTML = "";
+    if (!d.tugas.length) ul.innerHTML = '<li class="kosong" style="justify-content:center">Belum ada tugas. Tulis satu yang paling penting dulu.</li>';
+    d.tugas.forEach(function (t, i) {
+      var li = document.createElement("li"); if (t.selesai) li.className = "selesai";
+      li.innerHTML = '<input type="checkbox"><span></span><button class="btn-hapus" type="button" aria-label="Hapus tugas">×</button>';
+      var cb = li.querySelector("input"); cb.checked = t.selesai; cb.setAttribute("aria-label", t.teks);
+      li.querySelector("span").textContent = t.teks;
+      cb.addEventListener("change", function () { t.selesai = cb.checked; simpan(); gambarTugas(); });
+      li.querySelector("button").addEventListener("click", function () { d.tugas.splice(i, 1); simpan(); gambarTugas(); });
+      ul.appendChild(li);
+    });
+    var sel = d.tugas.filter(function (t) { return t.selesai; }).length;
+    $("kemajuan").textContent = d.tugas.length ? sel + "/" + d.tugas.length + " selesai" : "";
+  }
+  function tampil() { $("teks").value = d.teks; $("otomatis").checked = d.otomatis; gambarTugas(); spandukKemarin(); }
+
+  $("otomatis").addEventListener("change", function () { d.otomatis = this.checked; simpan(); });
+  $("bersihkan").addEventListener("click", function () {
+    if ((d.teks || d.tugas.length) && !confirm("Bersihkan papan catatan dan semua tugas?")) return;
+    d.kemarin = null; d.teks = ""; d.tugas = []; simpan(); tampil(); A.toast("Papan bersih, siap dipakai lagi");
+  });
+  $("salin-teks").addEventListener("click", function () { if (!d.teks) return A.toast("Papan catatan masih kosong"); A.salin(d.teks); });
+  $("bagikan").addEventListener("click", function () {
+    if (!d.teks && !d.tugas.length) return A.toast("Belum ada isi untuk dibagikan");
+    mampatkan({ t: d.teks, c: d.tugas.map(function (t) { return [t.teks, t.selesai ? 1 : 0]; }) }).then(function (kode) {
+      var url = location.origin + location.pathname + "#baca=" + kode;
+      if (url.length > 8000) A.toast("Catatan terlalu panjang untuk tautan. Persingkat dulu.");
+      else if (navigator.share) navigator.share({ title: "Catatan", url: url }).catch(function () {});
+      else A.salin(url, "Tautan baca-saja tersalin");
+    });
+  });
+
+  // ===== Timer fokus (Pomodoro): 25 menit fokus, 5 menit istirahat =====
+  var FASE = { fokus: { menit: 25, nama: "Fokus" }, istirahat: { menit: 5, nama: "Istirahat" } };
+  var t = { fase: "fokus", sisa: 25 * 60, jalan: false, putaran: 1, akhir: 0 }, detak = null, judulAsli = document.title;
+  function bunyi() {
+    try { var ac = new (window.AudioContext || window.webkitAudioContext)(); [0, .25, .5].forEach(function (w) { var o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.2, ac.currentTime + w); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + w + .2); o.start(ac.currentTime + w); o.stop(ac.currentTime + w + .22); }); } catch (e) {}
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  }
+  function gambarTimer() {
+    var m = Math.floor(t.sisa / 60), s = t.sisa % 60, teks = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    $("waktu").textContent = teks; $("fase").textContent = FASE[t.fase].nama; $("putaran").textContent = "Putaran " + t.putaran;
+    $("mulai").textContent = t.jalan ? "Jeda" : (t.sisa < FASE[t.fase].menit * 60 ? "Lanjut" : "Mulai");
+    $("bilah-timer").style.width = (100 - t.sisa / (FASE[t.fase].menit * 60) * 100) + "%";
+    document.title = t.jalan ? teks + " · " + FASE[t.fase].nama : judulAsli;
+  }
+  function tik() {
+    t.sisa = Math.max(0, Math.round((t.akhir - Date.now()) / 1000));
+    if (t.sisa === 0) {
+      bunyi();
+      if (t.fase === "fokus") { t.fase = "istirahat"; A.toast("Waktunya istirahat 5 menit"); } else { t.fase = "fokus"; t.putaran++; A.toast("Ayo fokus lagi"); }
+      t.sisa = FASE[t.fase].menit * 60; t.akhir = Date.now() + t.sisa * 1000;
+    }
+    gambarTimer();
+  }
+  $("mulai").addEventListener("click", function () {
+    if (t.jalan) { clearInterval(detak); t.jalan = false; }
+    else { t.akhir = Date.now() + t.sisa * 1000; t.jalan = true; detak = setInterval(tik, 500); }
+    gambarTimer();
+  });
+  $("ulang").addEventListener("click", function () { clearInterval(detak); t = { fase: "fokus", sisa: 25 * 60, jalan: false, putaran: 1, akhir: 0 }; gambarTimer(); });
+  gambarTimer(); tampil();
+})();
+</script>
+</body>
+</html>
