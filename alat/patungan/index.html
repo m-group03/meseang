@@ -5,36 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patungan &amp; Bagi Tagihan</title>
 <meta name="description" content="Hitung patungan makan atau acara: pajak, service, diskon, dan ongkir dibagi adil sesuai pesanan tiap orang. Salin rinciannya ke grup chat.">
-<meta name="theme-color" content="#0F2A24">
+<meta name="theme-color" content="#FFB547">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../alat.css">
+<style>:root{--aksen:#FFB547;--aksen-muda:#FFEBCC}</style>
 <style>
-.orang{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.orang .chip{min-height:38px;padding:0 6px 0 14px}
+.orang{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.orang .chip{min-height:42px;padding:0 4px 0 4px;gap:8px;background:#fff}
 .orang .chip button{border:0;background:transparent;width:28px;height:28px;border-radius:50%;font-size:16px;color:var(--redup)}
-.item{border:1.5px solid var(--garis);border-radius:16px;padding:12px;margin-bottom:10px}
+.ava{width:32px;height:32px;flex:none;border-radius:50%;border:2px solid var(--tinta);display:inline-grid;place-items:center;font:800 13px/1 var(--display);color:var(--tinta)}
+.item{position:relative;border:2px solid var(--tinta);border-radius:18px;padding:12px;margin-bottom:12px;background:#fff}
+.item:nth-child(odd){background:var(--aksen-muda)}
 .item .baris + .siapa{margin-top:10px}
 .siapa{display:flex;flex-wrap:wrap;gap:6px}
-.siapa .chip{min-height:36px;font-size:13px;padding:0 12px}
+.siapa .chip{min-height:34px;font-size:13px;padding:0 12px}
 .siapa .semua{border-style:dashed}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hasil{list-style:none;margin:0;padding:0}
-.hasil li{padding:12px 0;border-bottom:1px solid var(--lembut)}
-.hasil li:last-child{border-bottom:0}
-.hasil .atas{display:flex;justify-content:space-between;font-weight:700;font-size:16px}
-.hasil small{display:block;color:var(--redup);font-size:12.5px;margin-top:2px}
-.total-akhir{display:flex;justify-content:space-between;align-items:baseline;padding:14px;border-radius:16px;background:var(--utama);color:#fff;margin-top:10px}
-.total-akhir b{font:800 24px/1 var(--display)}
-.peringatan{margin-top:8px;padding:8px 12px;border-radius:12px;background:#FFF4D6;color:#7A5300;font-size:13px}
+.hasil{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hasil li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:12px;border:2px solid var(--tinta);border-radius:18px;background:#fff}
+.hasil li.kosong{display:block;border-style:dashed}
+.hasil li .ava{width:44px;height:44px;font-size:17px;grid-row:span 3}
+.hasil .atas{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:16px}
+.hasil .atas .angka{font:800 19px/1 var(--display)}
+.hasil .porsi{height:10px;border-radius:999px;border:2px solid var(--tinta);background:var(--kertas);overflow:hidden}
+.hasil .porsi i{display:block;height:100%;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.hasil small{display:block;color:var(--redup);font-size:12.5px}
+.total-akhir{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border:2.5px solid var(--tinta);border-radius:20px;background:var(--aksen);margin-top:14px;box-shadow:var(--bayang);font-weight:800}
+.total-akhir b{font:800 28px/1 var(--display);letter-spacing:-.02em}
+.peringatan{margin-top:8px;padding:8px 12px;border-radius:12px;border:2px solid var(--tinta);background:#FFF4D6;color:#7A5300;font-size:13px}
+.struk-garis{height:12px;margin:-4px -16px 12px;background:radial-gradient(circle 6px at 50% 0,var(--kertas) 98%,transparent) 0 0/18px 12px repeat-x}
 </style>
 </head>
 <body>
 <div class="wadah">
+  <div class="puncak"><a href="/kategori.html?k=aplikasi">Aplikasi lain</a><a href="/produk.html?p=alat-patungan">Tentang aplikasi ini</a></div>
   <header class="kepala">
+    <span class="lencana-app" aria-hidden="true">🍕</span>
     <div><h1>Patungan</h1><p>Pajak, service, diskon, ongkir dibagi adil.</p></div>
-    <a class="kembali" href="/produk.html?p=alat-patungan">Tentang</a>
   </header>
 
   <section class="kartu">
@@ -97,7 +106,7 @@
     var w = $("daftar-orang"); w.innerHTML = "";
     if (!d.orang.length) { w.innerHTML = '<span class="redup kecil">Belum ada peserta.</span>'; return; }
     d.orang.forEach(function (o) {
-      var s = document.createElement("span"); s.className = "chip"; s.textContent = o;
+      var s = document.createElement("span"); s.className = "chip"; s.appendChild(avatar(o)); s.appendChild(document.createTextNode(o));
       var b = document.createElement("button"); b.type = "button"; b.textContent = "×"; b.setAttribute("aria-label", "Hapus " + o);
       b.addEventListener("click", function () { d.orang = d.orang.filter(function (x) { return x !== o; }); d.item.forEach(function (it) { it.siapa = it.siapa.filter(function (x) { return x !== o; }); }); gambarOrang(); gambarItem(); hitung(); });
       s.appendChild(b); w.appendChild(s);
@@ -136,6 +145,10 @@
   $("cara-ongkir").value = d.caraOngkir; $("cara-ongkir").addEventListener("change", function () { d.caraOngkir = this.value; hitung(); });
 
   var hasilTerakhir = null;
+  var WARNA_AVA = ["#FFB547", "#7DB8FF", "#FF8FB1", "#3DDC97", "#B69CFF", "#FFE14D", "#FF7A59", "#5ED3F3"];
+  function warnaOrang(nama) { var i = d.orang.indexOf(nama); return WARNA_AVA[(i < 0 ? 0 : i) % WARNA_AVA.length]; }
+  function inisial(nama) { return String(nama).trim().split(/\s+/).slice(0, 2).map(function (k) { return k.charAt(0); }).join("").toUpperCase() || "?"; }
+  function avatar(nama) { var s = document.createElement("span"); s.className = "ava"; s.setAttribute("aria-hidden", "true"); s.textContent = inisial(nama); s.style.background = warnaOrang(nama); return s; }
   function persen(t) { return Math.max(0, parseFloat(String(t || "").replace(",", ".")) || 0); }
   function hitung() {
     var porsi = {}; d.orang.forEach(function (o) { porsi[o] = 0; });
@@ -173,8 +186,11 @@
       if (h.service) rinci.push("service " + A.rupiah(h.service));
       if (h.pajak) rinci.push("pajak " + A.rupiah(h.pajak));
       if (h.ongkir) rinci.push("ongkir " + A.rupiah(h.ongkir));
-      li.innerHTML = '<div class="atas"><span></span><span class="angka"></span></div><small></small>';
+      li.innerHTML = '<div class="atas"><span></span><span class="angka"></span></div><div class="porsi"><i></i></div><small></small>';
+      li.insertBefore(avatar(h.nama), li.firstChild);
       li.querySelector(".atas span").textContent = h.nama; li.querySelector(".angka").textContent = A.rupiah(h.bulat); li.querySelector("small").textContent = rinci.join(" · ");
+      var maks = Math.max.apply(null, hasil.map(function (x) { return x.total; })) || 1, bar = li.querySelector(".porsi i");
+      bar.style.width = Math.max(4, h.total / maks * 100) + "%"; bar.style.background = warnaOrang(h.nama);
       ul.appendChild(li);
     });
     $("total").textContent = A.rupiah(hasilTerakhir.total);

@@ -5,39 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catatan Kilat &amp; To-Do Harian</title>
 <meta name="description" content="Papan catatan sementara dan daftar tugas harian dengan timer fokus 25 menit. Bersih otomatis besok, bisa dibagikan sebagai tautan baca-saja.">
-<meta name="theme-color" content="#0F2A24">
+<meta name="theme-color" content="#FFE14D">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../alat.css">
+<style>:root{--aksen:#FFE14D;--aksen-muda:#FFF6C2}</style>
 <style>
-.timer{display:flex;align-items:center;gap:14px;background:var(--utama);color:#fff;border-radius:22px;padding:14px 16px}
-.timer .waktu{font:800 40px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:118px}
-.timer .ket{flex:1;font-size:13px;opacity:.8}
-.timer .ket b{display:block;font-size:15px;opacity:1}
-.timer .btn{min-height:42px}
-.timer .btn-garis{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
-.timer .bilah{height:4px;border-radius:999px;background:rgba(255,255,255,.2);margin-top:8px;overflow:hidden}
-.timer .bilah i{display:block;height:100%;background:var(--emas)}
+.timer{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--tinta);color:#fff;border:2.5px solid var(--tinta);border-radius:26px;padding:16px;box-shadow:6px 6px 0 var(--aksen)}
+.cincin{position:relative;width:132px;height:132px}
+.cincin svg{width:100%;height:100%;transform:rotate(-90deg)}
+.cincin circle{fill:none;stroke-width:11}
+.cincin .jalur{stroke:rgba(255,255,255,.14)}
+.cincin .isi-cincin{stroke:var(--aksen);stroke-linecap:round;transition:stroke-dashoffset .9s linear,stroke .3s}
+.timer.istirahat .isi-cincin{stroke:#7CE0B0}
+.cincin .waktu{position:absolute;inset:0;display:grid;place-items:center;font:800 30px/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.timer .ket{font-size:13px;color:rgba(255,255,255,.7)}
+.timer .ket b{display:block;font:800 22px/1.1 var(--display);color:#fff}
+.timer .tombol{display:flex;gap:8px;margin-top:12px}
+.timer .btn{min-height:44px;border-color:#fff;box-shadow:3px 3px 0 #fff}
+.timer .btn-emas{background:var(--aksen);color:var(--tinta)}
+.timer .btn-garis{background:transparent;color:#fff}
+.timer .bilah{display:none}
 .tugas{list-style:none;margin:0;padding:0}
-.tugas li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--lembut)}
+.tugas li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:2px dashed var(--lembut)}
 .tugas li:last-child{border-bottom:0}
-.tugas input[type=checkbox]{width:22px;height:22px;accent-color:var(--hijau);flex:none}
-.tugas span{flex:1;min-width:0;overflow-wrap:anywhere}
-.tugas li.selesai span{text-decoration:line-through;color:var(--redup)}
-.kemajuan{font-size:13px;color:var(--redup)}
-.spanduk{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#FFF4D6;color:#7A5300;font-size:14px;margin-bottom:12px}
+.tugas input[type=checkbox]{appearance:none;width:24px;height:24px;flex:none;border:2px solid var(--tinta);border-radius:8px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.tugas input[type=checkbox]:checked{background:var(--aksen)}
+.tugas input[type=checkbox]:checked::after{content:"✓";font-weight:900;font-size:15px;line-height:1}
+.tugas span{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.tugas li.selesai span{text-decoration:line-through 2px;color:var(--redup)}
+.kemajuan{font-size:13px;font-weight:800;padding:3px 10px;border:2px solid var(--tinta);border-radius:999px;background:var(--aksen)}
+.kemajuan:empty{display:none}
+.spanduk{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:2px solid var(--tinta);background:#FFF4D6;color:#7A5300;font-size:14px;margin-bottom:12px}
 .spanduk span{flex:1}
-.baca{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.6;padding:14px;border-radius:14px;background:var(--lembut)}
-.saklar{display:flex;align-items:center;gap:8px;font-size:14px}
-.saklar input{width:20px;height:20px;accent-color:var(--utama)}
+.tempel{position:relative;background:var(--aksen-muda);transform:rotate(-.6deg)}
+.tempel::before{content:"";position:absolute;left:50%;top:-12px;width:90px;height:24px;transform:translateX(-50%) rotate(2deg);background:rgba(255,255,255,.7);border:1.5px solid rgba(20,32,27,.25);border-radius:3px}
+.tempel textarea.isian,.baca{background:repeating-linear-gradient(transparent 0 31px,rgba(20,32,27,.13) 31px 32px) 0 10px/100% 32px,#FFFDF0;line-height:32px;font-size:16px;border-radius:12px}
+.baca{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 14px;border:2px solid var(--tinta)}
+.saklar{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.saklar input{width:20px;height:20px;accent-color:var(--tinta)}
+@media (max-width:420px){.cincin{width:112px;height:112px}.cincin .waktu{font-size:26px}}
 </style>
 </head>
 <body>
 <div class="wadah">
+  <div class="puncak"><a href="/kategori.html?k=aplikasi">Aplikasi lain</a><a href="/produk.html?p=alat-catatan-kilat">Tentang aplikasi ini</a></div>
   <header class="kepala">
+    <span class="lencana-app" aria-hidden="true">📌</span>
     <div><h1>Catatan Kilat</h1><p id="tanggal-hari"></p></div>
-    <a class="kembali" href="/produk.html?p=alat-catatan-kilat">Tentang</a>
   </header>
 
   <!-- Tampilan baca-saja (dibuka dari tautan bagikan) -->
@@ -57,14 +73,22 @@
 
   <div id="mode-tulis">
     <div id="spanduk-kemarin"></div>
-    <section class="timer" aria-live="polite">
-      <div><div class="waktu" id="waktu">25:00</div><div class="bilah"><i id="bilah-timer" style="width:0"></i></div></div>
-      <div class="ket"><b id="fase">Fokus</b><span id="putaran">Putaran 1</span></div>
-      <button class="btn btn-emas" type="button" id="mulai">Mulai</button>
-      <button class="btn btn-garis btn-kecil" type="button" id="ulang" aria-label="Atur ulang timer">↺</button>
+    <section class="timer" id="kotak-timer" aria-live="polite">
+      <div class="cincin">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="jalur" cx="60" cy="60" r="52"/><circle class="isi-cincin" id="cincin" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
+        <div class="waktu" id="waktu">25:00</div>
+        <div class="bilah"><i id="bilah-timer" style="width:0"></i></div>
+      </div>
+      <div>
+        <div class="ket"><b id="fase">Fokus</b><span id="putaran">Putaran 1</span></div>
+        <div class="tombol">
+          <button class="btn btn-emas" type="button" id="mulai">Mulai</button>
+          <button class="btn btn-garis btn-kecil" type="button" id="ulang" aria-label="Atur ulang timer">↺</button>
+        </div>
+      </div>
     </section>
 
-    <section class="kartu" style="margin-top:12px">
+    <section class="kartu" style="margin-top:18px">
       <div class="baris" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Tugas hari ini</h2><span class="kemajuan angka" id="kemajuan"></span></div>
       <form class="baris" id="form-tugas" autocomplete="off">
         <label class="sr" for="tugas-baru">Tugas baru</label>
@@ -74,7 +98,7 @@
       <ul class="tugas" id="daftar-tugas" style="margin-top:6px"></ul>
     </section>
 
-    <section class="kartu">
+    <section class="kartu tempel" style="margin-top:24px">
       <div class="baris" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0"><label for="teks">Papan catatan</label></h2><span class="redup kecil" id="status-simpan">Tersimpan otomatis</span></div>
       <textarea class="isian" id="teks" style="min-height:200px" placeholder="Tempel teks sementara atau tulis apa saja di sini…"></textarea>
       <div class="baris" style="margin-top:10px;flex-wrap:wrap">
@@ -207,6 +231,8 @@
     $("waktu").textContent = teks; $("fase").textContent = FASE[t.fase].nama; $("putaran").textContent = "Putaran " + t.putaran;
     $("mulai").textContent = t.jalan ? "Jeda" : (t.sisa < FASE[t.fase].menit * 60 ? "Lanjut" : "Mulai");
     $("bilah-timer").style.width = (100 - t.sisa / (FASE[t.fase].menit * 60) * 100) + "%";
+    $("cincin").style.strokeDashoffset = (326.73 * t.sisa / (FASE[t.fase].menit * 60)).toFixed(2);
+    $("kotak-timer").classList.toggle("istirahat", t.fase === "istirahat");
     document.title = t.jalan ? teks + " · " + FASE[t.fase].nama : judulAsli;
   }
   function tik() {
