@@ -17,7 +17,7 @@
   <div class="wrap">
     <a class="merek" href="/"><img src="favicon.svg" alt=""><span>olpivandrey<small>produk digital</small></span></a>
     <nav aria-label="Menu utama">
-      <a href="/#produk">Semua produk</a>
+      <a href="/#kategori">Semua produk</a>
       <a href="/#cara-beli">Cara beli</a>
       <a class="nav-wa" href="https://wa.me/6281246473002" rel="noopener">WhatsApp</a>
     </nav>
@@ -26,7 +26,7 @@
 
 <main class="detail">
   <div class="wrap" id="isi">
-    <a class="kembali" href="/#produk">Kembali ke semua produk</a>
+    <a class="kembali" href="/#kategori">Kembali ke semua produk</a>
   </div>
 </main>
 
@@ -57,6 +57,8 @@
   }
 
   document.title = p.nama + " · Olpivandrey";
+  var kembali = isi.querySelector(".kembali"), kat = window.KATEGORI.filter(function (k) { return k.id === p.kategori; })[0];
+  if (kat) { kembali.href = "/kategori.html?k=" + kat.id; kembali.textContent = "Kembali ke " + kat.nama.toLowerCase(); }
   var grid = el("div", "detail-isi");
   var galeri = el("div", "galeri");
   (p.gambar || []).forEach(function (src, i) {
