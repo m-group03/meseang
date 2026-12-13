@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catatan Pengeluaran Kilat</title>
+<meta name="description" content="Catat pengeluaran dalam 5 detik. Tanpa login, tersimpan di HP Anda, bisa diekspor ke Excel.">
+<meta name="theme-color" content="#0F2A24">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../alat.css">
+<style>
+.sisa{background:var(--utama);color:#fff;border-radius:22px;padding:18px}
+.sisa small{display:block;font-size:13px;opacity:.75}
+.sisa b{display:block;margin-top:2px;font:800 34px/1.1 var(--display);letter-spacing:-.02em}
+.sisa b.minus{color:#FFB4A8}
+.bilah{height:8px;border-radius:999px;background:rgba(255,255,255,.18);margin:12px 0 8px;overflow:hidden}
+.bilah i{display:block;height:100%;background:var(--emas);border-radius:999px;transition:width .3s}
+.bilah i.lewat{background:#FF8A75}
+.sisa .info{display:flex;justify-content:space-between;font-size:13px;opacity:.85}
+.mode{display:flex;gap:4px;margin-top:12px;padding:4px;border-radius:999px;background:rgba(255,255,255,.1);width:max-content}
+.mode button{border:0;background:transparent;color:#fff;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.mode button[aria-pressed="true"]{background:#fff;color:var(--utama)}
+.nominal{position:relative}
+.nominal span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:800 24px/1 var(--display);color:var(--redup)}
+.nominal input{padding-left:58px;font:800 30px/1.2 var(--display);letter-spacing:-.01em;min-height:64px}
+.kategori{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.riwayat{list-style:none;margin:0;padding:0}
+.riwayat li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--lembut)}
+.riwayat li:last-child{border-bottom:0}
+.ikon{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--lembut);font-size:18px}
+.riwayat .nama{flex:1;min-width:0}
+.riwayat .nama b{display:block;font-size:15px}
+.riwayat .nama small{color:var(--redup);font-size:12.5px}
+.riwayat .jumlah{font-weight:700}
+.atur summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between}
+.atur summary::-webkit-details-marker{display:none}
+.atur[open] summary{margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<div class="wadah">
+  <header class="kepala">
+    <div><h1>Catatan Pengeluaran</h1><p>Ketik nominal, pilih kategori, simpan.</p></div>
+    <a class="kembali" href="/produk.html?p=alat-catatan-pengeluaran">Tentang</a>
+  </header>
+
+  <section class="sisa" aria-live="polite">
+    <small id="label-sisa">Sisa anggaran hari ini</small>
+    <b id="sisa" class="angka">Rp0</b>
+    <div class="bilah"><i id="bilah" style="width:0"></i></div>
+    <div class="info"><span id="terpakai">Terpakai Rp0</span><span id="anggaran">dari Rp0</span></div>
+    <div class="mode" role="group" aria-label="Periode ringkasan">
+      <button type="button" data-mode="hari" aria-pressed="true">Hari ini</button>
+      <button type="button" data-mode="minggu" aria-pressed="false">Minggu ini</button>
+    </div>
+  </section>
+
+  <form class="kartu" id="form" style="margin-top:12px" autocomplete="off">
+    <label class="sr" for="nominal">Nominal</label>
+    <div class="nominal"><span>Rp</span><input class="isian angka" id="nominal" inputmode="numeric" placeholder="0" enterkeyhint="done" autofocus></div>
+    <div class="kategori" id="kategori" role="group" aria-label="Kategori"></div>
+    <input class="isian" id="catatan" placeholder="Catatan (opsional), misal: nasi kuning" maxlength="60">
+    <button class="btn btn-utama penuh" style="margin-top:12px;min-height:54px;font-size:17px" type="submit" id="simpan" disabled>Simpan</button>
+  </form>
+
+  <section class="kartu">
+    <div class="baris" style="justify-content:space-between;margin-bottom:4px"><h2 style="margin:0" id="judul-riwayat">Riwayat hari ini</h2><span class="redup kecil angka" id="jumlah-riwayat"></span></div>
+    <ul class="riwayat" id="riwayat"></ul>
+  </section>
+
+  <details class="kartu atur" id="atur">
+    <summary>Pengaturan &amp; ekspor <span aria-hidden="true">⚙️</span></summary>
+    <div class="grid2">
+      <div><label class="label" for="anggaran-hari">Anggaran harian</label><input class="isian angka" id="anggaran-hari" inputmode="numeric" placeholder="100.000"></div>
+      <div><label class="label" for="anggaran-minggu">Anggaran mingguan</label><input class="isian angka" id="anggaran-minggu" inputmode="numeric" placeholder="otomatis × 7"></div>
+    </div>
+    <p class="redup kecil">Data hanya tersimpan di browser HP/komputer ini. Ekspor rutin supaya tidak hilang saat riwayat browser dihapus.</p>
+    <div class="baris" style="flex-wrap:wrap">
+      <button class="btn btn-kecil" type="button" id="ekspor-csv">Unduh CSV (Excel)</button>
+      <button class="btn btn-kecil" type="button" id="hapus-semua" style="color:var(--merah)">Hapus semua data</button>
+    </div>
+  </details>
+  <p class="pita">Dibuat oleh <a href="/">Olpivandrey</a> · Tanpa login, tanpa iklan</p>
+</div>
+
+<script src="../alat.js"></script>
+<script>
+(function () {
+  var A = window.Alat, KUNCI = "olpi-pengeluaran-v1";
+  var KATEGORI = [["Makan", "🍜"], ["Transportasi", "🛵"], ["Belanja", "🛒"], ["Tagihan", "💡"], ["Hiburan", "🎬"], ["Lainnya", "📦"]];
+  var data = A.ambil(KUNCI, { catatan: [], anggaranHari: 100000, anggaranMinggu: 0 });
+  var pilihan = null, mode = "hari";
+  var $ = function (id) { return document.getElementById(id); };
+
+  var wadahKat = $("kategori");
+  KATEGORI.forEach(function (k) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", "false");
+    b.dataset.kat = k[0]; b.textContent = k[1] + " " + k[0];
+    b.addEventListener("click", function () {
+      pilihan = k[0];
+      wadahKat.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+      cekSiap();
+      if (A.angka($("nominal").value)) $("simpan").focus();
+    });
+    wadahKat.appendChild(b);
+  });
+
+  A.isianRupiah($("nominal")); A.isianRupiah($("anggaran-hari")); A.isianRupiah($("anggaran-minggu"));
+  function cekSiap() { $("simpan").disabled = !(A.angka($("nominal").value) > 0 && pilihan); }
+  $("nominal").addEventListener("input", cekSiap);
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = A.angka($("nominal").value); if (!n || !pilihan) return;
+    data.catatan.push({ id: Date.now(), waktu: new Date().toISOString(), jumlah: n, kategori: pilihan, catatan: $("catatan").value.trim() });
+    simpan();
+    $("nominal").value = ""; $("catatan").value = ""; pilihan = null;
+    wadahKat.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+    cekSiap(); $("nominal").focus();
+    A.toast("Tersimpan " + A.rupiah(n));
+  });
+
+  function awalMinggu(d) { var x = new Date(d); x.setHours(0, 0, 0, 0); var hari = (x.getDay() + 6) % 7; x.setDate(x.getDate() - hari); return x; } // Senin
+  function dalamPeriode(c) {
+    var w = new Date(c.waktu), kini = new Date();
+    if (mode === "hari") return A.tanggalKunci(w) === A.tanggalKunci(kini);
+    return w >= awalMinggu(kini);
+  }
+  function anggaranAktif() { return mode === "hari" ? data.anggaranHari : (data.anggaranMinggu || data.anggaranHari * 7); }
+
+  function tampil() {
+    var daftar = data.catatan.filter(dalamPeriode).sort(function (a, b) { return b.id - a.id; });
+    var pakai = daftar.reduce(function (s, c) { return s + c.jumlah; }, 0), batas = anggaranAktif(), sisa = batas - pakai;
+    $("label-sisa").textContent = mode === "hari" ? "Sisa anggaran hari ini" : "Sisa anggaran minggu ini";
+    $("sisa").textContent = (sisa < 0 ? "−" : "") + A.rupiah(Math.abs(sisa));
+    $("sisa").classList.toggle("minus", sisa < 0);
+    $("terpakai").textContent = "Terpakai " + A.rupiah(pakai);
+    $("anggaran").textContent = batas ? "dari " + A.rupiah(batas) : "Atur anggaran di bawah";
+    var persen = batas ? Math.min(100, pakai / batas * 100) : 0;
+    $("bilah").style.width = persen + "%"; $("bilah").classList.toggle("lewat", sisa < 0);
+    $("judul-riwayat").textContent = mode === "hari" ? "Riwayat hari ini" : "Riwayat minggu ini";
+    $("jumlah-riwayat").textContent = daftar.length ? daftar.length + " catatan" : "";
+    var ul = $("riwayat"); ul.innerHTML = "";
+    if (!daftar.length) { ul.innerHTML = '<li class="kosong">Belum ada pengeluaran. Ketik nominal di atas untuk mulai.</li>'; return; }
+    daftar.forEach(function (c) {
+      var li = document.createElement("li"), ikon = (KATEGORI.filter(function (k) { return k[0] === c.kategori; })[0] || ["", "📦"])[1];
+      var w = new Date(c.waktu), jam = w.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      var hari = mode === "minggu" ? w.toLocaleDateString("id-ID", { weekday: "short" }) + ", " : "";
+      li.innerHTML = '<span class="ikon" aria-hidden="true"></span><span class="nama"><b></b><small></small></span><span class="jumlah angka"></span><button class="btn-hapus" type="button" aria-label="Hapus">×</button>';
+      li.querySelector(".ikon").textContent = ikon;
+      li.querySelector("b").textContent = c.catatan || c.kategori;
+      li.querySelector("small").textContent = hari + jam + (c.catatan ? " · " + c.kategori : "");
+      li.querySelector(".jumlah").textContent = A.rupiah(c.jumlah);
+      li.querySelector("button").addEventListener("click", function () {
+        data.catatan = data.catatan.filter(function (x) { return x.id !== c.id; }); simpan(); A.toast("Dihapus");
+      });
+      ul.appendChild(li);
+    });
+  }
+  function simpan() { if (!A.simpan(KUNCI, data)) A.toast("Penyimpanan browser penuh atau diblokir"); tampil(); }
+
+  document.querySelectorAll("[data-mode]").forEach(function (b) {
+    b.addEventListener("click", function () { mode = b.dataset.mode; document.querySelectorAll("[data-mode]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); tampil(); });
+  });
+  $("anggaran-hari").value = data.anggaranHari ? A.format(data.anggaranHari) : "";
+  $("anggaran-minggu").value = data.anggaranMinggu ? A.format(data.anggaranMinggu) : "";
+  $("anggaran-hari").addEventListener("change", function () { data.anggaranHari = A.angka(this.value); simpan(); });
+  $("anggaran-minggu").addEventListener("change", function () { data.anggaranMinggu = A.angka(this.value); simpan(); });
+
+  $("ekspor-csv").addEventListener("click", function () {
+    if (!data.catatan.length) return A.toast("Belum ada data untuk diekspor");
+    // Pemisah titik koma agar langsung rapi di Excel berbahasa Indonesia
+    var baris = [["Tanggal", "Jam", "Kategori", "Catatan", "Jumlah"]].concat(data.catatan.slice().sort(function (a, b) { return a.id - b.id; }).map(function (c) {
+      var w = new Date(c.waktu); return [A.tanggalKunci(w), w.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }), c.kategori, c.catatan, c.jumlah];
+    }));
+    var csv = baris.map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(";"); }).join("\n");
+    A.unduh("pengeluaran-" + A.tanggalKunci() + ".csv", "﻿" + csv, "text/csv;charset=utf-8");
+  });
+  $("hapus-semua").addEventListener("click", function () {
+    if (!confirm("Hapus semua catatan pengeluaran di perangkat ini? Tindakan ini tidak bisa dibatalkan.")) return;
+    data.catatan = []; simpan(); A.toast("Semua data dihapus");
+  });
+  addEventListener("visibilitychange", function () { if (!document.hidden) tampil(); }); // pergantian hari
+  tampil();
+})();
+</script>
+</body>
+</html>

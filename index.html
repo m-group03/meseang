@@ -184,7 +184,7 @@
     teks.appendChild(el("p", "", p.ringkas));
     teks.appendChild(el("p", "harga", p.harga));
     var aksi = el("div", "aksi");
-    var lihat = el("a", "btn btn-isi", "Lihat " + p.nama); lihat.href = url;
+    var lihat = el("a", "btn btn-isi", "Lihat detail"); lihat.href = url; lihat.setAttribute("aria-label", "Lihat detail " + p.nama);
     var w = el("a", "btn btn-wa", "Tanya lewat WhatsApp"); w.href = wa("Halo Olpivandrey, saya tertarik dengan " + p.nama + ". Boleh minta informasinya?"); w.rel = "noopener";
     aksi.appendChild(lihat); aksi.appendChild(w); teks.appendChild(aksi);
     if (p.pilihan && p.pilihan.length) {
