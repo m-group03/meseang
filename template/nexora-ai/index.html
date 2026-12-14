@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d1b" />
+  <title>NEXORA AI — The Future of Work</title>
+  <meta name="description" content="NEXORA AI — ruang kerja cerdas dengan tim AI yang membantu bisnis bergerak lebih cepat." />
+  <style>
+    :root {
+      --bg: #080d1b;
+      --panel: rgba(18, 27, 49, .72);
+      --line: rgba(160, 184, 255, .16);
+      --text: #f4f7ff;
+      --muted: #a7b2ca;
+      --cyan: #66e4ff;
+      --violet: #9b87ff;
+      --blue: #557dff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 78% 12%, rgba(83, 83, 255, .17), transparent 35%),
+        radial-gradient(ellipse at 12% 45%, rgba(0, 205, 255, .09), transparent 32%), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 44px)); margin: auto; }
+    .nav { height: 82px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; gap: 11px; align-items: center; font-weight: 800; letter-spacing: .13em; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #07101f;
+      box-shadow: 0 0 26px rgba(102, 228, 255, .28); font-size: 19px;
+    }
+    .nav-links { display: flex; gap: 32px; color: var(--muted); font-size: 13px; }
+    .nav-links a:hover { color: white; }
+    .nav-cta, .button {
+      border: 1px solid rgba(102,228,255,.35); border-radius: 999px; padding: 12px 19px;
+      background: linear-gradient(110deg, rgba(102,228,255,.14), rgba(155,135,255,.15));
+      color: white; font-weight: 650; font-size: 13px; transition: .25s;
+    }
+    .nav-cta:hover, .button:hover { transform: translateY(-3px); box-shadow: 0 10px 30px #557dff33; }
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 30px; padding: 54px 0 80px; }
+    .eyebrow { color: var(--cyan); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 750; }
+    h1 { font-size: clamp(42px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -.055em; margin: 20px 0; max-width: 650px; }
+    h1 span { background: linear-gradient(95deg, #fff 10%, var(--cyan) 52%, #a99aff 95%); color: transparent; background-clip: text; }
+    .lead { color: var(--muted); font-size: 16px; line-height: 1.8; max-width: 510px; }
+    .hero-actions { display: flex; gap: 14px; align-items: center; margin-top: 30px; flex-wrap: wrap; }
+    .button.primary { background: linear-gradient(100deg, #53dfff, #8b83ff); color: #07101c; border: 0; padding: 15px 23px; }
+    .button.secondary { background: rgba(255,255,255,.035); border-color: var(--line); padding: 14px 22px; }
+    .proof { display: flex; gap: 22px; margin-top: 42px; color: var(--muted); font-size: 12px; }
+    .proof strong { display: block; color: white; font-size: 20px; margin-bottom: 4px; }
+    .visual { min-height: 490px; display: grid; place-items: center; position: relative; perspective: 1000px; }
+    .orb-wrap { width: min(390px, 75vw); aspect-ratio: 1; position: relative; transform-style: preserve-3d; animation: float 7s ease-in-out infinite; }
+    .orb {
+      position: absolute; inset: 14%; border-radius: 50%;
+      background: radial-gradient(circle at 32% 25%, #e3ffff 0, #65dfff 7%, #5d76ff 34%, #29235f 66%, #10162d 80%);
+      box-shadow: inset -25px -25px 55px #080d1b99, inset 12px 12px 35px #ffffff77;
+      transform: translateZ(35px);
+    }
+    .orb:after { content:""; position:absolute; inset: 13%; border-radius:50%; border:1px solid #d8ffff55; filter: blur(1px); }
+    .ring { position:absolute; inset: 7%; border: 1px solid #8deaff88; border-radius:50%; transform: rotateX(70deg) rotateZ(-25deg); box-shadow: 0 0 18px #5bdfff33; }
+    .ring.two { inset: -1%; transform: rotateY(68deg) rotateZ(25deg); border-color:#a99aff88; }
+    .ring.three { inset: 18%; transform: rotateX(75deg) rotateY(25deg); border-style:dashed; opacity:.55; }
+    .orbit-dot { position:absolute; width:12px; height:12px; border-radius:50%; background:#baf8ff; box-shadow:0 0 20px #66e4ff; top:12%; left:19%; }
+    .float-card {
+      position:absolute; padding:15px 17px; border:1px solid var(--line); border-radius:16px;
+      background:rgba(13, 22, 42, .78); backdrop-filter:blur(16px); box-shadow:0 18px 55px #0006;
+      animation: float 6s ease-in-out infinite;
+    }
+    .float-card small { display:block; color:var(--muted); font-size:10px; margin-bottom:7px; }
+    .float-card strong { font-size:14px; }
+    .visual::before{content:"";position:absolute;width:min(560px,100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(84,125,255,.38) 0,rgba(92,109,255,.14) 38%,transparent 66%);pointer-events:none}
+    .float-card.one { top:12%; right:-1%; }
+    .float-card.two { bottom:12%; left:-4%; animation-delay:-2s; }
+    .status { display:inline-block; width:7px; height:7px; border-radius:50%; background:#5df0b1; margin-right:6px; box-shadow:0 0 10px #5df0b1; }
+    @keyframes float { 0%,100% { transform:translateY(0) rotateY(-7deg); } 50% { transform:translateY(-15px) rotateY(7deg); } }
+    .section { padding: 78px 0; }
+    .section-head { text-align:center; max-width:650px; margin:0 auto 38px; }
+    h2 { font-size:clamp(28px, 3.5vw, 42px); letter-spacing:-.04em; margin:12px 0; }
+    .section-head p { color:var(--muted); line-height:1.7; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
+    .feature {
+      min-height:220px; padding:25px; border:1px solid var(--line); border-radius:20px;
+      background:linear-gradient(145deg, rgba(25,37,66,.75), rgba(12,19,36,.65));
+      transform-style:preserve-3d; transition:transform .25s, border-color .25s; position:relative; overflow:hidden;
+    }
+    .feature:hover { border-color:#69dcff88; transform:translateY(-7px) rotateX(2deg); }
+    .feature:after { content:""; position:absolute; width:140px; height:140px; border-radius:50%; background:#647aff14; filter:blur(10px); right:-60px; bottom:-70px; }
+    .feature-icon { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; color:var(--cyan); background:#5edfff17; border:1px solid #5edfff2b; font-size:20px; }
+    .feature h3 { margin:20px 0 9px; font-size:17px; }
+    .feature p { color:var(--muted); font-size:13px; line-height:1.7; margin:0; }
+    .showcase {
+      border:1px solid var(--line); border-radius:26px; padding:28px; display:grid; grid-template-columns: .85fr 1.15fr; gap:30px;
+      background:linear-gradient(120deg, rgba(23,34,61,.8), rgba(13,20,39,.8)); align-items:center;
+    }
+    .showcase p { color:var(--muted); line-height:1.8; font-size:14px; }
+    .dashboard { background:#0a1225; border:1px solid #8199ff33; border-radius:17px; padding:17px; box-shadow:0 25px 60px #0005; transform:perspective(900px) rotateY(-7deg) rotateX(3deg); }
+    .dash-top { display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#dce6ff; padding-bottom:14px; border-bottom:1px solid var(--line); }
+    .dash-body { display:grid; grid-template-columns: .7fr 1.3fr; gap:12px; padding-top:14px; }
+    .dash-side div { height:9px; border-radius:8px; background:#263657; margin:12px 0; }
+    .dash-side div:first-child { background:#5adcf5; width:75%; }
+    .dash-main { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; }
+    .metric { background:#121f3a; border:1px solid #8ca6ff18; border-radius:10px; padding:12px; min-height:70px; }
+    .metric small { color:#8e9fbe; font-size:9px; }
+    .metric strong { display:block; margin-top:7px; font-size:17px; }
+    .chart { grid-column:1/-1; height:92px; border-radius:10px; background:linear-gradient(180deg,#557dff22,#557dff00); position:relative; overflow:hidden; }
+    .chart svg { width:100%; height:100%; }
+    .cta { text-align:center; padding:55px 20px; border:1px solid var(--line); border-radius:25px; background:radial-gradient(ellipse at 50% 0%,#667dff22,transparent 60%),#101a30; }
+    footer { padding:30px 0 42px; color:#7f8ba6; font-size:12px; display:flex; justify-content:space-between; gap:20px; border-top:1px solid var(--line); }
+    .menu-btn { display:none; background:none; border:1px solid var(--line); color:white; border-radius:10px; padding:8px 11px; }
+    @media(max-width:800px) {
+      .nav-links { display:none; position:absolute; top:72px; left:22px; right:22px; padding:20px; border:1px solid var(--line); border-radius:15px; background:#111b31; flex-direction:column; gap:18px; z-index:10; }
+      .nav-links.open { display:flex; } .menu-btn { display:block; } .nav-cta { display:none; }
+      .hero { grid-template-columns:1fr; padding-top:35px; text-align:center; } .lead { margin:auto; }
+      .hero-actions,.proof { justify-content:center; } .visual { min-height:390px; }
+      .grid { grid-template-columns:1fr; } .showcase { grid-template-columns:1fr; }
+      .dashboard { transform:none; } footer { flex-direction:column; }
+    }
+    a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:10px}
+    .orb-wrap{--rx:0deg;--ry:0deg}
+    .visual .tilt{transition:transform .2s ease-out;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d}
+    .metric strong{font-variant-numeric:tabular-nums}
+    .dash-top span{color:#5df0b1}
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>NEXORA<span style="color:var(--cyan)">.</span>AI</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#fitur">Fitur</a><a href="#platform">Platform</a><a href="#tentang">Tentang</a>
+    </nav>
+    <a class="nav-cta" href="#mulai">Hubungi kami ↗</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka navigasi">☰</button>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">✦ Intelligent workspace · Next-generation AI</div>
+        <h1>Tempat ide hebat menjadi <span>aksi nyata.</span></h1>
+        <p class="lead">Bangun cara kerja yang lebih cerdas bersama tim AI. Kelola tugas, koordinasikan agen, dan pantau seluruh aktivitas dari satu ruang kendali modern.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#mulai">Mulai eksplorasi <span>→</span></a>
+          <a class="button secondary" href="#fitur">Lihat kemampuan</a>
+        </div>
+        <div class="proof">
+          <div><strong>24/7</strong><span>Siap membantu</span></div>
+          <div><strong>1 pusat</strong><span>Kontrol terintegrasi</span></div>
+          <div><strong>AI team</strong><span>Kolaborasi cerdas</span></div>
+        </div>
+      </div>
+      <div class="visual" aria-label="Ilustrasi bola digital 3D">
+        <div class="tilt" id="tilt"><div class="orb-wrap">
+          <div class="ring"></div><div class="ring two"></div><div class="ring three"></div>
+          <div class="orb"></div><div class="orbit-dot"></div>
+        </div></div>
+        <div class="float-card one"><small>WORKSPACE STATUS</small><strong><i class="status"></i>All systems active</strong></div>
+        <div class="float-card two"><small>AI OPERATIONS</small><strong>Smart coordination ✦</strong></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="fitur">
+      <div class="section-head">
+        <div class="eyebrow">Designed for momentum</div>
+        <h2>Satu platform. Banyak kemungkinan.</h2>
+        <p>Antarmuka yang rapi dan sistem yang terhubung membantu pekerjaan tetap terarah, transparan, dan mudah dikembangkan.</p>
+      </div>
+      <div class="grid">
+        <article class="feature"><div class="feature-icon">✧</div><h3>AI Workforce</h3><p>Atur agen AI dengan peran dan tanggung jawab yang jelas untuk mendukung alur kerja tim.</p></article>
+        <article class="feature"><div class="feature-icon">◈</div><h3>Command Dashboard</h3><p>Pantau proyek, aktivitas, dan progres pekerjaan melalui satu pusat kendali.</p></article>
+        <article class="feature"><div class="feature-icon">⌁</div><h3>Automated Workflow</h3><p>Hubungkan proses berulang agar pekerjaan berjalan lebih konsisten dan efisien.</p></article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="platform">
+      <div class="showcase">
+        <div>
+          <div class="eyebrow">The command center</div>
+          <h2>Visibilitas penuh. Kendali lebih baik.</h2>
+          <p>Dashboard dirancang untuk memberi gambaran cepat tentang aktivitas workspace. Komponen di bawah ini adalah pratinjau desain dan dapat dihubungkan ke data aplikasi saat pengembangan.</p>
+          <a class="button secondary" href="#mulai">Pelajari lebih lanjut →</a>
+        </div>
+        <div class="dashboard">
+          <div class="dash-top"><strong>NEXORA / OVERVIEW</strong><span>● LIVE PREVIEW</span></div>
+          <div class="dash-body">
+            <div class="dash-side"><div></div><div style="width:55%"></div><div style="width:68%"></div><div style="width:48%"></div><div style="width:62%"></div></div>
+            <div class="dash-main">
+              <div class="metric"><small>ACTIVE AGENTS</small><strong data-ke="8" data-pad="2">08</strong></div>
+              <div class="metric"><small>ONGOING TASKS</small><strong data-ke="24" data-pad="2">24</strong></div>
+              <div class="chart">
+                <svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 78 C35 75 40 42 82 53 S130 78 166 43 S220 55 255 29 S310 52 350 18 S380 30 400 8" fill="none" stroke="#66e4ff" stroke-width="3"/>
+                  <path d="M0 78 C35 75 40 42 82 53 S130 78 166 43 S220 55 255 29 S310 52 350 18 S380 30 400 8 L400 100 L0 100Z" fill="#66e4ff" opacity=".09"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="tentang">
+      <div class="cta" id="mulai">
+        <div class="eyebrow">Build what comes next</div>
+        <h2>Siap membangun masa depan kerja?</h2>
+        <p class="lead">Mulai dari satu dashboard, lalu kembangkan menjadi ekosistem kerja AI yang terintegrasi.</p>
+        <a class="button primary" href="https://wa.me/6281246473002?text=Halo%2C%20saya%20tertarik%20dengan%20website%20AI%20seperti%20NEXORA." rel="noopener">Hubungi tim ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>© 2026 NEXORA AI. All rights reserved.</div>
+    <div>Intelligent work. Human direction.</div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Bola 3D mengikuti gerak kursor / jari
+    const tilt = document.getElementById('tilt');
+    const hemat = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if (!hemat) {
+      const gerak = e => {
+        const r = tilt.parentElement.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        tilt.style.setProperty('--ry', (x * 22).toFixed(1) + 'deg');
+        tilt.style.setProperty('--rx', (-y * 18).toFixed(1) + 'deg');
+      };
+      const lepas = () => { tilt.style.setProperty('--rx', '0deg'); tilt.style.setProperty('--ry', '0deg'); };
+      const v = tilt.parentElement;
+      v.addEventListener('pointermove', gerak); v.addEventListener('pointerleave', lepas);
+    }
+    // Angka dashboard naik saat terlihat
+    const angka = document.querySelectorAll('[data-ke]');
+    const hitung = el => {
+      const ke = +el.dataset.ke, pad = +el.dataset.pad || 0, t0 = performance.now();
+      const fmt = n => String(n).padStart(pad, '0');
+      if (hemat) { el.textContent = fmt(ke); return; }
+      (function step(t) { const k = Math.min(1, (t - t0) / 1200); el.textContent = fmt(Math.round(ke * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); })(t0);
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { hitung(e.target); io.unobserve(e.target); } }), { threshold: .6 });
+      angka.forEach(a => io.observe(a));
+    }
+
+    // Subtle pointer tilt on desktop feature cards
+    if (window.matchMedia('(pointer:fine)').matches) {
+      document.querySelectorAll('.feature').forEach(card => {
+        card.addEventListener('pointermove', e => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - .5;
+          const y = (e.clientY - r.top) / r.height - .5;
+          card.style.transform = `translateY(-7px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg)`;
+        });
+        card.addEventListener('pointerleave', () => card.style.transform = '');
+      });
+    }
+  </script>
+</body>
+</html>
