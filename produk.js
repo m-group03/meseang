@@ -129,6 +129,29 @@ window.PRODUK = [
     labelDemo: "Lihat contoh: Studio Showcase"
   },
   {
+    slug: "template-nexora-ai",
+    kategori: "website",
+    nama: "Nexora AI: Landing Teknologi",
+    jenis: "Template website",
+    ringkas: "Landing page gelap bergaya startup AI: bola 3D yang mengikuti gerak kursor, kartu fitur miring 3D, dan dashboard pratinjau. Cocok untuk SaaS, agensi digital, dan produk teknologi.",
+    deskripsi: [
+      "Halaman pembuka modern dengan nuansa teknologi: bola 3D bercincin yang melayang dan mengikuti gerak kursor atau jari, kartu status melayang, serta kartu fitur yang ikut miring saat disentuh.",
+      "Ada bagian dashboard pratinjau dengan angka yang bergerak naik, dan ajakan bertindak langsung ke WhatsApp. Ringan karena tanpa pustaka tambahan. Nama merek, teks, warna, dan nomor WhatsApp disesuaikan untuk Anda."
+    ],
+    isi: [
+      "Bola 3D bercincin yang mengikuti gerak kursor dan jari",
+      "Kartu fitur miring 3D, dashboard pratinjau dengan angka bergerak",
+      "Menu geser rapi di HP, hormati pengaturan kurangi animasi",
+      "Ringan: satu halaman tanpa pustaka tambahan",
+      "Tombol hubungi langsung ke WhatsApp"
+    ],
+    harga: "Harga sesuai paket, tanyakan lewat WhatsApp",
+    gambar: ["/gambar/layar-nexora.webp"],
+    halaman: "",
+    demo: "/template/nexora-ai/",
+    labelDemo: "Lihat contoh: Nexora AI"
+  },
+  {
     slug: "alat-catatan-pengeluaran",
     kategori: "aplikasi",
     nama: "Catatan Pengeluaran Kilat",
