@@ -96,16 +96,61 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.05}
 .toast.tampil{opacity:1;transform:translate(-50%,0)}
 .cadangan{display:none;position:fixed;inset:auto 0 0;z-index:5;margin:0 auto 70px;width:min(420px,90%);text-align:center;padding:12px;border-radius:14px;font-size:13px}
 
-@media (max-width:760px){
-  section.bab{align-items:flex-end;padding:0 16px 90px}
-  section.bab.kanan{justify-content:flex-start}
-  section.bab .isi{padding:18px;border-radius:20px;background:rgba(8,11,20,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--garis)}
-  .isi p{font-size:14px}
-  .progres{right:8px}
+/* Layar lebar tapi pendek (tablet mendatar, HP mendatar) */
+section.bab .isi,.konfig{width:min(440px,46vw)}
+@media (max-height:620px) and (min-aspect-ratio:23/20) and (min-width:640px){
+  section.bab{padding:84px clamp(18px,4vw,48px) 48px}
+  h1{font-size:clamp(34px,5.2vw,56px)}
+  h2{font-size:clamp(26px,3.4vw,36px)}
+  .isi p{margin-top:10px;font-size:14px}
+  .aksi{margin-top:16px}
+  .fakta{margin-top:14px}.fakta div{padding:8px 10px}.fakta b{font-size:18px}
+  .konfig{padding:16px}.konfig h3{margin:10px 0 6px}
+  .warna button{width:32px;height:32px}
   .petunjuk{display:none}
-  .pita{left:50%;transform:translateX(-50%);bottom:10px;white-space:nowrap}
+  section.bab{padding-bottom:64px}
+  .pita{left:auto;right:44px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tt::after{animation:none}}
+@media (max-height:480px) and (min-aspect-ratio:23/20){ .fakta{display:none} .konfig .ringkas{display:none} }
+
+/* Ponsel & tablet tegak: model di atas, kartu di bawah */
+.garis{display:none;position:fixed;left:0;top:0;z-index:35;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--aksen),var(--aksen2))}
+@media (max-aspect-ratio:23/20),(max-width:639px){
+  html{scroll-snap-type:y proximity}
+  section.bab{min-height:100vh;min-height:100svh;align-items:flex-end;justify-content:center;padding:0 12px 58px;scroll-snap-align:start}
+  section.bab.kanan{justify-content:center}
+  section.bab .isi,.konfig{width:100%;max-width:520px;padding:18px 18px 20px;border-radius:26px;
+    background:linear-gradient(180deg,rgba(16,22,38,.72),rgba(7,10,18,.92));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,.09);box-shadow:0 -20px 60px -30px rgba(125,211,252,.35),0 20px 40px -20px rgba(0,0,0,.8)}
+  .nav{top:10px;padding:8px 8px 8px 14px;border-radius:16px}
+  .nav .btn{min-height:40px;padding:0 16px}
+  h1{font-size:clamp(34px,10vw,50px);margin-top:10px}
+  h2{font-size:clamp(25px,7.2vw,34px);margin-top:10px}
+  .isi p{font-size:14px;margin-top:10px;line-height:1.55}
+  .aksi{margin-top:16px}.aksi .btn{flex:1;white-space:nowrap;padding:0 12px}
+  .fakta{margin-top:14px;gap:8px}.fakta div{padding:9px 10px}.fakta b{font-size:18px}.fakta span{font-size:11px}
+  .chips{margin-top:14px}.chip{flex:1;text-align:center}
+  /* Konfigurator ringkas: label di kiri, pilihan di kanan, agar jam tetap terlihat besar */
+  .konfig{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:10px;align-items:center}
+  .konfig>*{grid-column:1/-1}
+  .konfig h3{grid-column:1;margin:0;font-size:12.5px}
+  .konfig h3+div{grid-column:2;margin:0}
+  .konfig h2{margin-top:4px!important;font-size:24px!important}
+  .warna{gap:8px}.warna button{width:32px;height:32px}
+  #pilih-ukuran .chip{padding:7px 10px}
+  .konfig .harga{margin-top:2px}.konfig .ringkas{margin-top:-6px}.konfig .aksi{margin-top:4px!important}
+  .harga{margin-top:14px;padding-top:12px}.harga b{font-size:24px}
+  .ukur{margin-top:14px;padding:12px}
+  .progres,.petunjuk{display:none}
+  .garis{display:block}
+  .pita{left:50%;transform:translateX(-50%);bottom:12px;white-space:nowrap;font-size:11.5px}
+  .tt span{display:none}
+  /* Kartu muncul sekali saat bagiannya terlihat */
+  .bab:not(.terlihat) .isi,.bab:not(.terlihat) .konfig{opacity:0;transform:translateY(28px)}
+  .bab .isi,.bab .konfig{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+}
+@media (max-aspect-ratio:23/20) and (min-width:640px){section.bab{padding-bottom:72px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tt::after{animation:none}.bab .isi,.bab .konfig{transition:none!important;opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -120,6 +165,7 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.05}
   </ol>
   <a class="btn btn-utama" href="#pesan">Pesan</a>
 </nav>
+<div class="garis" id="garis" aria-hidden="true"></div>
 <div class="progres" id="progres" aria-label="Bagian halaman"></div>
 <div class="toast kaca" id="toast" role="status"></div>
 
@@ -270,14 +316,31 @@ $("salin").addEventListener("click", async () => {
 // ===== Navigasi bab & progres =====
 const bab = [...document.querySelectorAll("section.bab")];
 bab.forEach((s) => { const a = document.createElement("a"); a.href = "#" + s.id; a.setAttribute("aria-label", "Ke bagian " + s.id); $("progres").appendChild(a); });
-function babAktif() { return Math.min(bab.length - 1, Math.max(0, Math.round(scrollY / innerHeight))); }
+const kartu = bab.map((s) => s.querySelector(".isi, .konfig"));
+const tumpuk = matchMedia("(max-aspect-ratio: 23/20), (max-width: 639px)");
+let puncak = bab.map((s) => s.offsetTop);
+// Posisi scroll -> bab sekarang (i), bab berikut, dan kemajuan transisi f (0..1).
+// Transisi terjadi pada satu layar terakhir sebelum bab berikutnya, jadi bab yang tinggi tetap diam saat dibaca.
+function posisi() {
+  const y = scrollY, n = puncak.length; let i = 0;
+  while (i < n - 1 && puncak[i + 1] <= y) i++;
+  if (i === n - 1) return { i, j: i, f: 0 };
+  const mulai = Math.max(puncak[i], puncak[i + 1] - innerHeight);
+  return { i, j: i + 1, f: Math.min(1, Math.max(0, (y - mulai) / Math.max(1, puncak[i + 1] - mulai))) };
+}
+function babAktif() { const p = posisi(); return p.f > 0.5 ? p.j : p.i; }
+const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add("terlihat"); }), { threshold: 0.25 });
+bab.forEach((s) => obs.observe(s));
 function tandaiBab() {
   const i = babAktif();
+  const maks = document.documentElement.scrollHeight - innerHeight;
+  $("garis").style.transform = `scaleX(${maks > 0 ? scrollY / maks : 0})`;
   $("progres").querySelectorAll("a").forEach((a, k) => a.setAttribute("aria-current", String(k === i)));
   $("menu").querySelectorAll("a").forEach((a) => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + bab[i].id)));
   if (scrollY > 40) $("petunjuk").style.opacity = "0";
 }
 addEventListener("scroll", tandaiBab, { passive: true });
+addEventListener("resize", () => { puncak = bab.map((s) => s.offsetTop); tandaiBab(); });
 
 // ===== Simulasi pengukuran detak =====
 let ukur = { aktif: false, mulai: 0, hasil: null };
@@ -307,9 +370,9 @@ function buatAdegan() {
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const ruang = new RoomEnvironment();
-  scene.environment = pmrem.fromScene(ruang, 0.04).texture;
-  ruang.dispose(); pmrem.dispose();
+  const ruangEnv = new RoomEnvironment();
+  scene.environment = pmrem.fromScene(ruangEnv, 0.04).texture;
+  ruangEnv.dispose(); pmrem.dispose();
 
   const kamera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 100);
   kamera.position.set(0, 0, 9);
@@ -384,6 +447,16 @@ function buatAdegan() {
   })(), transparent: true, depthWrite: false }));
   bayang.rotation.x = -Math.PI / 2; bayang.position.y = -2.4; scene.add(bayang);
 
+  // Halo cahaya di belakang jam (ikut posisi jam, tidak ikut berputar)
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: (() => {
+    const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+    let gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, "rgba(167,139,250,.28)"); gr.addColorStop(0.45, "rgba(125,211,252,.12)"); gr.addColorStop(0.62, "rgba(125,211,252,.30)");
+    gr.addColorStop(0.66, "rgba(125,211,252,.06)"); gr.addColorStop(1, "rgba(125,211,252,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  })(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  halo.scale.setScalar(4.6); scene.add(halo);
+
   // Partikel debu cahaya di latar
   const n = innerWidth < 760 ? 220 : 420, pp = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) pp.set([(Math.random() - 0.5) * 18, (Math.random() - 0.5) * 12, -2 - Math.random() * 8], i * 3);
@@ -448,19 +521,48 @@ function buatAdegan() {
     ctx.strokeStyle = "#7dd3fc"; ctx.lineWidth = 8; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(w / 2, 540, 26, -Math.PI / 2, -Math.PI / 2 + (detik / 60) * Math.PI * 2); ctx.stroke();
   }
 
-  // ----- Pose kamera/model per bab (scroll bercerita) -----
-  const hp = () => innerWidth < 760;
+  // ----- Pose per bab (scroll bercerita) -----
+  // Posisi & ukuran jam TIDAK memakai angka tetap: setiap bab mengukur ruang kosong
+  // di luar kartu teksnya, lalu jam diletakkan di tengah ruang itu dan diskalakan agar pas.
+  // lebar/tinggi = kotak fokus (satuan dunia) yang harus muat di ruang tersebut.
   const POSE = {
-    awal:    () => ({ ry: -0.55, rx: 0.22, jarak: hp() ? 12 : 8.6, x: hp() ? 0 : 1.6, y: hp() ? 1.9 : 0 }),
-    layar:   () => ({ ry: 0, rx: 0.02, jarak: hp() ? 9.6 : 5.6, x: hp() ? 0 : -1.1, y: hp() ? 1.7 : 0 }),
-    mahkota: () => ({ ry: -1.25, rx: 0.08, jarak: hp() ? 11 : 5.0, x: hp() ? 0 : 1.2, y: hp() ? 1.5 : 0.1 }),
-    sensor:  () => ({ ry: Math.PI + 0.25, rx: -0.15, jarak: hp() ? 9.6 : 5.8, x: hp() ? 0 : -1.2, y: hp() ? 1.7 : 0 }),
-    rancang: () => ({ ry: -0.35, rx: 0.18, jarak: hp() ? 22 : 8.4, x: hp() ? 0 : 1.7, y: hp() ? 5 : 0 }),
-    pesan:   () => ({ ry: -0.7, rx: 0.3, jarak: hp() ? 12 : 8.8, x: hp() ? 0 : -1.5, y: hp() ? 2.0 : 0.1 }),
+    awal:    { ry: -0.55, rx: 0.22, lebar: 2.1, tinggi: 2.9 },
+    layar:   { ry: 0, rx: 0.02, lebar: 1.8, tinggi: 2.15 },
+    mahkota: { ry: -1.25, rx: 0.08, lebar: 1.7, tinggi: 2.2 },
+    sensor:  { ry: Math.PI + 0.25, rx: -0.15, lebar: 1.8, tinggi: 2.2 },
+    rancang: { ry: -0.35, rx: 0.18, lebar: 2.1, tinggi: 2.9 },
+    pesan:   { ry: -0.7, rx: 0.3, lebar: 2.1, tinggi: 2.9 },
   };
   const urutan = bab.map((s) => s.dataset.bab);
-  const pose = { ...POSE.awal() }, seret = { ry: 0, rx: 0 };
+  const tanH = Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2));
+  let ruang = [];
+  function hitungRuang() {
+    const W = innerWidth, H = innerHeight, navB = document.querySelector(".nav").getBoundingClientRect().bottom + 10;
+    puncak = bab.map((s) => s.offsetTop);
+    ruang = bab.map((s, k) => {
+      const r = kartu[k].getBoundingClientRect(), sr = s.getBoundingClientRect();
+      if (tumpuk.matches) { // jam di atas kartu
+        const atasKartu = Math.min(H, r.top - sr.top) - 14;
+        return { l: 8, r: W - 8, t: navB, b: Math.max(navB + 110, atasKartu) };
+      }
+      return s.classList.contains("kanan")
+        ? { l: 20, r: Math.max(140, r.left - 32), t: navB, b: H - 44 }
+        : { l: Math.min(W - 160, r.right + 32), r: W - 48, t: navB, b: H - 44 };
+    });
+  }
+  function tata(k) {
+    const R = ruang[k], P = POSE[urutan[k]];
+    const ppu = Math.max(20, Math.min((R.r - R.l) * 0.9 / P.lebar, (R.b - R.t) * 0.9 / P.tinggi)); // piksel per satuan
+    const jarak = Math.min(40, Math.max(3.2, innerHeight / (2 * tanH * ppu)));
+    const nx = ((R.l + R.r) / 2) / innerWidth * 2 - 1, ny = -(((R.t + R.b) / 2) / innerHeight * 2 - 1);
+    return { ry: P.ry, rx: P.rx, jarak, x: nx * jarak * tanH * kamera.aspect, y: ny * jarak * tanH };
+  }
+  hitungRuang();
+  const pose = { ...tata(0) }, seret = { ry: 0, rx: 0 };
   const halus = (a) => a * a * (3 - 2 * a);
+  new ResizeObserver(() => hitungRuang()).observe(document.querySelector("main"));
+  document.fonts?.ready.then(hitungRuang);
+  tumpuk.addEventListener?.("change", hitungRuang);
 
   // ----- Titik info yang bisa diketuk -----
   const TITIK = [
@@ -503,7 +605,7 @@ function buatAdegan() {
   // Di HP, sentuhan vertikal tetap menggulir halaman; seret horizontal memutar model
   kanvas.style.touchAction = "pan-y";
 
-  addEventListener("resize", () => { kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+  addEventListener("resize", () => { kamera.aspect = innerWidth / innerHeight; kamera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); hitungRuang(); });
 
   // ----- Terapkan konfigurasi ke model -----
   let skalaTarget = pilih.ukuran === 41 ? 0.92 : 1, skala = skalaTarget;
@@ -519,11 +621,9 @@ function buatAdegan() {
     const kecep = hemat ? 1 : 1 - Math.pow(0.0015, dt);
 
     // Blend pose antar bab mengikuti posisi scroll
-    const p = Math.max(0, Math.min(urutan.length - 1, scrollY / innerHeight));
-    const i0 = Math.floor(p), i1 = Math.min(urutan.length - 1, i0 + 1), f = halus(p - i0);
-    const a = POSE[urutan[i0]](), b = POSE[urutan[i1]]();
+    const ps = posisi(), f = halus(ps.f), a = tata(ps.i), b = tata(ps.j);
     for (const k of ["ry", "rx", "jarak", "x", "y"]) pose[k] += ((a[k] + (b[k] - a[k]) * f) - pose[k]) * kecep;
-    const babNama = urutan[Math.round(p)];
+    const iAktif = ps.f > 0.5 ? ps.j : ps.i, babNama = urutan[iAktif];
     if (!tekan && babNama !== "rancang") { seret.ry *= 1 - kecep * 0.5; seret.rx *= 1 - kecep * 0.5; }
 
     const apung = hemat ? 0 : Math.sin(t * 1.2) * 0.06;
@@ -531,7 +631,8 @@ function buatAdegan() {
     jam.position.set(pose.x, pose.y + apung, 0);
     skala += (skalaTarget - skala) * kecep; jam.scale.setScalar(skala);
     kamera.position.set(0, 0, pose.jarak); kamera.lookAt(0, 0, 0);
-    bayang.position.set(pose.x, pose.y - 2.25, 0); bayang.material.opacity = 0.9 - Math.min(0.6, pose.y * 0.2);
+    bayang.position.set(pose.x, pose.y - 2.25, 0); bayang.material.opacity = tumpuk.matches ? 0 : 0.8;
+    halo.position.set(pose.x, pose.y + apung, -1.4); halo.material.opacity = hemat ? 0.9 : 0.8 + Math.sin(t * 1.6) * 0.2;
 
     bahanBodi.color.lerp(warnaBodi, kecep); bahanTali.color.lerp(warnaTali, kecep);
 
@@ -547,20 +648,32 @@ function buatAdegan() {
     lapisLayar += dt; if (lapisLayar > 1 / 20) { lapisLayar = 0; gambarLayar(t, babNama); teksturLayar.needsUpdate = true; }
     debu.rotation.y = t * 0.01;
 
-    // Posisi titik info di layar; sembunyikan yang menghadap ke belakang
+    // Posisi titik info di layar; sembunyikan yang menghadap ke belakang atau yang menimpa teks/navigasi
     jam.updateMatrixWorld();
+    const kk = kartu[iAktif].getBoundingClientRect(), navB = 76;
     TITIK.forEach((tt) => {
       tmp.copy(tt.lokal).applyMatrix4(jam.matrixWorld);
       const normal = tt.lokal.clone().setY(tt.ke === "rancang" ? tt.lokal.y : 0).normalize().transformDirection(jam.matrixWorld);
       const keKamera = kamera.position.clone().sub(tmp).normalize();
       const terlihat = normal.dot(keKamera) > 0.15 && babNama !== "rancang" && babNama !== "pesan";
       tmp.project(kamera);
-      tt.el.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * innerWidth}px, ${(-tmp.y * 0.5 + 0.5) * innerHeight}px)`;
-      tt.el.hidden = !terlihat; tt.el.tabIndex = terlihat ? 0 : -1;
+      const sx = (tmp.x * 0.5 + 0.5) * innerWidth, sy = (-tmp.y * 0.5 + 0.5) * innerHeight;
+      const tabrak = sx > kk.left - 24 && sx < kk.right + 24 && sy > kk.top - 24 && sy < kk.bottom + 24;
+      const ok = terlihat && !tabrak && sy > navB && sy < innerHeight - 40 && sx > 20 && sx < innerWidth - 20;
+      tt.el.style.transform = `translate(${sx}px, ${sy}px)`;
+      tt.el.hidden = !ok; tt.el.tabIndex = ok ? 0 : -1;
     });
 
     renderer.render(scene, kamera);
   });
+  // Untuk pengujian tata letak: kotak layar dari bodi jam (piksel)
+  const kotakBodi = new THREE.Box3();
+  window.aetheria = { kotakBodi() {
+    jam.updateMatrixWorld(); kotakBodi.setFromObject(bodi); const v = new THREE.Vector3(); let l = 1e9, r = -1e9, t = 1e9, b = -1e9;
+    for (let k = 0; k < 8; k++) { v.set(k & 1 ? kotakBodi.max.x : kotakBodi.min.x, k & 2 ? kotakBodi.max.y : kotakBodi.min.y, k & 4 ? kotakBodi.max.z : kotakBodi.min.z).project(kamera);
+      const x = (v.x * 0.5 + 0.5) * innerWidth, y = (-v.y * 0.5 + 0.5) * innerHeight; l = Math.min(l, x); r = Math.max(r, x); t = Math.min(t, y); b = Math.max(b, y); }
+    return { l, r, t, b };
+  } };
   return { terapkan };
 }
 </script>
