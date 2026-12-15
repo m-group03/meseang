@@ -88,23 +88,24 @@ window.PRODUK = [
     kategori: "website",
     nama: "Landing 3D Interaktif",
     jenis: "Template website",
-    ringkas: "Halaman pembuka dengan objek 3D yang bisa diputar, diperbesar, dan diganti warnanya oleh pengunjung. Cocok untuk merek teknologi, studio kreatif, dan peluncuran produk.",
+    ringkas: "Landing peluncuran produk dengan model 3D yang bercerita saat digulir, titik info yang bisa diketuk, dan konfigurator warna yang langsung jadi pesanan WhatsApp.",
     deskripsi: [
-      "Website pembuka yang langsung memikat: objek 3D bercahaya di tengah layar, bisa digeser untuk diputar dan dicubit untuk diperbesar, lengkap dengan pilihan bentuk dan warna.",
-      "Dibuat dengan Three.js versi terbaru, tetap ringan di HP, dan otomatis berhenti beranimasi saat tidak dilihat agar hemat baterai. Nama merek, teks, warna, dan tombol WhatsApp disesuaikan untuk Anda."
+      "Pengunjung tidak hanya menonton animasi. Saat halaman digulir, kamera bergerak ke tiap fitur produk; titik bercahaya di model bisa diketuk; dan di bagian akhir pengunjung merakit sendiri warna dan ukuran produknya, lalu memesan lewat WhatsApp dengan pilihan yang sudah terisi.",
+      "Contohnya jam tangan pintar dengan jam yang benar-benar berjalan di layarnya. Dibuat dengan Three.js r186, ringan di HP, dan tetap bisa dipakai memesan walau perangkat tidak mendukung 3D. Produk, teks, warna, harga, dan nomor WhatsApp disesuaikan untuk usaha Anda."
     ],
     isi: [
-      "Objek 3D interaktif: putar dengan jari atau mouse, cubit atau gulir untuk zoom",
-      "Empat bentuk (torus, kristal, kubus, galaksi partikel) dan empat tema warna",
-      "Panel kontrol kaca, mode kerangka, tombol efek energi",
-      "Tampil rapi di HP dan komputer, hemat baterai",
-      "Tombol hubungi langsung ke WhatsApp"
+      "Scroll bercerita: kamera berpindah ke setiap fitur produk",
+      "Titik info di model 3D yang bisa diketuk, dan model bisa diputar dengan jari atau mouse",
+      "Konfigurator warna, ukuran, dan harga otomatis, plus tautan konfigurasi yang bisa dibagikan",
+      "Demo fitur interaktif: ganti tampilan layar, simulasi pengukuran",
+      "Tombol pesan WhatsApp berisi pilihan pengunjung",
+      "Rapi di HP dan komputer, menghormati pengaturan kurangi gerakan"
     ],
     harga: "Harga sesuai paket, tanyakan lewat WhatsApp",
     gambar: ["/gambar/layar-3d.webp"],
     halaman: "",
     demo: "/template/landing-3d/",
-    labelDemo: "Lihat contoh: Aetheria 3D"  },
+    labelDemo: "Lihat contoh: Aetheria Watch"  },
   {
     slug: "template-showroom-3d",
     kategori: "website",
