@@ -212,7 +212,24 @@ textarea{min-height:96px;resize:vertical}
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function tgl(iso) { return new Date(iso).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
-  function jam(iso) { return new Date(iso).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Makassar" }); }
+  var ZONA = { WIB: "Asia/Jakarta", WITA: "Asia/Makassar", WIT: "Asia/Jayapura" }, zonaAcara = "Asia/Makassar";
+  function jam(iso) { return new Date(iso).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: zonaAcara }); }
+  // Tautan & foto dari data pelanggan hanya boleh https:// atau alamat di situs ini
+  function aman(u) { u = String(u || "").trim(); return /^https:\/\/[^\s"'<>]+$/i.test(u) || /^\/[^\s"'<>\/][^\s"'<>]*$/.test(u) ? u : ""; }
+  function bersihkan(d) {
+    d = d && typeof d === "object" ? d : {};
+    ["foto_sampul", "foto_pita", "musik"].forEach(function (k) { if (d[k]) d[k] = aman(d[k]); });
+    (d.mempelai || []).forEach(function (m) { if (m && m.foto) m.foto = aman(m.foto); });
+    (d.acara || []).forEach(function (a) { if (a && a.peta) a.peta = aman(a.peta); });
+    d.acara = (d.acara || []).filter(function (a) { return a && a.mulai; });
+    d.galeri = (d.galeri || []).map(aman).filter(Boolean);
+    d.amplop = (d.amplop || []).filter(function (a) { return a && a.nomor; });
+    if (ZONA[d.zona]) zonaAcara = ZONA[d.zona]; else d.zona = "WITA";
+    if (!d.judul) { var p = (d.mempelai || []).map(function (m) { return m && (m.panggilan || m.nama) || ""; }); d.judul = p[0] && p[1] ? p[0] + " & " + p[1] : "Undangan"; }
+    return d;
+  }
+  // Desain yang memakai halaman desainnya sendiri (diisi oleh /template/undangan/isi-data.js)
+  var DESAIN_BARU = ["krem-lembut", "elegan-klasik", "modern-minimalis", "bunga-romantis", "islami-mewah", "tradisional-nusantara", "mewah-gelap"];
   function lalu(iso) {
     var d = (Date.now() - new Date(iso).getTime()) / 1000;
     if (d < 60) return "baru saja";
@@ -242,11 +259,45 @@ textarea{min-height:96px;resize:vertical}
     akar.innerHTML = '<div class="kosong"><div><h2>Undangan tidak ditemukan</h2><p class="redup">Periksa kembali tautan yang Anda terima.</p><a class="btn btn-garis" href="/">Ke Olpivandrey · Produk Digital</a></div></div>';
   }
 
+  // Pratinjau dari editor (/edit-undangan/): data diambil dari penyimpanan browser, bukan database
+  var pratinjau = q.get("pratinjau") === "1";
+  function pilihDesain(desain, d) {
+    d = bersihkan(d);
+    if (DESAIN_BARU.indexOf(desain) >= 0) return tampilDesainBaru(desain, d);
+    if (["lengkung", "penuh", "editorial"].indexOf(desain) >= 0) d.gaya = desain;
+    tampil(d);
+  }
+  if (pratinjau) {
+    var simpanan = null;
+    try { simpanan = JSON.parse(localStorage.getItem("pratinjau-undangan") || "null"); } catch (e) {}
+    if (!simpanan) return tidakAda();
+    slug = simpanan.slug || slug;
+    return pilihDesain(simpanan.desain, simpanan.data);
+  }
   if (!/^[a-z0-9-]+$/.test(slug)) return tidakAda();
+  // Contoh tersimpan sebagai file; undangan pelanggan diambil dari Supabase
   fetch("/undangan/data/" + slug + ".json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-    .then(tampil)
+    .then(function (d) { pilihDesain(d.desain || d.gaya || "lengkung", d); }, function () {
+      return rpc("ambil_undangan", { p_slug: slug }).then(function (u) {
+        if (!u || !u.data) throw 0;
+        pilihDesain(u.desain || "lengkung", u.data);
+      });
+    })
     .catch(tidakAda);
+
+  function tampilDesainBaru(desain, d) {
+    var dasar = "/template/undangan/" + desain + "/";
+    fetch(dasar + "index.html").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+      var paket = JSON.stringify({ desain: desain, data: d, tamu: tamu, slug: slug, buka: q.get("buka") === "1" }).replace(/</g, "\\u003c");
+      html = html
+        .replace('href="styles.css"', 'href="' + dasar + 'styles.css"')
+        .replace(/<script src="app\.js"><\/script>/, "")
+        .replace(/<a href="\/produk\.html\?p=undangan-pernikahan#pilihan"[\s\S]*?<\/a>/, "")
+        .replace("</body>", "<script>window.__UNDANGAN=" + paket + "<\/script><script src=\"/template/undangan/isi-data.js\"><\/script></body>");
+      document.open(); document.write(html); document.close();
+    }).catch(tidakAda);
+  }
 
   function tampil(d) {
     var w = d.warna || {};
@@ -387,6 +438,8 @@ textarea{min-height:96px;resize:vertical}
       document.body.classList.remove("terkunci");
       if (lagu) { tombolMusik.hidden = false; lagu.play().catch(function () {}); }
     });
+
+    if (q.get("buka") === "1") document.getElementById("buka").click();
 
     // Muncul perlahan saat digulir
     var bagian = document.querySelectorAll(".muncul");

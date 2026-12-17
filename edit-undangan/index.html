@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edit undangan · Olpivandrey</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17302A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--hutan:#0F2A24;--hutan-2:#173A32;--kertas:#F4F5F1;--putih:#fff;--tinta:#13261F;--tinta-2:#3B4F48;--redup:#6A7872;--garis:#DCE2DA;
+  --emas:#F5B323;--mint:#9BE3C1;--wa:#1E9E55;--merah:#C2410C;
+  --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;--teks:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--kertas);color:var(--tinta);font:400 16px/1.5 var(--teks);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--emas);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid transparent;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:disabled{opacity:.55;cursor:default}
+.btn-isi{background:var(--tinta);color:#fff}
+.btn-emas{background:var(--emas);color:var(--hutan)}
+.btn-garis{border-color:var(--garis);background:#fff}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-kecil{min-height:36px;padding:0 12px;font-size:14px}
+.btn-hapus{border-color:transparent;background:transparent;color:var(--merah);font-weight:600}
+
+/* Masuk */
+.masuk{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,var(--hutan-2),var(--hutan))}
+.kartu-masuk{width:min(420px,100%);background:#fff;border-radius:24px;padding:28px 24px;box-shadow:0 30px 80px -30px rgba(0,0,0,.5)}
+.kartu-masuk h1{margin:0;font:800 30px/1.1 var(--display);letter-spacing:-.02em}
+.kartu-masuk p{color:var(--tinta-2);margin:10px 0 0}
+.kode{display:block;width:100%;margin-top:20px;padding:14px 16px;border-radius:14px;border:2px solid var(--garis);font:700 22px/1 var(--teks);letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.kode:focus{border-color:var(--tinta);outline:none}
+.galat{color:var(--merah);font-weight:600;margin-top:10px;min-height:1.5em}
+.kartu-masuk .btn{width:100%;margin-top:14px}
+.kecil{font-size:14px;color:var(--redup)}
+
+/* Editor */
+.atas{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--hutan);color:#fff}
+.atas b{font:800 18px/1.1 var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atas small{display:block;color:var(--mint);font-size:12.5px}
+.atas .kiri{min-width:0;flex:1}
+.atas .btn-garis{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.tata{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:16px 16px 120px}
+@media (min-width:1000px){.tata{grid-template-columns:minmax(0,1fr) 400px;padding-top:24px}}
+details.bag{background:#fff;border-radius:20px;margin-bottom:12px;box-shadow:0 16px 40px -34px rgba(15,42,36,.55)}
+details.bag>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px;font:800 18px/1.2 var(--display)}
+details.bag>summary::-webkit-details-marker{display:none}
+details.bag>summary::after{content:"";margin-left:auto;width:10px;height:10px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+details.bag[open]>summary::after{transform:rotate(-135deg)}
+.nomor{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--kertas);font:800 14px/1 var(--teks)}
+.isi-bag{padding:0 18px 20px}
+.catatan{font-size:14px;color:var(--redup);margin:0 0 14px}
+label.f{display:block;margin-top:12px;font-size:14px;font-weight:600;color:var(--tinta-2)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--garis);background:#fff;font-size:16px;font-weight:400;color:var(--tinta)}
+label.f textarea{min-height:84px;resize:vertical}
+label.f input:focus,label.f select:focus,label.f textarea:focus{border-color:var(--tinta);outline:none}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.tiga{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0 12px}
+@media (max-width:520px){.tiga{grid-template-columns:1fr 1fr}.tiga>:first-child{grid-column:1/-1}}
+.blok{border:1.5px solid var(--garis);border-radius:16px;padding:6px 14px 14px;margin-top:12px}
+.blok-kepala{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.blok-kepala b{font-size:15px}
+
+/* Pilih desain */
+.desain{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.desain label{cursor:pointer;display:block;text-align:center;font-size:13px;font-weight:600}
+.desain input{position:absolute;opacity:0;pointer-events:none}
+.desain img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:3px solid transparent;background:var(--kertas);display:block;margin-bottom:6px}
+.desain input:checked+img{border-color:var(--tinta);box-shadow:0 0 0 3px var(--emas)}
+.desain input:focus-visible+img{outline:3px solid var(--emas);outline-offset:2px}
+.pilihan-tema{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pilihan-tema label{display:flex;align-items:center;gap:6px;padding:9px 14px;border:1.5px solid var(--garis);border-radius:999px;cursor:pointer;font-weight:600;font-size:15px}
+.pilihan-tema label:has(input:checked){border-color:var(--tinta);background:var(--kertas)}
+
+/* Foto */
+.foto-baris{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.foto{position:relative;width:96px;height:96px;border-radius:14px;overflow:hidden;background:var(--kertas);border:1.5px solid var(--garis)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.tambah-foto{width:96px;height:96px;border-radius:14px;border:2px dashed var(--garis);background:#fff;display:grid;place-items:center;text-align:center;font-size:13px;font-weight:600;color:var(--tinta-2);cursor:pointer;padding:6px}
+.tambah-foto input{display:none}
+.memuat{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.8);font-size:12px;font-weight:700}
+
+/* Pratinjau */
+.pratinjau{position:sticky;top:76px;align-self:start}
+.ponsel{width:100%;max-width:380px;margin:0 auto;aspect-ratio:9/18.5;border-radius:36px;background:#111;padding:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.ponsel iframe{width:100%;height:100%;border:0;border-radius:28px;background:#fff}
+.pratinjau-kepala{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:380px;margin:0 auto 10px}
+.pratinjau-kepala b{font:800 16px var(--display)}
+.tukar{display:flex;background:#fff;border-radius:999px;padding:3px;border:1.5px solid var(--garis)}
+#tutup-pratinjau{color:var(--tinta)}
+.tukar button{border:0;background:transparent;color:var(--tinta);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
+.tukar button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+@media (max-width:999px){
+  .pratinjau{position:fixed;inset:0;z-index:40;background:rgba(10,20,17,.92);padding:16px;display:none;flex-direction:column;justify-content:center}
+  .pratinjau.terbuka{display:flex}
+  .pratinjau-kepala{color:#fff}
+  .ponsel{max-height:calc(100svh - 90px);width:auto;height:calc(100svh - 90px)}
+}
+@media (min-width:1000px){.hanya-hp{display:none!important}}
+@media (max-width:640px){
+  .atas{gap:8px;padding:10px 12px}
+  .atas small{display:none}
+  .atas b{font-size:16px}
+  .atas .btn-kecil{min-height:34px;padding:0 10px;font-size:13px}
+  .pratinjau-kepala{flex-wrap:nowrap}
+  .pratinjau-kepala b{display:none}
+  .tukar button{padding:6px 10px}
+}
+
+/* Bilah simpan */
+.bilah{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--garis);box-shadow:0 -10px 30px -20px rgba(0,0,0,.3)}
+.bilah .status{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--redup)}
+.bilah .status.belum{color:var(--merah)}
+.bilah .status.ok{color:var(--wa)}
+.toast{position:fixed;left:50%;bottom:90px;z-index:50;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;max-width:calc(100% - 32px);text-align:center}
+.bagikan{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tautan{display:block;margin-top:10px;padding:10px 12px;background:var(--kertas);border-radius:10px;font-size:14px;word-break:break-all}
+</style>
+</head>
+<body>
+
+<!-- Layar masuk -->
+<section class="masuk" id="layar-masuk">
+  <form class="kartu-masuk" id="form-masuk" autocomplete="off">
+    <h1>Edit undangan Anda</h1>
+    <p>Masukkan kode edit yang Anda terima dari Olpivandrey lewat WhatsApp setelah pembayaran.</p>
+    <label for="kode" class="kecil" style="display:block;margin-top:16px">Kode edit</label>
+    <input class="kode" id="kode" name="kode" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20" required>
+    <div class="galat" id="galat-masuk" role="alert"></div>
+    <button class="btn btn-isi" type="submit" id="tombol-masuk">Buka editor</button>
+    <p class="kecil" style="margin-top:16px">Belum punya kode? <a href="/produk.html?p=undangan-pernikahan#pilihan">Pilih desain dan pesan undangan</a>.</p>
+  </form>
+</section>
+
+<!-- Editor -->
+<div id="layar-editor" hidden>
+  <header class="atas">
+    <div class="kiri"><b id="judul-atas">Undangan</b><small id="alamat-atas"></small></div>
+    <a class="btn btn-garis btn-kecil" id="lihat" href="#" target="_blank" rel="noopener">Lihat</a>
+    <button class="btn btn-garis btn-kecil" id="keluar" type="button">Keluar</button>
+  </header>
+
+  <div class="tata">
+    <form id="form" novalidate>
+      <details class="bag" open><summary><span class="nomor">1</span>Desain</summary><div class="isi-bag">
+        <p class="catatan">Pilih tampilan undangan. Isinya tetap sama saat Anda berganti desain.</p>
+        <div class="desain" id="pilih-desain"></div>
+      </div></details>
+
+      <details class="bag" open><summary><span class="nomor">2</span>Mempelai</summary><div class="isi-bag">
+        <div id="mempelai"></div>
+      </div></details>
+
+      <details class="bag"><summary><span class="nomor">3</span>Acara</summary><div class="isi-bag">
+        <label class="f">Zona waktu<select name="zona"><option value="WIB">WIB</option><option value="WITA">WITA</option><option value="WIT">WIT</option></select></label>
+        <div id="acara"></div>
+        <button class="btn btn-garis btn-kecil" type="button" id="tambah-acara" style="margin-top:12px">+ Tambah acara</button>
+      </div></details>
+
+      <details class="bag"><summary><span class="nomor">4</span>Teks undangan</summary><div class="isi-bag">
+        <div class="f" style="margin-top:4px;font-size:14px;font-weight:600;color:var(--tinta-2)">Tema</div>
+        <div class="pilihan-tema" id="pilih-tema">
+          <label><input type="radio" name="tema" value="islam">Islami</label>
+          <label><input type="radio" name="tema" value="kristen">Kristiani</label>
+          <label><input type="radio" name="tema" value="umum">Umum</label>
+        </div>
+        <label class="f">Kalimat pembuka<textarea name="pembuka" maxlength="400"></textarea></label>
+        <label class="f">Ayat atau kutipan<textarea name="kutipan_teks" maxlength="500"></textarea></label>
+        <label class="f">Sumber kutipan<input name="kutipan_sumber" maxlength="80" placeholder="mis. QS. Ar-Rum: 21"></label>
+        <button class="btn btn-garis btn-kecil" type="button" id="isi-ayat" style="margin-top:10px">Pakai ayat sesuai tema</button>
+        <label class="f">Kalimat penutup<textarea name="penutup" maxlength="400"></textarea></label>
+      </div></details>
+
+      <details class="bag"><summary><span class="nomor">5</span>Foto</summary><div class="isi-bag">
+        <p class="catatan" id="catatan-sampul">Foto sampul tampil di desain Lengkung, Foto Penuh, dan Editorial.</p>
+        <div class="f" style="font-size:14px;font-weight:600;color:var(--tinta-2)">Foto sampul</div>
+        <div class="foto-baris" id="foto-sampul"></div>
+        <div class="f" style="font-size:14px;font-weight:600;color:var(--tinta-2);margin-top:18px">Galeri (maks. 12 foto)</div>
+        <div class="foto-baris" id="foto-galeri"></div>
+        <p class="kecil" style="margin-top:10px">Foto otomatis diperkecil agar undangan cepat dibuka.</p>
+      </div></details>
+
+      <details class="bag" id="bag-kisah"><summary><span class="nomor">6</span>Kisah cinta</summary><div class="isi-bag">
+        <p class="catatan">Tampil di desain Lengkung, Foto Penuh, dan Editorial. Boleh dikosongkan.</p>
+        <div id="kisah"></div>
+        <button class="btn btn-garis btn-kecil" type="button" id="tambah-kisah" style="margin-top:12px">+ Tambah cerita</button>
+      </div></details>
+
+      <details class="bag"><summary><span class="nomor">7</span>Tanda kasih</summary><div class="isi-bag">
+        <p class="catatan">Rekening untuk tamu yang ingin memberi hadiah. Boleh dikosongkan.</p>
+        <div id="amplop"></div>
+        <button class="btn btn-garis btn-kecil" type="button" id="tambah-amplop" style="margin-top:12px">+ Tambah rekening</button>
+        <label class="f">Alamat kirim kado (opsional)<input name="alamat_kado" maxlength="200"></label>
+      </div></details>
+
+      <details class="bag"><summary><span class="nomor">8</span>Konfirmasi, musik &amp; warna</summary><div class="isi-bag">
+        <label class="f">Nomor WhatsApp untuk konfirmasi kehadiran<input name="wa" inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx"></label>
+        <p class="kecil" style="margin:6px 0 0">Dipakai di 7 desain baru. Desain Lengkung, Foto Penuh, dan Editorial memakai buku tamu yang tampil langsung di undangan.</p>
+        <label class="f">Musik latar<select name="musik"><option value="">Tanpa musik</option><option value="/undangan/musik/lembut.mp3">Lembut (piano)</option></select></label>
+        <div id="bag-warna">
+          <p class="kecil" style="margin:14px 0 0">Warna untuk desain Lengkung, Foto Penuh, dan Editorial:</p>
+          <div class="tiga">
+            <label class="f">Utama<input type="color" name="warna_utama"></label>
+            <label class="f">Aksen<input type="color" name="warna_aksen"></label>
+            <label class="f">Latar<input type="color" name="warna_latar"></label>
+          </div>
+        </div>
+      </div></details>
+
+      <details class="bag"><summary><span class="nomor">9</span>Bagikan ke tamu</summary><div class="isi-bag">
+        <p class="catatan">Setiap tamu bisa menerima tautan dengan namanya sendiri, jadi sampul menyapa sesuai nama tamu.</p>
+        <label class="f">Nama tamu<input id="nama-tamu" maxlength="60" placeholder="mis. Bapak Andi dan Keluarga"></label>
+        <span class="tautan" id="tautan-tamu"></span>
+        <div class="bagikan">
+          <button class="btn btn-garis btn-kecil" type="button" id="salin-tautan">Salin tautan</button>
+          <a class="btn btn-wa btn-kecil" id="kirim-wa" href="#" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+        </div>
+      </div></details>
+    </form>
+
+    <aside class="pratinjau" id="pratinjau" aria-label="Pratinjau undangan">
+      <div class="pratinjau-kepala">
+        <b>Pratinjau</b>
+        <div class="tukar" role="group" aria-label="Bagian pratinjau">
+          <button type="button" data-buka="0" aria-pressed="true">Sampul</button>
+          <button type="button" data-buka="1" aria-pressed="false">Isi</button>
+        </div>
+        <button class="btn btn-garis btn-kecil hanya-hp" type="button" id="tutup-pratinjau">Tutup</button>
+      </div>
+      <div class="ponsel"><iframe id="bingkai" title="Pratinjau undangan"></iframe></div>
+    </aside>
+  </div>
+
+  <div class="bilah">
+    <div class="status" id="status" role="status">Semua perubahan tersimpan</div>
+    <button class="btn btn-garis hanya-hp" type="button" id="buka-pratinjau">Pratinjau</button>
+    <button class="btn btn-isi" type="button" id="simpan">Simpan</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+  var SUPABASE_URL = "https://wqulchqfsdgltdvrowlh.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_n5XdjCjQPNv4ucVdct3V_g_N5TQk1-3"; // kunci publik, aman di browser
+  var FUNGSI_FOTO = SUPABASE_URL + "/functions/v1/unggah-foto-undangan";
+  var BATAS_GALERI = 12;
+
+  var DESAIN = [
+    { id: "lengkung", nama: "Lengkung", gambar: "/undangan/foto/contoh-andi-sari/sampul.svg", lama: true },
+    { id: "penuh", nama: "Foto Penuh", gambar: "/undangan/foto/contoh-rizky-nadia/sampul.svg", lama: true },
+    { id: "editorial", nama: "Editorial", gambar: "/undangan/foto/contoh-kevin-angel/sampul.svg", lama: true },
+    { id: "krem-lembut", nama: "Krem Lembut" }, { id: "elegan-klasik", nama: "Elegan Klasik" },
+    { id: "modern-minimalis", nama: "Modern Minimalis" }, { id: "bunga-romantis", nama: "Bunga Romantis" },
+    { id: "islami-mewah", nama: "Islami Mewah" }, { id: "tradisional-nusantara", nama: "Tradisional Nusantara" },
+    { id: "mewah-gelap", nama: "Mewah Gelap" }
+  ];
+  var AYAT = {
+    islam: { teks: "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.", sumber: "QS. Ar-Rum: 21" },
+    kristen: { teks: "Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.", sumber: "Matius 19:6" },
+    umum: { teks: "Cinta tidak saling memandang, melainkan bersama-sama memandang ke arah yang sama.", sumber: "" }
+  };
+  var ZONA_OFFSET = { WIB: "+07:00", WITA: "+08:00", WIT: "+09:00" };
+
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function simpanSesi(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} }
+  function ambilSesi(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+
+  var toastT;
+  function toast(t) { var el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { el.hidden = true; }, 2800); }
+
+  function rpc(nama, isi) {
+    return fetch(SUPABASE_URL + "/rest/v1/rpc/" + nama, {
+      method: "POST", headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY }, body: JSON.stringify(isi)
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+        if (!r.ok) throw new Error((j && j.message) || "Server tidak dapat dihubungi");
+        return j;
+      });
+    }, function () { throw new Error("Tidak ada koneksi internet. Coba lagi."); });
+  }
+
+  // ---------- Status ----------
+  var kode = "", slug = "", desain = "lengkung", data = {}, kotor = false;
+
+  function dataAwal() {
+    return {
+      tema: "islam", jenis: "Pernikahan", zona: "WITA",
+      pembuka: "Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami.",
+      kutipan: AYAT.islam,
+      mempelai: [{ nama: "", panggilan: "", keterangan: "Putra dari Bapak … & Ibu …", foto: "" }, { nama: "", panggilan: "", keterangan: "Putri dari Bapak … & Ibu …", foto: "" }],
+      acara: [{ nama: "Akad Nikah", mulai: "", selesai: "", tempat: "", alamat: "", peta: "" }, { nama: "Resepsi", mulai: "", selesai: "", tempat: "", alamat: "", peta: "" }],
+      kisah: [], galeri: [], amplop: [], foto_sampul: "", wa: "", alamat_kado: "",
+      penutup: "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.",
+      musik: "/undangan/musik/lembut.mp3",
+      warna: { utama: "#4F6B57", aksen: "#C9A45C", latar: "#F7F3EC" }
+    };
+  }
+
+  // ---------- Masuk ----------
+  $("#kode").addEventListener("input", function (e) {
+    var v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+    e.target.value = v.replace(/(.{4})(?=.)/g, "$1-");
+  });
+  $("#form-masuk").addEventListener("submit", function (e) {
+    e.preventDefault();
+    masuk($("#kode").value.trim());
+  });
+  function masuk(k) {
+    var tombol = $("#tombol-masuk"); tombol.disabled = true; tombol.textContent = "Memeriksa kode…"; $("#galat-masuk").textContent = "";
+    rpc("editor_masuk", { p_kode: k }).then(function (u) {
+      kode = k; slug = u.slug; desain = u.desain || "lengkung";
+      data = Object.assign(dataAwal(), u.data || {});
+      simpanSesi("kode-undangan", k);
+      bukaEditor(!u.data);
+    }).catch(function (err) {
+      simpanSesi("kode-undangan", null);
+      $("#galat-masuk").textContent = /dikenali/.test(err.message) ? "Kode tidak dikenali. Periksa lagi kode dari WhatsApp." : err.message;
+    }).then(function () { tombol.disabled = false; tombol.textContent = "Buka editor"; });
+  }
+  var kodeTersimpan = ambilSesi("kode-undangan");
+  if (kodeTersimpan) { $("#kode").value = kodeTersimpan; masuk(kodeTersimpan); }
+
+  $("#keluar").addEventListener("click", function () {
+    if (kotor && !confirm("Ada perubahan yang belum disimpan. Tetap keluar?")) return;
+    kotor = false; simpanSesi("kode-undangan", null); location.reload();
+  });
+
+  // ---------- Bangun formulir ----------
+  function bukaEditor(baru) {
+    $("#layar-masuk").hidden = true; $("#layar-editor").hidden = false;
+    $("#alamat-atas").textContent = location.host + "/undangan/" + slug;
+    $("#lihat").href = "/undangan/" + slug;
+    bangunDesain(); isiForm(); perbaruiJudul(); perbaruiTautanTamu();
+    tandai(baru ? "Isi data lalu tekan Simpan" : "Semua perubahan tersimpan", baru ? "belum" : "");
+    pratinjau(true);
+  }
+
+  function bangunDesain() {
+    $("#pilih-desain").innerHTML = DESAIN.map(function (x) {
+      var g = x.gambar || "/gambar/undangan/" + x.id + ".webp";
+      return '<label><input type="radio" name="desain" value="' + x.id + '"' + (x.id === desain ? " checked" : "") + '><img src="' + g + '" alt="" loading="lazy">' + esc(x.nama) + "</label>";
+    }).join("");
+  }
+
+  function fieldTeks(label, nama, nilai, atr) {
+    return '<label class="f">' + label + '<input name="' + nama + '" value="' + esc(nilai) + '" ' + (atr || "") + "></label>";
+  }
+  function pecahWaktu(iso) { var m = /^(\d{4}-\d\d-\d\d)T(\d\d:\d\d)/.exec(iso || ""); return m ? { tgl: m[1], jam: m[2] } : { tgl: "", jam: "" }; }
+
+  function isiForm() {
+    var f = $("#form");
+    f.zona.value = data.zona || "WITA";
+    $$('input[name="tema"]').forEach(function (r) { r.checked = r.value === (data.tema || "islam"); });
+    f.pembuka.value = data.pembuka || "";
+    f.kutipan_teks.value = (data.kutipan && data.kutipan.teks) || "";
+    f.kutipan_sumber.value = (data.kutipan && data.kutipan.sumber) || "";
+    f.penutup.value = data.penutup || "";
+    f.alamat_kado.value = data.alamat_kado || "";
+    f.wa.value = data.wa || "";
+    f.musik.value = data.musik || "";
+    var w = data.warna || {};
+    f.warna_utama.value = w.utama || "#4F6B57"; f.warna_aksen.value = w.aksen || "#C9A45C"; f.warna_latar.value = w.latar || "#F7F3EC";
+
+    // Mempelai
+    var mm = (data.mempelai || []).slice(0, 2); while (mm.length < 2) mm.push({});
+    $("#mempelai").innerHTML = mm.map(function (m, i) {
+      return '<div class="blok" data-mempelai="' + i + '"><div class="blok-kepala"><b>Mempelai ' + (i ? "wanita" : "pria") + "</b></div>" +
+        fieldTeks("Nama lengkap", "m_nama", m.nama, 'maxlength="80" placeholder="' + (i ? "mis. Sari Lestari, S.Pd." : "mis. Andi Pratama, S.T.") + '"') +
+        fieldTeks("Nama panggilan", "m_panggilan", m.panggilan, 'maxlength="30" placeholder="' + (i ? "Sari" : "Andi") + '"') +
+        fieldTeks("Keterangan keluarga", "m_keterangan", m.keterangan, 'maxlength="160" placeholder="Putra pertama dari Bapak … & Ibu …"') +
+        '<div class="f" style="font-size:14px;font-weight:600;color:var(--tinta-2);margin-top:12px">Foto</div><div class="foto-baris" data-foto-mempelai="' + i + '"></div></div>';
+    }).join("");
+    mm.forEach(function (m, i) { gambarFotoTunggal($('[data-foto-mempelai="' + i + '"]'), m.foto, function (url) { data.mempelai[i] = Object.assign(data.mempelai[i] || {}, { foto: url }); }, 900); });
+
+    gambarAcara(); gambarKisah(); gambarAmplop();
+    gambarFotoTunggal($("#foto-sampul"), data.foto_sampul, function (url) { data.foto_sampul = url; }, 1600);
+    gambarGaleri();
+    aturBagianSesuaiDesain();
+  }
+
+  function gambarAcara() {
+    $("#acara").innerHTML = (data.acara || []).map(function (a, i) {
+      var m = pecahWaktu(a.mulai), s = pecahWaktu(a.selesai);
+      return '<div class="blok" data-acara="' + i + '"><div class="blok-kepala"><b>Acara ' + (i + 1) + '</b><button class="btn btn-hapus btn-kecil" type="button" data-hapus-acara="' + i + '">Hapus</button></div>' +
+        fieldTeks("Nama acara", "a_nama", a.nama, 'maxlength="40" placeholder="mis. Akad Nikah, Pemberkatan, Resepsi"') +
+        '<div class="tiga">' + fieldTeks("Tanggal", "a_tgl", m.tgl, 'type="date"') + fieldTeks("Mulai", "a_mulai", m.jam, 'type="time"') + fieldTeks("Selesai", "a_selesai", s.jam, 'type="time"') + "</div>" +
+        fieldTeks("Tempat", "a_tempat", a.tempat, 'maxlength="80" placeholder="mis. Masjid Agung Baiturrahim"') +
+        fieldTeks("Alamat", "a_alamat", a.alamat, 'maxlength="160" placeholder="Jalan, kelurahan, kota"') +
+        fieldTeks("Tautan Google Maps (opsional)", "a_peta", a.peta, 'type="url" maxlength="400" placeholder="https://maps.app.goo.gl/…"') + "</div>";
+    }).join("");
+    $("#tambah-acara").hidden = (data.acara || []).length >= 4;
+  }
+  function gambarKisah() {
+    $("#kisah").innerHTML = (data.kisah || []).map(function (k, i) {
+      return '<div class="blok" data-kisah="' + i + '"><div class="blok-kepala"><b>Cerita ' + (i + 1) + '</b><button class="btn btn-hapus btn-kecil" type="button" data-hapus-kisah="' + i + '">Hapus</button></div>' +
+        '<div class="dua">' + fieldTeks("Judul", "k_judul", k.judul, 'maxlength="60" placeholder="Awal bertemu"') + fieldTeks("Waktu", "k_waktu", k.waktu, 'maxlength="30" placeholder="2021"') + "</div>" +
+        '<label class="f">Cerita<textarea name="k_teks" maxlength="400">' + esc(k.teks) + "</textarea></label></div>";
+    }).join("");
+    $("#tambah-kisah").hidden = (data.kisah || []).length >= 5;
+  }
+  function gambarAmplop() {
+    $("#amplop").innerHTML = (data.amplop || []).map(function (r, i) {
+      return '<div class="blok" data-amplop="' + i + '"><div class="blok-kepala"><b>Rekening ' + (i + 1) + '</b><button class="btn btn-hapus btn-kecil" type="button" data-hapus-amplop="' + i + '">Hapus</button></div>' +
+        '<div class="dua">' + fieldTeks("Bank / dompet digital", "r_bank", r.bank, 'maxlength="40" placeholder="BRI, BCA, DANA…"') + fieldTeks("Nomor", "r_nomor", r.nomor, 'maxlength="40" inputmode="numeric"') + "</div>" +
+        fieldTeks("Atas nama", "r_atas_nama", r.atas_nama, 'maxlength="60"') + "</div>";
+    }).join("");
+    $("#tambah-amplop").hidden = (data.amplop || []).length >= 3;
+  }
+
+  // Bagian yang hanya dipakai desain tertentu diberi catatan, tidak disembunyikan, agar isinya tidak hilang saat berganti desain
+  function aturBagianSesuaiDesain() {
+    var lama = DESAIN.some(function (x) { return x.id === desain && x.lama; });
+    $("#bag-warna").style.opacity = lama ? "1" : ".5";
+    $("#catatan-sampul").style.fontWeight = lama ? "400" : "700";
+    $("#bag-kisah").style.opacity = lama ? "1" : ".6";
+  }
+
+  // ---------- Baca formulir ke data ----------
+  function bacaForm() {
+    var f = $("#form");
+    data.zona = f.zona.value;
+    var t = $('input[name="tema"]:checked'); data.tema = t ? t.value : "islam";
+    data.pembuka = f.pembuka.value.trim();
+    data.kutipan = { teks: f.kutipan_teks.value.trim(), sumber: f.kutipan_sumber.value.trim() };
+    data.penutup = f.penutup.value.trim();
+    data.alamat_kado = f.alamat_kado.value.trim();
+    data.wa = f.wa.value.replace(/[^\d+]/g, "");
+    data.musik = f.musik.value;
+    data.warna = { utama: f.warna_utama.value, aksen: f.warna_aksen.value, latar: f.warna_latar.value };
+    var lama = data.mempelai || [];
+    data.mempelai = $$("[data-mempelai]").map(function (b, i) {
+      return { nama: $('[name="m_nama"]', b).value.trim(), panggilan: $('[name="m_panggilan"]', b).value.trim(), keterangan: $('[name="m_keterangan"]', b).value.trim(), foto: (lama[i] || {}).foto || "" };
+    });
+    var off = ZONA_OFFSET[data.zona] || "+08:00";
+    data.acara = $$("[data-acara]").map(function (b) {
+      var tg = $('[name="a_tgl"]', b).value, jm = $('[name="a_mulai"]', b).value, js = $('[name="a_selesai"]', b).value;
+      return {
+        nama: $('[name="a_nama"]', b).value.trim(),
+        mulai: tg && jm ? tg + "T" + jm + ":00" + off : tg ? tg + "T08:00:00" + off : "",
+        selesai: tg && js ? tg + "T" + js + ":00" + off : "",
+        tempat: $('[name="a_tempat"]', b).value.trim(), alamat: $('[name="a_alamat"]', b).value.trim(), peta: $('[name="a_peta"]', b).value.trim()
+      };
+    });
+    data.kisah = $$("[data-kisah]").map(function (b) { return { judul: $('[name="k_judul"]', b).value.trim(), waktu: $('[name="k_waktu"]', b).value.trim(), teks: $('[name="k_teks"]', b).value.trim() }; });
+    data.amplop = $$("[data-amplop]").map(function (b) { return { bank: $('[name="r_bank"]', b).value.trim(), nomor: $('[name="r_nomor"]', b).value.trim(), atas_nama: $('[name="r_atas_nama"]', b).value.trim() }; });
+    var p = data.mempelai.map(function (m) { return m.panggilan || (m.nama || "").split(" ")[0]; });
+    data.judul = p[0] && p[1] ? p[0] + " & " + p[1] : "";
+    var d = $('input[name="desain"]:checked'); if (d) desain = d.value;
+  }
+
+  function perbaruiJudul() { $("#judul-atas").textContent = data.judul || "Undangan Anda"; }
+  function tandai(teks, kelas) { var s = $("#status"); s.textContent = teks; s.className = "status " + (kelas || ""); }
+
+  var tundaPratinjau;
+  function berubah() {
+    bacaForm(); kotor = true; perbaruiJudul(); perbaruiTautanTamu(); aturBagianSesuaiDesain();
+    tandai("Belum disimpan", "belum");
+    clearTimeout(tundaPratinjau); tundaPratinjau = setTimeout(pratinjau, 700);
+  }
+  function saatUbah(e) { if (e.target.id === "nama-tamu" || e.target.type === "file") return; berubah(); }
+  $("#form").addEventListener("input", saatUbah);
+  $("#form").addEventListener("change", saatUbah);
+
+  // Tombol tambah/hapus
+  $("#form").addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    var ubah = function (kunci, fn) { bacaForm(); fn(); kunci(); berubah(); };
+    if (t.id === "tambah-acara") ubah(gambarAcara, function () { data.acara.push({ nama: "", mulai: "", selesai: "", tempat: "", alamat: "", peta: "" }); });
+    else if (t.id === "tambah-kisah") ubah(gambarKisah, function () { data.kisah.push({ judul: "", waktu: "", teks: "" }); });
+    else if (t.id === "tambah-amplop") ubah(gambarAmplop, function () { data.amplop.push({ bank: "", nomor: "", atas_nama: "" }); });
+    else if (t.dataset.hapusAcara != null) ubah(gambarAcara, function () { data.acara.splice(+t.dataset.hapusAcara, 1); });
+    else if (t.dataset.hapusKisah != null) ubah(gambarKisah, function () { data.kisah.splice(+t.dataset.hapusKisah, 1); });
+    else if (t.dataset.hapusAmplop != null) ubah(gambarAmplop, function () { data.amplop.splice(+t.dataset.hapusAmplop, 1); });
+    else if (t.id === "isi-ayat") {
+      var tm = ($('input[name="tema"]:checked') || {}).value || "islam";
+      $("#form").kutipan_teks.value = AYAT[tm].teks; $("#form").kutipan_sumber.value = AYAT[tm].sumber; berubah();
+    }
+  });
+
+  // ---------- Foto ----------
+  function perkecil(file, maks) {
+    return (window.createImageBitmap ? createImageBitmap(file) : Promise.reject()).then(function (bmp) {
+      var s = Math.min(1, maks / Math.max(bmp.width, bmp.height));
+      var c = document.createElement("canvas"); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      return new Promise(function (ok) {
+        c.toBlob(function (b) {
+          if (b && b.type === "image/webp") return ok(b);
+          c.toBlob(function (j) { ok(j); }, "image/jpeg", 0.85);
+        }, "image/webp", 0.82);
+      });
+    }).catch(function () { return file; });
+  }
+  function unggah(file, maks) {
+    if (!/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type) && !/\.(jpe?g|png|webp|heic)$/i.test(file.name)) return Promise.reject(new Error("Pilih file foto (JPG, PNG, atau WebP)."));
+    return perkecil(file, maks).then(function (b) {
+      if (b.size > 3 * 1024 * 1024) throw new Error("Foto terlalu besar. Coba foto lain.");
+      var fd = new FormData(); fd.append("kode", kode); fd.append("foto", b, "foto");
+      return fetch(FUNGSI_FOTO, { method: "POST", headers: { apikey: SUPABASE_KEY }, body: fd }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.url) throw new Error(j.error || "Foto gagal diunggah."); return j.url; });
+      }, function () { throw new Error("Tidak ada koneksi internet. Coba lagi."); });
+    });
+  }
+  // Foto yang dihapus baru dibuang dari server setelah perubahan disimpan,
+  // agar undangan yang sudah tersimpan tidak kehilangan fotonya bila pelanggan batal menyimpan.
+  var akanDihapus = [];
+  function hapusFotoDiServer(url) { if (/\/undangan-foto\//.test(url || "")) akanDihapus.push(url); }
+  function buangFotoTerhapus() {
+    var masihDipakai = JSON.stringify(data);
+    akanDihapus.splice(0).forEach(function (u) { if (masihDipakai.indexOf(u) < 0) buangDariServer(u); });
+  }
+  function buangDariServer(url) {
+    var m = /\/undangan-foto\/(.+)$/.exec(url || ""); if (!m) return;
+    var fd = new FormData(); fd.append("kode", kode); fd.append("hapus", m[1]);
+    fetch(FUNGSI_FOTO, { method: "POST", headers: { apikey: SUPABASE_KEY }, body: fd }).catch(function () {});
+  }
+  function kotakFoto(url, onHapus) {
+    var d = document.createElement("div"); d.className = "foto";
+    d.innerHTML = '<img alt="" src="' + esc(url) + '"><button type="button" aria-label="Hapus foto">×</button>';
+    $("button", d).addEventListener("click", onHapus);
+    return d;
+  }
+  function tombolTambah(teks, banyak, onPilih) {
+    var l = document.createElement("label"); l.className = "tambah-foto";
+    l.innerHTML = '<span>' + teks + '</span><input type="file" accept="image/*"' + (banyak ? " multiple" : "") + ">";
+    $("input", l).addEventListener("change", function (e) { var fs = Array.prototype.slice.call(e.target.files || []); e.target.value = ""; if (fs.length) onPilih(fs, l); });
+    return l;
+  }
+  function sedangMemuat(el, ya) { var x = $(".memuat", el); if (ya && !x) { x = document.createElement("div"); x.className = "memuat"; x.textContent = "Mengunggah…"; el.style.position = "relative"; el.appendChild(x); } else if (!ya && x) x.remove(); }
+
+  function gambarFotoTunggal(wadah, url, setel, maks) {
+    wadah.innerHTML = "";
+    if (url) wadah.appendChild(kotakFoto(url, function () { hapusFotoDiServer(url); setel(""); gambarFotoTunggal(wadah, "", setel, maks); berubah(); }));
+    else wadah.appendChild(tombolTambah("+ Pilih foto", false, function (fs, l) {
+      sedangMemuat(l, true);
+      unggah(fs[0], maks).then(function (u) { setel(u); gambarFotoTunggal(wadah, u, setel, maks); berubah(); })
+        .catch(function (err) { sedangMemuat(l, false); toast(err.message); });
+    }));
+  }
+  function gambarGaleri() {
+    var w = $("#foto-galeri"); w.innerHTML = "";
+    (data.galeri || []).forEach(function (u, i) {
+      w.appendChild(kotakFoto(u, function () { hapusFotoDiServer(u); data.galeri.splice(i, 1); gambarGaleri(); berubah(); }));
+    });
+    if ((data.galeri || []).length < BATAS_GALERI) w.appendChild(tombolTambah("+ Tambah foto", true, function (fs, l) {
+      fs = fs.slice(0, BATAS_GALERI - data.galeri.length);
+      sedangMemuat(l, true);
+      var urut = Promise.resolve(), gagal = 0;
+      fs.forEach(function (f) { urut = urut.then(function () { return unggah(f, 1600).then(function (u) { data.galeri.push(u); }, function (err) { gagal++; toast(err.message); }); }); });
+      urut.then(function () { gambarGaleri(); berubah(); if (gagal) toast(gagal + " foto gagal diunggah."); });
+    }));
+  }
+
+  // ---------- Pratinjau ----------
+  var buka = "0";
+  function pratinjau(segera) {
+    try { localStorage.setItem("pratinjau-undangan", JSON.stringify({ slug: slug, desain: desain, data: data })); } catch (e) {}
+    var fr = $("#bingkai");
+    if (!segera && !$("#pratinjau").classList.contains("terbuka") && innerWidth < 1000) return; // di HP, muat saat pratinjau dibuka
+    fr.src = "/undangan/index.html?pratinjau=1&buka=" + buka + "&untuk=Tamu+Undangan&t=" + Date.now();
+  }
+  $$(".tukar button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      buka = b.dataset.buka; $$(".tukar button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); pratinjau(true);
+    });
+  });
+  $("#buka-pratinjau").addEventListener("click", function () { $("#pratinjau").classList.add("terbuka"); pratinjau(true); });
+  $("#tutup-pratinjau").addEventListener("click", function () { $("#pratinjau").classList.remove("terbuka"); });
+
+  // ---------- Simpan ----------
+  function periksa() {
+    var p = data.mempelai || [];
+    if (!p[0] || !p[0].nama || !p[1] || !p[1].nama) return "Isi nama lengkap kedua mempelai.";
+    if (!(data.acara || []).some(function (a) { return a.mulai; })) return "Isi tanggal dan jam minimal satu acara.";
+    var urlSalah = (data.acara || []).some(function (a) { return a.peta && !/^https:\/\//i.test(a.peta); });
+    if (urlSalah) return "Tautan Google Maps harus diawali https://";
+    if (data.wa && data.wa.replace(/\D/g, "").length < 9) return "Nomor WhatsApp belum lengkap.";
+    return "";
+  }
+  $("#simpan").addEventListener("click", function () {
+    bacaForm();
+    var salah = periksa(); if (salah) { toast(salah); tandai(salah, "belum"); return; }
+    var tombol = $("#simpan"); tombol.disabled = true; tombol.textContent = "Menyimpan…";
+    var simpanan = JSON.parse(JSON.stringify(data));
+    simpanan.acara = simpanan.acara.filter(function (a) { return a.mulai; });
+    simpanan.kisah = simpanan.kisah.filter(function (k) { return k.judul || k.teks; });
+    simpanan.amplop = simpanan.amplop.filter(function (r) { return r.nomor; });
+    rpc("editor_simpan", { p_kode: kode, p_desain: desain, p_data: simpanan }).then(function () {
+      kotor = false; buangFotoTerhapus(); tandai("Tersimpan. Undangan sudah diperbarui.", "ok"); toast("Undangan tersimpan");
+    }).catch(function (err) {
+      tandai("Gagal menyimpan: " + err.message, "belum"); toast("Gagal menyimpan: " + err.message);
+    }).then(function () { tombol.disabled = false; tombol.textContent = "Simpan"; });
+  });
+  window.addEventListener("beforeunload", function (e) { if (kotor) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ---------- Bagikan ----------
+  function tautanTamu() {
+    var n = $("#nama-tamu").value.trim();
+    return location.origin + "/undangan/" + slug + (n ? "?untuk=" + encodeURIComponent(n).replace(/%20/g, "+") : "");
+  }
+  function perbaruiTautanTamu() {
+    if (!slug) return;
+    var t = tautanTamu(), n = $("#nama-tamu").value.trim();
+    $("#tautan-tamu").textContent = t;
+    var pesan = (n ? "Kepada Yth. " + n + ",\n\n" : "") + "Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di acara pernikahan " + (data.judul || "kami") + ".\n\nInfo lengkap acara:\n" + t + "\n\nMerupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu. Terima kasih.";
+    $("#kirim-wa").href = "https://wa.me/?text=" + encodeURIComponent(pesan);
+  }
+  $("#nama-tamu").addEventListener("input", perbaruiTautanTamu);
+  $("#salin-tautan").addEventListener("click", function () {
+    var t = tautanTamu();
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast("Tautan tersalin"); }, function () { toast(t); });
+  });
+})();
+</script>
+</body>
+</html>

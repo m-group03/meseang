@@ -39,6 +39,7 @@ window.PRODUK = [
       "Sampul dengan foto pasangan dan nama tamu",
       "Foto dan profil kedua mempelai",
       "Sepuluh pilihan desain, teks doa dan ayat bisa tema Islami atau Kristiani",
+      "Isi dan ubah sendiri lewat editor (kode edit diberikan setelah pembayaran), lengkap dengan pratinjau langsung",
       "Hitung mundur, waktu dan tempat acara, tombol peta, simpan ke kalender",
       "Kisah cinta dan galeri foto",
       "Buku tamu: ucapan dan jumlah tamu hadir tampil langsung di undangan",
