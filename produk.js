@@ -38,7 +38,7 @@ window.PRODUK = [
     isi: [
       "Sampul dengan foto pasangan dan nama tamu",
       "Foto dan profil kedua mempelai",
-      "Tiga pilihan desain, masing-masing bisa tema Islami atau Kristiani",
+      "Sepuluh pilihan desain, teks doa dan ayat bisa tema Islami atau Kristiani",
       "Hitung mundur, waktu dan tempat acara, tombol peta, simpan ke kalender",
       "Kisah cinta dan galeri foto",
       "Buku tamu: ucapan dan jumlah tamu hadir tampil langsung di undangan",
@@ -57,7 +57,21 @@ window.PRODUK = [
       { nama: "Desain Foto Penuh", ket: "Foto pasangan memenuhi layar, teks di atas gradien agar tetap jelas dibaca.", gambar: "/undangan/foto/contoh-rizky-nadia/sampul.svg", bentuk: "penuh", warna: "#6E3B4A",
         contoh: [{ label: "Contoh Islami", url: "/undangan/contoh-rizky-nadia?untuk=Tamu+Undangan" }, { label: "Contoh Kristiani", url: "/undangan/contoh-jonathan-kezia?untuk=Tamu+Undangan" }] },
       { nama: "Desain Editorial", ket: "Foto persegi di atas, nama besar rata kiri seperti sampul majalah.", gambar: "/undangan/foto/contoh-kevin-angel/sampul.svg", bentuk: "persegi", warna: "#2F2A26",
-        contoh: [{ label: "Contoh Islami", url: "/undangan/contoh-fajar-aulia?untuk=Tamu+Undangan" }, { label: "Contoh Kristiani", url: "/undangan/contoh-kevin-angel?untuk=Tamu+Undangan" }] }
+        contoh: [{ label: "Contoh Islami", url: "/undangan/contoh-fajar-aulia?untuk=Tamu+Undangan" }, { label: "Contoh Kristiani", url: "/undangan/contoh-kevin-angel?untuk=Tamu+Undangan" }] },
+      { nama: "Desain Krem Lembut", ket: "Nuansa krem hangat dengan salam pembuka Islami, sapaan tamu di sampul, dan bingkai foto melengkung.", gambar: "/gambar/undangan/krem-lembut.webp", warna: "#7A6552",
+        contoh: [{ label: "Lihat contoh", url: "/template/undangan/krem-lembut/?to=Tamu+Undangan" }] },
+      { nama: "Desain Elegan Klasik", ket: "Krem dan emas yang klasik, huruf berkait yang anggun.", gambar: "/gambar/undangan/elegan-klasik.webp", warna: "#8A6A3A",
+        contoh: [{ label: "Lihat contoh", url: "/template/undangan/elegan-klasik/?to=Tamu+Undangan" }] },
+      { nama: "Desain Modern Minimalis", ket: "Bersih dan sederhana dengan warna netral, cocok untuk acara yang santai.", gambar: "/gambar/undangan/modern-minimalis.webp", warna: "#4F574D",
+        contoh: [{ label: "Lihat contoh", url: "/template/undangan/modern-minimalis/?to=Tamu+Undangan" }] },
+      { nama: "Desain Bunga Romantis", ket: "Merah muda pastel yang lembut dan romantis.", gambar: "/gambar/undangan/bunga-romantis.webp", warna: "#9B5F70",
+        contoh: [{ label: "Lihat contoh", url: "/template/undangan/bunga-romantis/?to=Tamu+Undangan" }] },
+      { nama: "Desain Islami Mewah", ket: "Hijau tua dan emas, dibuka dengan basmalah.", gambar: "/gambar/undangan/islami-mewah.webp", warna: "#243B32",
+        contoh: [{ label: "Lihat contoh", url: "/template/undangan/islami-mewah/?to=Tamu+Undangan" }] },
+      { nama: "Desain Tradisional Nusantara", ket: "Warna tanah dengan sentuhan tradisional Indonesia.", gambar: "/gambar/undangan/tradisional-nusantara.webp", warna: "#8A4B2F",
+        contoh: [{ label: "Lihat contoh", url: "/template/undangan/tradisional-nusantara/?to=Tamu+Undangan" }] },
+      { nama: "Desain Mewah Gelap", ket: "Latar gelap dengan aksen emas, kesan eksklusif.", gambar: "/gambar/undangan/mewah-gelap.webp", warna: "#8F7238",
+        contoh: [{ label: "Lihat contoh", url: "/template/undangan/mewah-gelap/?to=Tamu+Undangan" }] }
     ]
   }
   ,{
@@ -226,7 +240,7 @@ window.PRODUK = [
 
 // Sorotan di halaman depan: kata raksasa di belakang layar perangkat, warna latar berganti.
 window.SOROTAN = [
-  { kata: "UNDANGAN", nama: "Undangan digital", ket: "Tiga desain, tema Islami atau Kristiani, buku tamu langsung.", latar: "#C24F72", latar2: "#7A1F3D",
+  { kata: "UNDANGAN", nama: "Undangan digital", ket: "Sepuluh desain, tema Islami atau Kristiani, buku tamu langsung.", latar: "#C24F72", latar2: "#7A1F3D",
     perangkat: "hp", layar: "/gambar/layar-undangan.webp", tautan: "/produk.html?p=undangan-pernikahan", hiasan: "hati" },
   { kata: "SEKOLAH-KU", nama: "Aplikasi sekolah", ket: "Jadwal, absensi, ujian, rapor, dan portal orang tua dalam satu aplikasi.", latar: "#2F6FD0", latar2: "#163A7A",
     perangkat: "laptop", layar: "/sekolah-ku/layar/beranda-guru.webp", tautan: "/sekolah-ku/", hiasan: "sekolah" },
