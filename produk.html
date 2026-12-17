@@ -89,7 +89,7 @@
   if (p.pilihan && p.pilihan.length) {
     var bag = el("section", "pilihan-tema"); bag.id = "pilihan";
     bag.appendChild(el("h2", "", "Pilih desain"));
-    bag.appendChild(el("p", "", "Buka contohnya dulu, lalu pesan desain yang Anda suka. Semua desain bisa memakai tema Islami atau Kristiani."));
+    bag.appendChild(el("p", "", "Buka contohnya dulu, lalu pesan desain yang Anda suka. Teks doa dan ayat di setiap desain bisa disesuaikan dengan tema Islami atau Kristiani."));
     var g = el("div", "tema-grid");
     p.pilihan.forEach(function (t) {
       var k = el("article", "tema"); k.style.setProperty("--tema", t.warna || "");
