@@ -1,244 +1,147 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Olpivandrey · Produk Digital</title>
-<meta name="description" content="Template website, undangan digital, template aplikasi, dan langganan aplikasi seperti Sekolah-Ku. Tanya dan pesan langsung lewat WhatsApp.">
-<meta name="theme-color" content="#0F2A24">
-<meta property="og:title" content="Olpivandrey · Produk Digital">
-<meta property="og:description" content="Template website, undangan digital, template aplikasi, dan langganan aplikasi. Pesan lewat WhatsApp.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://olpivandrey.vercel.app/gambar/pratinjau-olpivandrey.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Olpivandrey, produk digital siap pakai dari undangan sampai aplikasi">
-<meta property="og:url" content="https://olpivandrey.vercel.app/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="gambar/olpivandrey.webp">
-<link rel="stylesheet" href="gaya.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olpivandrey · Produk Digital</title>
+  <meta name="description" content="Template website, undangan digital, template aplikasi, dan langganan aplikasi seperti Sekolah-Ku. Tanya dan pesan langsung lewat WhatsApp.">
+  <meta name="theme-color" content="#030719">
+  <meta property="og:title" content="Olpivandrey · Produk Digital">
+  <meta property="og:description" content="Template website, undangan digital, template aplikasi, dan langganan aplikasi. Pesan lewat WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://olpivandrey.vercel.app/gambar/pratinjau-olpivandrey-3d.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Olpivandrey, produk digital siap pakai dari undangan sampai aplikasi">
+  <meta property="og:url" content="https://olpivandrey.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="beranda/img/hero-3d.webp">
+  <link rel="stylesheet" href="beranda/dasar.css">
+  <link rel="stylesheet" href="beranda/beranda.css">
 </head>
 <body>
-
-<header class="kepala">
-  <div class="wrap">
-    <a class="merek" href="/"><img src="favicon.svg" alt=""><span>olpivandrey<small>produk digital</small></span></a>
-    <nav aria-label="Menu utama">
-      <a href="#kategori">Kategori</a>
-      <a href="#kategori">Produk</a>
-      <a href="#cara-beli">Cara beli</a>
-      <a href="#tentang">Tentang</a>
-      <a class="nav-wa" href="https://wa.me/6281246473002" rel="noopener">WhatsApp</a>
+  <a class="lewati" href="#konten">Lewati ke konten utama</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g-ungu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b4fe"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+<linearGradient id="g-hijau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ff5c4"/><stop offset="1" stop-color="#0fae7c"/></linearGradient>
+<linearGradient id="g-tosca" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7af0e6"/><stop offset="1" stop-color="#0d9fb5"/></linearGradient>
+<linearGradient id="g-biru" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5d8ff"/><stop offset="1" stop-color="#5b5bf0"/></linearGradient>
+<linearGradient id="g-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5b3ff"/><stop offset="1" stop-color="#a03ff0"/></linearGradient>
+<linearGradient id="g-kaca" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7d2ff" stop-opacity=".55"/><stop offset="1" stop-color="#6d5cff" stop-opacity=".25"/></linearGradient>
+<linearGradient id="g-emas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs></svg>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="site-header kepala">
+    <a class="brand" href="#beranda" aria-label="Olpivandrey beranda"><img src="beranda/logo.svg" alt="" width="40" height="40"><span>Olpivandrey</span></a>
+    <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false" aria-controls="nav-utama"><i></i><i></i><i></i></button>
+    <nav class="main-nav" id="nav-utama" aria-label="Navigasi utama">
+      <a href="#beranda"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2l9 7.6-1.3 1.5-1.2-1V20h-5.2v-5.5h-2.6V20H5.5v-8.7l-1.2 1-1.3-1.5z"/></svg>Beranda</a><a href="#kategori"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Produk</a><a href="#tentang"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm0 4a3.3 3.3 0 1 1 0 6.6 3.3 3.3 0 0 1 0-6.6zm0 13a7.3 7.3 0 0 1-5.6-2.6c.9-1.8 3.1-2.9 5.6-2.9s4.7 1.1 5.6 2.9A7.3 7.3 0 0 1 12 19.5z"/></svg>Tentang</a><a href="#kontak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2.3V8l8 5 8-5v-.7z"/></svg>Kontak</a>
     </nav>
-  </div>
-</header>
+    <a class="header-cta" href="https://wa.me/6281246473002" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg> Chat WhatsApp</a>
+  </header>
 
-<main>
-  <section class="pahlawan">
-    <div class="wrap">
-      <div class="pahlawan-teks">
-        <span class="sapa"><i>O</i>Halo, saya Olpivandrey</span>
-        <h1>Produk digital siap pakai, dari undangan sampai aplikasi.</h1>
-        <p class="lead">Template website, undangan digital, template aplikasi, dan aplikasi berlangganan. Lihat contohnya di sini, lalu pesan langsung ke saya lewat WhatsApp.</p>
-        <div class="aksi">
-          <a class="btn btn-emas" href="#kategori">Lihat produk</a>
-          <a class="btn btn-garis-terang" href="https://wa.me/6281246473002" rel="noopener">Chat WhatsApp</a>
-        </div>
-        <ul class="jenis-mini" id="jenis-mini" aria-label="Kategori produk"></ul>
-      </div>
-
-      <div class="potret">
-        <div class="lengkung" aria-hidden="true"></div>
-        <img src="gambar/olpivandrey.webp" alt="Olpivandrey" width="640" height="1230">
-        <div class="gelembung gelembung-1"><b>Butuh undangan atau website?</b>Ceritakan saja, saya bantu buatkan.</div>
-        <div class="gelembung gelembung-2" aria-hidden="true">
-          <span><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span>
-          <div><b>Pesan lewat WhatsApp</b>Dibalas langsung oleh saya</div>
+  <main id="konten" tabindex="-1">
+    <section class="hero2 section-wrap" id="beranda">
+      <img class="deko-kiri" src="beranda/img/deko-kiri.webp" alt="" width="152" height="670">
+      <div class="hero2-teks">
+        <div class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg> Solusi Digital Terbaik</div>
+        <h1>Ide digital.<br><span>Dibuat jadi nyata.</span></h1>
+        <svg class="garis" viewBox="0 0 220 18" aria-hidden="true"><defs><linearGradient id="g-garis" x1="0" x2="1"><stop offset="0" stop-color="#b03cff"/><stop offset=".6" stop-color="#5a6bff"/><stop offset="1" stop-color="#3bd8ff" stop-opacity="0"/></linearGradient></defs><path d="M4 13C60 3 140 2 216 8" fill="none" stroke="url(#g-garis)" stroke-width="5" stroke-linecap="round"/></svg>
+        <p>Template website, undangan digital, dan aplikasi siap pakai untuk kebutuhan Anda.</p>
+        <div class="hero2-aksi">
+          <a class="btn-utama" href="#kategori"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg> Jelajahi Produk <b>→</b></a>
+          <a class="btn-garis" href="https://wa.me/6281246473002?text=Halo%20Olpivandrey%2C%20saya%20ingin%20konsultasi%20tentang%20kebutuhan%20digital%20saya." target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg> Konsultasi Gratis</a>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="hero2-visual"><img fetchpriority="high" src="beranda/img/hero-3d.webp" alt="Laptop menampilkan foto Olpivandrey dan ponsel menampilkan aplikasi Sekolah-Ku, di atas panggung 3D" width="1072" height="670"></div>
+    </section>
 
-  <section class="sorotan" id="sorotan" aria-roledescription="carousel" aria-label="Produk unggulan">
-    <h2 class="sorotan-kata" id="sorotan-kata" aria-hidden="true"></h2>
-    <div id="sorotan-hiasan"></div>
-    <a class="sorotan-alat" id="sorotan-alat" href="#"></a>
-    <div class="wrap sorotan-bawah">
-      <div class="sorotan-info" aria-live="polite"><b id="sorotan-nama"></b><span id="sorotan-ket"></span></div>
-      <div class="sorotan-kendali">
-        <button type="button" id="sorotan-sebelum" aria-label="Produk sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="sorotan-titik" id="sorotan-titik" role="tablist" aria-label="Pilih produk"></div>
-        <button type="button" id="sorotan-berikut" aria-label="Produk berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <section class="products section-wrap" id="kategori">
+      <div class="section-heading"><div class="pill tengah"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg> Produk Unggulan</div><h2>Produk <span>Pilihan</span></h2><p>Solusi digital berkualitas untuk berbagai kebutuhan Anda.</p></div>
+      <div class="product-grid">
+        <article class="product-card" data-tilt><div class="product-visual art"><img loading="lazy" decoding="async" src="beranda/img/p-undangan.webp" alt="Ilustrasi 3D undangan pernikahan digital"></div><div class="product-info"><h3><div class="product-icon purple">✉</div><span>Undangan Digital</span></h3><p>Undangan pernikahan modern, elegan, dan mudah dibagikan.</p><div class="card-actions"><a class="act-detail" href="/produk.html?p=undangan-pernikahan">Lihat Detail <b>→</b></a><a class="act-wa" href="https://wa.me/6281246473002?text=Halo%20Olpivandrey%2C%20saya%20tertarik%20dengan%20Undangan%20Digital.%20Boleh%20minta%20informasinya%3F" target="_blank" rel="noreferrer" aria-label="Pesan Undangan Digital lewat WhatsApp"><svg class="wa-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span class="lbl">Pesan</span></a></div></div></article>
+        <article class="product-card" data-tilt><div class="product-visual art"><img loading="lazy" decoding="async" src="beranda/img/p-website.webp" alt="Ilustrasi 3D laptop dengan template website"></div><div class="product-info"><h3><div class="product-icon blue">⌘</div><span>Template Website</span></h3><p>Template website profesional untuk berbagai kebutuhan.</p><div class="card-actions"><a class="act-detail" href="/kategori.html?k=website">Lihat Detail <b>→</b></a><a class="act-wa" href="https://wa.me/6281246473002?text=Halo%20Olpivandrey%2C%20saya%20tertarik%20dengan%20Template%20Website.%20Boleh%20minta%20informasinya%3F" target="_blank" rel="noreferrer" aria-label="Pesan Template Website lewat WhatsApp"><svg class="wa-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span class="lbl">Pesan</span></a></div></div></article>
+        <article class="product-card" data-tilt><div class="product-visual art"><img loading="lazy" decoding="async" src="beranda/img/p-sekolahku.webp" alt="Ilustrasi 3D ponsel dengan aplikasi sekolah"></div><div class="product-info"><h3><div class="product-icon cyan">▤</div><span>Aplikasi Sekolah-Ku</span></h3><p>Aplikasi sekolah modern untuk guru dan siswa.</p><div class="card-actions"><a class="act-detail" href="/sekolah-ku/">Lihat Detail <b>→</b></a><a class="act-wa" href="https://wa.me/6281246473002?text=Halo%20Olpivandrey%2C%20saya%20tertarik%20dengan%20Aplikasi%20Sekolah-Ku.%20Boleh%20minta%20informasinya%3F" target="_blank" rel="noreferrer" aria-label="Pesan Aplikasi Sekolah-Ku lewat WhatsApp"><svg class="wa-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span class="lbl">Pesan</span></a></div></div></article>
+        <article class="product-card" data-tilt><div class="product-visual art"><img loading="lazy" decoding="async" src="beranda/img/p-aplikasi.webp" alt="Ilustrasi 3D layar kode aplikasi"></div><div class="product-info"><h3><div class="product-icon violet">〈/〉</div><span>Template Aplikasi</span></h3><p>Aplikasi web siap pakai yang bisa dicoba gratis.</p><div class="card-actions"><a class="act-detail" href="/kategori.html?k=aplikasi">Lihat Detail <b>→</b></a><a class="act-wa" href="https://wa.me/6281246473002?text=Halo%20Olpivandrey%2C%20saya%20tertarik%20dengan%20Template%20Aplikasi.%20Boleh%20minta%20informasinya%3F" target="_blank" rel="noreferrer" aria-label="Pesan Template Aplikasi lewat WhatsApp"><svg class="wa-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span class="lbl">Pesan</span></a></div></div></article>
       </div>
-    </div>
-  </section>
 
-  <section class="bagian" id="kategori">
-    <div class="wrap">
-      <div class="kepala-bagian">
-        <h2>Pilih yang Anda butuhkan.</h2>
-        <p class="sub">Ketuk produk untuk melihat detailnya, atau buka kategori untuk melihat semuanya.</p>
+      <div class="catalog" id="semua">
+        <div class="catalog-head"><div><div class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg> Semua Produk</div><h3>Produk yang bisa dicoba sekarang</h3></div><div class="catalog-nav"><button type="button" id="prev" aria-label="Produk sebelumnya">←</button><button type="button" id="next" aria-label="Produk berikutnya">→</button></div></div>
+        <div class="filters" id="filters" role="group" aria-label="Saring kategori"></div>
+        <div class="strip" id="strip" tabindex="0" aria-label="Katalog produk"></div>
       </div>
-      <div class="petak" id="petak"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="bagian" id="cara-beli" style="padding-top:0">
-    <div class="wrap">
-      <div class="cara-wadah">
-        <div class="kepala-bagian">
-          <h2>Cara pesan</h2>
-          <p class="sub">Untuk sementara semua pemesanan dan pembayaran lewat WhatsApp.</p>
+    <section class="benefits benefits2 section-wrap">
+      <div class="benefit"><i class="ikon b-ikon"><svg viewBox="0 0 24 24"><path fill="url(#g-biru)" d="M13.5 2L4 13.6h6.6L9.5 22 20 9.8h-6.7z"/></svg></i><div><b>Bisa dicoba dulu</b><small>Hampir semua produk punya demo</small></div></div>
+      <div class="benefit"><i class="ikon b-ikon"><svg viewBox="0 0 24 24"><path fill="url(#g-biru)" d="M12 2.3l8.2 3.1v6.3c0 4.8-3.5 8.8-8.2 10-4.7-1.2-8.2-5.2-8.2-10V5.4z"/><path d="M8.2 12.2l2.7 2.7 5-5.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>Dibalas langsung</b><small>Dilayani sendiri lewat WhatsApp</small></div></div>
+      <div class="benefit"><i class="ikon b-ikon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 14v-2a8 8 0 0 1 16 0v2" stroke="url(#g-ungu)" stroke-width="2.4"/><rect x="2.5" y="12.5" width="5" height="7.5" rx="2.2" fill="url(#g-ungu)"/><rect x="16.5" y="12.5" width="5" height="7.5" rx="2.2" fill="url(#g-ungu)"/><path d="M19 20c0 1.4-2 2.2-5 2.2" stroke="url(#g-ungu)" stroke-width="1.8" stroke-linecap="round"/></svg></i><div><b>Gratis 14 hari</b><small>Uji coba Sekolah-Ku</small></div></div>
+      <div class="benefit"><i class="ikon b-ikon"><svg viewBox="0 0 24 24"><path fill="url(#g-emas)" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg></i><div><b>Pakai nama Anda</b><small>Logo dan alamat web sendiri</small></div></div>
+    </section>
+
+
+    <section class="cara section-wrap" id="cara-beli">
+      <img class="cara-roket" loading="lazy" decoding="async" src="beranda/img/roket-penuh.webp" alt="" width="660" height="420">
+      <div class="cara-isi">
+        <div class="pill tengah"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg> Cara Pesan</div>
+        <h2>Mudah, Cepat, dan <span>Praktis</span></h2>
+        <p>Ikuti langkah sederhana berikut untuk mendapatkan produk impian Anda.</p>
+        <ol class="cara-langkah"><li class="langkah"><div class="langkah-atas"><span class="no">1</span><i class="ikon"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 3.5h2.6l2.2 10.8a1.6 1.6 0 0 0 1.6 1.3h8.5a1.6 1.6 0 0 0 1.6-1.2l1.6-7H6" stroke="url(#g-ungu)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 7.4h12.4l-1.4 6.1H8.2z" fill="url(#g-ungu)" opacity=".55"/><circle cx="9.5" cy="19.6" r="1.7" fill="url(#g-ungu)"/><circle cx="17" cy="19.6" r="1.7" fill="url(#g-ungu)"/></svg></i></div><b>Pilih Produk</b><small>Tentukan produk yang Anda butuhkan.</small></li><li class="panah" aria-hidden="true">→</li><li class="langkah"><div class="langkah-atas"><span class="no">2</span><i class="ikon"><svg viewBox="0 0 24 24"><path fill="url(#g-hijau)" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></i></div><b>Hubungi Saya</b><small>Melalui WhatsApp.</small></li><li class="panah" aria-hidden="true">→</li><li class="langkah"><div class="langkah-atas"><span class="no">3</span><i class="ikon"><svg viewBox="0 0 24 24"><path fill="url(#g-tosca)" d="M12 2.3l8.2 3.1v6.3c0 4.8-3.5 8.8-8.2 10-4.7-1.2-8.2-5.2-8.2-10V5.4z"/><path d="M8.2 12.2l2.7 2.7 5-5.3" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div><b>Pesanan Diproses</b><small>Dalam waktu singkat.</small></li></ol>
+      </div>
+      <img class="deko-kanan" loading="lazy" decoding="async" src="beranda/img/deko-kanan.webp" alt="" width="188" height="344">
+    </section>
+
+    <div class="panel">
+      <section class="tentang section-wrap" id="tentang">
+        <div class="tentang-visual" aria-hidden="false">
+          <div class="portal"></div>
+          <div class="orb orb-kode">〈/〉</div>
+          <div class="orb orb-gambar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M5 18l5-5 3.5 3.5L16 14l3.5 4"/></svg></div>
+          <img loading="lazy" decoding="async" src="gambar/olpivandrey.webp" alt="Olpivandrey" width="640" height="1230">
+          <div class="alas"></div>
         </div>
-        <ol class="cara">
-          <li><b>Pilih dan chat</b><span>Tekan tombol WhatsApp di produk yang Anda minati. Pesannya sudah terisi nama produknya.</span></li>
-          <li><b>Terima rincian</b><span>Saya balas dengan harga, isi paket, dan cara pembayaran sesuai kebutuhan Anda.</span></li>
-          <li><b>Mulai pakai</b><span>Setelah pembayaran dikonfirmasi, produk dikirim atau akun Anda disiapkan.</span></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="bagian tentang" id="tentang" style="padding-top:0">
-    <div class="wrap tentang-isi">
-      <img src="gambar/olpivandrey.webp" alt="" width="640" height="1230" loading="lazy">
-      <div>
-        <h2>Tentang saya</h2>
-        <p>Saya Olpivandrey. Semua produk di sini saya buat dan rawat sendiri: aplikasi, undangan digital, dan template website. Setiap pesanan saya layani langsung lewat WhatsApp, dari pertanyaan pertama sampai produk siap dipakai.</p>
-        <p>Produk pertama saya, Sekolah-Ku, lahir dari aplikasi yang dipakai setiap hari oleh guru dan siswa di sebuah SMK, lalu disiapkan untuk sekolah lain dari TK sampai SMK.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="bagian" style="padding-top:0">
-    <div class="wrap">
-      <div class="ajakan">
-        <div>
-          <h2>Punya rencana acara, usaha, atau sekolah?</h2>
-          <p>Ceritakan kebutuhan Anda. Kalau belum ada produk yang pas, saya bantu carikan atau buatkan.</p>
+        <div class="tentang-teks">
+          <div class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg> Tentang Saya</div>
+          <h2>Olpiv<span>andrey</span></h2>
+          <p>Semua produk di sini saya buat dan rawat sendiri: aplikasi, undangan digital, dan template website. Setiap pesanan saya layani langsung lewat WhatsApp, dari pertanyaan pertama sampai produk siap dipakai. Produk pertama saya, Sekolah-Ku, lahir dari aplikasi yang dipakai setiap hari oleh guru dan siswa di sebuah SMK.</p>
+          <a class="tombol-kecil" href="https://www.linkedin.com/in/olpivandrey-meseang-36999768" target="_blank" rel="noreferrer">Pelajari Lebih Lanjut <b>→</b></a>
         </div>
-        <a class="btn btn-emas" href="https://wa.me/6281246473002?text=Halo%20Olpivandrey%2C%20saya%20ingin%20bertanya%20tentang%20produk%20Anda." rel="noopener">Chat WhatsApp</a>
-      </div>
+        <div class="nilai"><div><i class="ikon"><svg viewBox="0 0 24 24"><path fill="url(#g-biru)" d="M12 2c3.7 2.1 5.6 5.8 5.6 9.9v3.3l-2.3 2.3H8.7l-2.3-2.3v-3.3C6.4 7.8 8.3 4.1 12 2z"/><path fill="url(#g-ungu)" d="M6.4 11.5L3.5 15l.4 3.3 3.4-1.6zM17.6 11.5l2.9 3.5-.4 3.3-3.4-1.6z"/><circle cx="12" cy="9.5" r="2.2" fill="#fff"/><path fill="#ffb15c" d="M9.6 18.4h4.8L12 22.5z"/></svg></i><b>Dibuat Sendiri</b><small>Dirancang dan dirawat langsung oleh saya.</small></div><div><i class="ikon"><svg viewBox="0 0 24 24"><path fill="url(#g-pink)" d="M12 20.8s-8.6-5.1-8.6-11.2A4.9 4.9 0 0 1 12 6.4a4.9 4.9 0 0 1 8.6 3.2c0 6.1-8.6 11.2-8.6 11.2z"/><path d="M7.6 8.6a2.6 2.6 0 0 1 2.3-1.2" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg></i><b>Dilayani Langsung</b><small>Dari tanya pertama sampai siap pakai.</small></div><div><i class="ikon"><svg viewBox="0 0 24 24"><path fill="url(#g-tosca)" d="M1.8 10.2L6 5.8l3.6 1.6 2.6-1.3 3.1.1L22.2 10l-2.4 2.6-6.4 6.3a1.7 1.7 0 0 1-2.4 0L4.2 12.3z"/><path d="M12.2 6.1L9 9.2a1.4 1.4 0 0 0 1.9 2l2.3-1.6 4.4 4.1M9.8 14.2l2 2M11.6 12.6l2 2" fill="none" stroke="#073a4a" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Lahir dari Sekolah</b><small>Sekolah-Ku dipakai guru dan siswa SMK.</small></div></div>
+      </section>
+
+      <!-- Testimoni disembunyikan sampai ada testimoni asli. Ganti isi kartu, lalu hapus atribut "hidden" di bawah. -->
+      <section class="testi section-wrap" aria-label="Testimoni" hidden>
+        <button type="button" class="testi-panah kiri" id="t-prev" aria-label="Testimoni sebelumnya">‹</button>
+        <div class="testi-kepala"><div class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg> Testimoni</div><h2>Apa Kata Mereka?</h2><p>Kepuasan pelanggan adalah prioritas saya.</p></div>
+        <div class="testi-list" id="t-list" tabindex="0" aria-label="Daftar testimoni, geser untuk melihat lainnya"><article class="testi-kartu"><span class="testi-tag">Contoh tata letak</span><div class="testi-ava" aria-hidden="true">U</div><div><div class="bintang" aria-label="Lima bintang">★★★★★</div><p>“Testimoni asli pelanggan akan tampil di sini.”</p><b>Nama Pelanggan</b><small>Pelanggan Undangan Digital</small></div></article><article class="testi-kartu"><span class="testi-tag">Contoh tata letak</span><div class="testi-ava" aria-hidden="true">S</div><div><div class="bintang" aria-label="Lima bintang">★★★★★</div><p>“Testimoni asli pelanggan akan tampil di sini.”</p><b>Nama Pelanggan</b><small>Pengguna Sekolah-Ku</small></div></article><article class="testi-kartu"><span class="testi-tag">Contoh tata letak</span><div class="testi-ava" aria-hidden="true">W</div><div><div class="bintang" aria-label="Lima bintang">★★★★★</div><p>“Testimoni asli pelanggan akan tampil di sini.”</p><b>Nama Pelanggan</b><small>Pelanggan Template Website</small></div></article></div>
+        <button type="button" class="testi-panah kanan" id="t-next" aria-label="Testimoni berikutnya">›</button>
+        <div class="testi-titik" id="t-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        
+      </section>
     </div>
-  </section>
-</main>
 
-<footer class="kaki">
-  <div class="wrap">
-    <span>© <span id="tahun">2026</span> Olpivandrey · Produk Digital</span>
-    <a href="https://wa.me/6281246473002" rel="noopener">WhatsApp 0812-4647-3002</a>
-  </div>
-</footer>
+    <section class="cta section-wrap" id="kontak">
+      <div class="cta-amplop"><svg viewBox="0 0 120 96" aria-hidden="true"><rect x="6" y="14" width="108" height="76" rx="14" fill="url(#g-kaca)" stroke="#dfe5ff" stroke-opacity=".85" stroke-width="2.5"/><path d="M10 22l50 36 50-36" fill="none" stroke="#f1f4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 84l34-28M108 84L74 56" stroke="#dfe5ff" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="38" cy="26" rx="22" ry="5" fill="#fff" opacity=".25"/></svg></div>
+      <div class="cta-teks"><h2>Siap Memulai Proyek Digital Anda?</h2><p>Hubungi saya sekarang dan wujudkan ide Anda bersama Olpivandrey.</p></div>
+      <div class="cta-pesawat"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 19L46 2 34 38 24 25z" fill="url(#g-kaca)" stroke="#e8ecff" stroke-opacity=".8" stroke-width="1.5" stroke-linejoin="round"/><path d="M24 25L46 2 17 21" fill="#ffffff" fill-opacity=".25" stroke="#e8ecff" stroke-opacity=".6" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+      <a class="cta-tombol" href="https://wa.me/6281246473002?text=Halo%20Olpivandrey%2C%20saya%20ingin%20bertanya%20tentang%20produk%20Anda." target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg> Chat Sekarang <b>→</b></a>
+      <div class="cta-pesawat besar"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 19L46 2 34 38 24 25z" fill="url(#g-kaca)" stroke="#e8ecff" stroke-opacity=".8" stroke-width="1.5" stroke-linejoin="round"/><path d="M24 25L46 2 17 21" fill="#ffffff" fill-opacity=".25" stroke="#e8ecff" stroke-opacity=".6" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+    </section>
+  </main>
 
-<script src="produk.js"></script>
-<script>
-(function () {
-  function el(tag, cls, teks) { var e = document.createElement(tag); if (cls) e.className = cls; if (teks) e.textContent = teks; return e; }
-  function wa(teks) { return "https://wa.me/" + window.WA_MESEANG + "?text=" + encodeURIComponent(teks); }
-  var IKON = {
-    langganan: '<svg viewBox="0 0 52 52" fill="none" stroke="#0F2A24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="40" height="28" rx="5"/><path d="M18 44h16M26 38v6"/><path d="M33 20a7 7 0 1 0 0 8"/><path d="M33 16v5h-5"/></svg>',
-    undangan: '<svg viewBox="0 0 52 52" fill="none" stroke="#0F2A24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="36" height="26" rx="4"/><path d="m8 18 18 12 18-12"/><path d="M26 6c-2-3-7-2-7 2 0 3 7 6 7 6s7-3 7-6c0-4-5-5-7-2z" fill="#0F2A24"/></svg>',
-    website: '<svg viewBox="0 0 52 52" fill="none" stroke="#0F2A24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="40" height="36" rx="5"/><path d="M6 17h40"/><circle cx="12" cy="12.5" r="1" fill="#0F2A24"/><circle cx="17" cy="12.5" r="1" fill="#0F2A24"/><rect x="12" y="23" width="12" height="14" rx="2"/><path d="M30 24h10M30 30h10M30 36h6"/></svg>',
-    aplikasi: '<svg viewBox="0 0 52 52" fill="none" stroke="#0F2A24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="24" height="44" rx="6"/><path d="M23 41h6"/><path d="m22 18-4 5 4 5M30 18l4 5-4 5"/></svg>'
-  };
+  <footer class="foot">
+    <a class="brand" href="#beranda"><img src="beranda/logo.svg" alt="" width="40" height="40"><span>Olpivandrey<small>Ide digital. Dibuat jadi nyata.</small></span></a>
+    <nav aria-label="Navigasi bawah"><a href="#beranda">Beranda</a><a href="#kategori">Produk</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></nav>
+    <div class="foot-sosmed"><a href="https://www.youtube.com/@olpivandrey0" target="_blank" rel="noreferrer" aria-label="YouTube: Olpivandrey M." title="YouTube: Olpivandrey M."><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a><a href="https://www.instagram.com/olpivandrey" target="_blank" rel="noreferrer" aria-label="Instagram: @olpivandrey" title="Instagram: @olpivandrey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@olpivandrey" target="_blank" rel="noreferrer" aria-label="TikTok: @olpivandrey" title="TikTok: @olpivandrey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3.5c.6 2.7 2.4 4.4 5.2 4.6"/></svg></a><a href="https://www.facebook.com/search/top?q=Olpivandrey%20Meseang" target="_blank" rel="noreferrer" aria-label="Facebook: Olpivandrey Meseang" title="Facebook: Olpivandrey Meseang"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21z"/></svg></a><a href="https://www.threads.com/@olpivandrey" target="_blank" rel="noreferrer" aria-label="Threads: @olpivandrey" title="Threads: @olpivandrey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16.8 11.3c-.4-3-2.3-4.6-4.9-4.6-3 0-5 2.2-5 5.4 0 3.3 2 5.5 5.1 5.5 2.5 0 4-1.3 4-3.2 0-2.7-3.8-3-5.7-2.2"/><path d="M19.5 7.5C18 4.8 15.4 3.3 12 3.3 6.9 3.3 3.6 6.8 3.6 12s3.3 8.7 8.4 8.7c3.2 0 5.7-1.4 7.1-3.9"/></svg></a><a href="https://x.com/olpivandrey" target="_blank" rel="noreferrer" aria-label="X: @olpivandrey" title="X: @olpivandrey"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 3.5h3L14 11l7.7 9.5h-6l-4.7-6-5.4 6h-3l7-7.9L2.3 3.5h6.2l4.2 5.5zm-1 15.3h1.7L7.5 5.1H5.7z"/></svg></a><a href="https://www.linkedin.com/in/olpivandrey-meseang-36999768" target="_blank" rel="noreferrer" aria-label="LinkedIn: Olpivandrey Meseang" title="LinkedIn: Olpivandrey Meseang"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.59V21h-4z"/></svg></a></div>
+    <small class="foot-hak">© <span id="year"></span> Olpivandrey. All rights reserved.</small>
+  </footer>
 
-  var mini = document.getElementById("jenis-mini");
-  var petak = document.getElementById("petak");
-  window.KATEGORI.forEach(function (k) {
-    var li = el("li", "", k.nama); li.style.background = k.warna; mini.appendChild(li);
-
-    var produkKat = window.PRODUK.filter(function (p) { return p.kategori === k.id; });
-    var kartu = el("article", "kat"); kartu.style.background = k.warna;
-    var atas = el("div", "kat-atas");
-    atas.insertAdjacentHTML("beforeend", IKON[k.id] || "");
-    // Produk yang punya pilihan desain dihitung per desain (mis. "3 desain"), selain itu per produk.
-    var nDesain = produkKat.reduce(function (n, p) { return n + (p.pilihan ? p.pilihan.length : 0); }, 0);
-    var label = nDesain ? nDesain + " desain" : produkKat.length + " produk";
-    atas.appendChild(el("span", "status" + (k.siap ? " siap" : ""), k.siap ? label : "Segera hadir"));
-    kartu.appendChild(atas);
-    var judul = el("h3"), tautJudul = el("a", "", k.nama);
-    tautJudul.href = produkKat.length ? "/kategori.html?k=" + k.id : wa("Halo Olpivandrey, saya tertarik dengan " + k.nama.toLowerCase() + ". Boleh minta informasinya?");
-    judul.appendChild(tautJudul); kartu.appendChild(judul);
-    kartu.appendChild(el("p", "", k.ket));
-    if (produkKat.length) {
-      // Paling banyak 3 produk di kartu; sisanya di halaman kategori, jadi beranda tetap pendek
-      var ul = el("ul", "kat-daftar");
-      produkKat.slice(0, 3).forEach(function (pr) {
-        var li = el("li"), t = el("a"); t.href = pr.halaman || ("/produk.html?p=" + encodeURIComponent(pr.slug));
-        var im = el("img"); im.src = pr.gambar[0]; im.alt = ""; im.loading = "lazy"; im.width = 72; im.height = 46;
-        var tx = el("span"); tx.appendChild(el("b", "", pr.nama)); tx.appendChild(el("small", "", pr.pilihan ? pr.pilihan.length + " pilihan desain" : pr.jenis));
-        t.appendChild(im); t.appendChild(tx); li.appendChild(t); ul.appendChild(li);
-      });
-      kartu.appendChild(ul);
-      var semua = el("a", "kat-semua", produkKat.length > 3 ? "Lihat semua " + produkKat.length + " produk" : "Buka kategori");
-      semua.href = "/kategori.html?k=" + k.id; kartu.appendChild(semua);
-    } else {
-      var tanya = el("a", "kat-semua", "Tanya lewat WhatsApp");
-      tanya.href = wa("Halo Olpivandrey, saya tertarik dengan " + k.nama.toLowerCase() + ". Boleh minta informasinya?"); tanya.rel = "noopener"; kartu.appendChild(tanya);
-    }
-    petak.appendChild(kartu);
-  });
-
-  document.getElementById("tahun").textContent = new Date().getFullYear();
-
-  // Sorotan: kata raksasa di belakang layar perangkat, warna latar berganti tiap produk
-  var S = window.SOROTAN || [], sor = document.getElementById("sorotan"), si = 0, sibuk = false, putarOtomatis;
-  var HIAS = {
-    hati: '<svg viewBox="0 0 40 40"><path d="M20 34S5 25 5 14a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 11-15 20-15 20z" fill="#FFD3E2"/></svg>',
-    cincin: '<svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="12" fill="none" stroke="#F5C76B" stroke-width="5"/><path d="M20 4l5 6h-10z" fill="#fff"/></svg>',
-    buku: '<svg viewBox="0 0 40 40"><path d="M6 8h12a4 4 0 0 1 4 4v22a3 3 0 0 0-3-3H6z" fill="#FFE6A8"/><path d="M34 8H22a4 4 0 0 0-4 4v22a3 3 0 0 1 3-3h13z" fill="#fff"/></svg>',
-    pensil: '<svg viewBox="0 0 40 40"><path d="M8 32l4-12L28 4l8 8-16 16z" fill="#F5B323"/><path d="M8 32l4-12 8 8z" fill="#FBE7BD"/></svg>',
-    nilai: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#BFE3FF"/><text x="20" y="27" text-anchor="middle" font-family="Figtree,Arial" font-weight="800" font-size="17" fill="#163A7A">A+</text></svg>',
-    kursor: '<svg viewBox="0 0 40 40"><path d="M10 6l22 12-10 3-4 11z" fill="#fff" stroke="#0E4A30" stroke-width="2" stroke-linejoin="round"/></svg>',
-    kode: '<svg viewBox="0 0 40 40"><rect x="2" y="6" width="36" height="28" rx="8" fill="#C9F0D9"/><path d="M15 14l-6 6 6 6M25 14l6 6-6 6" stroke="#0E4A30" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    kaleng: '<svg viewBox="0 0 40 40"><rect x="11" y="6" width="18" height="30" rx="4" fill="#F08A12"/><rect x="11" y="14" width="18" height="10" fill="#fff"/></svg>'
-  };
-  var SET = { hati: ["hati", "cincin", "hati"], sekolah: ["buku", "pensil", "nilai"], web: ["kursor", "kode", "kaleng"] };
-  var POS = [{ x: 9, y: 18, s: 1.1 }, { x: 84, y: 14, s: .9 }, { x: 80, y: 70, s: 1.2, d: 1 }, { x: 14, y: 72, s: .8 }, { x: 92, y: 44, s: .7, d: 1 }, { x: 30, y: 10, s: .6 }];
-  if (S.length) {
-    var titik = document.getElementById("sorotan-titik");
-    S.forEach(function (x, i) {
-      var b = el("button"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-label", x.nama);
-      b.addEventListener("click", function () { keSorotan(i, true); }); titik.appendChild(b);
-    });
-    var isiSorotan = function (x) {
-      sor.style.setProperty("--s-latar", x.latar); sor.style.setProperty("--s-latar2", x.latar2);
-      document.getElementById("sorotan-kata").innerHTML = "<span>" + x.kata + "</span>";
-      var alat = document.getElementById("sorotan-alat");
-      alat.href = x.tautan; alat.className = "sorotan-alat " + x.perangkat; alat.setAttribute("aria-label", "Lihat " + x.nama);
-      alat.innerHTML = '<span class="layar"><img src="' + x.layar + '" alt="Tampilan ' + x.nama + '"></span>' + (x.perangkat === "laptop" ? '<span class="alas"></span>' : '');
-      document.getElementById("sorotan-nama").textContent = x.nama;
-      document.getElementById("sorotan-ket").textContent = x.ket;
-      var set = SET[x.hiasan] || [];
-      document.getElementById("sorotan-hiasan").innerHTML = POS.map(function (q, i) {
-        return '<span class="hias' + (q.d ? ' depan' : '') + '" style="left:' + q.x + '%;top:' + q.y + '%;--s:' + q.s + '">' + (HIAS[set[i % set.length]] || "") + '</span>';
-      }).join("");
-      Array.prototype.forEach.call(titik.children, function (b, i) { b.setAttribute("aria-selected", i === si ? "true" : "false"); });
-    };
-    var hemat = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var keSorotan = function (i, olehPengguna) {
-      var t = (i + S.length) % S.length;
-      if (olehPengguna) clearInterval(putarOtomatis);
-      if (sibuk || t === si) return;
-      si = t;
-      if (hemat) { isiSorotan(S[si]); return; }
-      sibuk = true; sor.classList.add("ganti");
-      setTimeout(function () { isiSorotan(S[si]); requestAnimationFrame(function () { sor.classList.remove("ganti"); sibuk = false; }); }, 350);
-    };
-    document.getElementById("sorotan-sebelum").addEventListener("click", function () { keSorotan(si - 1, true); });
-    document.getElementById("sorotan-berikut").addEventListener("click", function () { keSorotan(si + 1, true); });
-    var x0 = null;
-    sor.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    sor.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) keSorotan(si + (dx < 0 ? 1 : -1), true); x0 = null; });
-    isiSorotan(S[0]);
-    if (!hemat) putarOtomatis = setInterval(function () { keSorotan(si + 1); }, 6000);
-  }
-})();
-</script>
+  <a class="wa-float" href="https://wa.me/6281246473002?text=Halo%20Olpivandrey%2C%20saya%20ingin%20bertanya%20tentang%20produk%20Anda." target="_blank" rel="noreferrer" aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Chat</span></a>
+  
+  <script src="produk.js"></script>
+  <script src="beranda/beranda.js"></script>
 </body>
 </html>
