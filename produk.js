@@ -213,6 +213,29 @@ window.PRODUK = [
     halaman: "",
     demo: "/alat/pengacak/",
     labelDemo: "Buka aplikasinya"
+  },
+  {
+    slug: "template-pasaraya",
+    kategori: "aplikasi",
+    nama: "Pasaraya: Aplikasi Toko Online",
+    jenis: "Template aplikasi",
+    ringkas: "Tampilan aplikasi toko online dan marketplace yang elegan: katalog, kategori, pencarian, favorit, dan keranjang. Bisa dipasang di layar utama HP seperti aplikasi.",
+    deskripsi: [
+      "Template aplikasi belanja untuk toko, butik, atau kumpulan brand lokal. Pengunjung bisa mencari produk, menyaring per kategori, menyimpan favorit, dan mengisi keranjang, lengkap dengan menu bawah ala aplikasi di HP.",
+      "Versi contoh ini adalah tampilan depan saja: keranjang dan favorit tersimpan sementara, sedangkan checkout dan login masih mode demo. Untuk transaksi sungguhan, aplikasi perlu dihubungkan ke database, pembayaran, dan ongkir. Tanyakan lewat WhatsApp untuk paketnya."
+    ],
+    isi: [
+      "Katalog produk dengan kategori, pencarian, dan tombol tambah ke keranjang",
+      "Favorit dan keranjang dengan jumlah barang serta subtotal otomatis",
+      "Menu bawah ala aplikasi di HP, tampil rapi juga di komputer",
+      "Bisa dipasang ke layar utama HP (PWA) dan tetap terbuka saat sinyal lemah",
+      "Nama toko, produk, harga, warna, dan gambar disesuaikan dengan usaha Anda"
+    ],
+    harga: "Harga sesuai paket, tanyakan lewat WhatsApp",
+    gambar: ["/gambar/layar-pasaraya.webp"],
+    halaman: "",
+    demo: "/template/pasaraya/",
+    labelDemo: "Lihat contoh: Pasaraya"
   }
 ];
 
