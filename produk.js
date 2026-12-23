@@ -145,52 +145,6 @@ window.PRODUK = [
     demo: "/template/landing-3d/",
     labelDemo: "Lihat contoh: Aetheria Watch"  },
   {
-    slug: "template-showroom-3d",
-    kategori: "website",
-    nama: "Showroom 3D Multi-Industri",
-    jenis: "Template website",
-    ringkas: "Ruang pamer 3D dengan empat contoh: gedung perusahaan, jam tangan marketplace, kemasan UMKM, dan instalasi agensi. Info produk tetap tampil sebagai kartu 3D saat panel disembunyikan.",
-    deskripsi: [
-      "Website showroom 3D yang bisa diputar 360°, diperbesar, dan digeser. Ada empat tab industri sekaligus sebagai contoh: perusahaan, marketplace, UMKM, dan agensi kreatif. Pilih yang paling dekat dengan usaha Anda.",
-      "Saat pengunjung menyembunyikan panel atau masuk mode fokus penuh, informasi produk tidak hilang: berubah menjadi kartu 3D yang melayang di samping produk, ikut berganti saat warna atau varian dipilih. Keranjang dan konsultasi terkirim ke WhatsApp."
-    ],
-    isi: [
-      "Model 3D interaktif dengan panggung putar dan pencahayaan studio",
-      "Pilih warna produk dan varian paket, model 3D ikut berubah",
-      "Kartu info produk 3D saat panel disembunyikan (ketuk untuk membuka panel)",
-      "Keranjang dan formulir konsultasi langsung ke WhatsApp",
-      "Rapi di HP dan komputer, hemat baterai"
-    ],
-    harga: "Harga sesuai paket, tanyakan lewat WhatsApp",
-    gambar: ["/gambar/layar-showroom-3d.webp"],
-    halaman: "",
-    demo: "/template/showroom-3d/",
-    labelDemo: "Lihat contoh: Studio Showcase"
-  },
-  {
-    slug: "template-nexora-ai",
-    kategori: "website",
-    nama: "Nexora AI: Landing Teknologi",
-    jenis: "Template website",
-    ringkas: "Landing page gelap bergaya startup AI: bola 3D yang mengikuti gerak kursor, kartu fitur miring 3D, dan dashboard pratinjau. Cocok untuk SaaS, agensi digital, dan produk teknologi.",
-    deskripsi: [
-      "Halaman pembuka modern dengan nuansa teknologi: bola 3D bercincin yang melayang dan mengikuti gerak kursor atau jari, kartu status melayang, serta kartu fitur yang ikut miring saat disentuh.",
-      "Ada bagian dashboard pratinjau dengan angka yang bergerak naik, dan ajakan bertindak langsung ke WhatsApp. Ringan karena tanpa pustaka tambahan. Nama merek, teks, warna, dan nomor WhatsApp disesuaikan untuk Anda."
-    ],
-    isi: [
-      "Bola 3D bercincin yang mengikuti gerak kursor dan jari",
-      "Kartu fitur miring 3D, dashboard pratinjau dengan angka bergerak",
-      "Menu geser rapi di HP, hormati pengaturan kurangi animasi",
-      "Ringan: satu halaman tanpa pustaka tambahan",
-      "Tombol hubungi langsung ke WhatsApp"
-    ],
-    harga: "Harga sesuai paket, tanyakan lewat WhatsApp",
-    gambar: ["/gambar/layar-nexora.webp"],
-    halaman: "",
-    demo: "/template/nexora-ai/",
-    labelDemo: "Lihat contoh: Nexora AI"
-  },
-  {
     slug: "alat-catatan-pengeluaran",
     kategori: "aplikasi",
     nama: "Catatan Pengeluaran Kilat",
