@@ -7,3 +7,35 @@
 /* Pita contoh template (website Olpivandrey) */
 .demo-ribbon{background:#14124a;color:#e9e7ff;text-align:center;font:600 12px/1.4 'DM Sans',system-ui,sans-serif;padding:7px 12px}
 .demo-ribbon a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+
+/* ===== Perbaikan ukuran (website Olpivandrey) ===== */
+/* Jangan sampai halaman lebih lebar dari layar (tab/HP sempat ter-zoom-out) */
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{position:relative}
+/* Kotak pencarian jadi wadah bagi input yang disembunyikan di layar kecil */
+.search-box{position:relative}
+/* Teks menu & slogan tidak boleh turun baris */
+.desktop-nav a,.brand,.brand small{white-space:nowrap}
+.desktop-nav{flex-shrink:0}
+/* Tab mendatar & laptop kecil: header lebih ringkas */
+@media(max-width:1180px){
+  .topbar{gap:18px}
+  .desktop-nav{gap:22px;margin-left:12px}
+  .search-box{width:180px}
+  .search-box kbd{display:none}
+}
+@media(max-width:980px){
+  .brand small{display:none}
+  .desktop-nav{gap:16px;margin-left:4px}
+  .header-actions{gap:10px}
+  /* pencarian jadi ikon saja, seperti di HP */
+  .search-box{width:38px;padding:0;justify-content:center;cursor:pointer}
+  .search-box input{position:absolute;inset:0;width:100%;opacity:0}
+  .search-box:focus-within{width:180px;padding:0 12px;justify-content:flex-start}
+  .search-box:focus-within input{position:static;opacity:1}
+}
+@media(max-width:640px){
+  .search-box:focus-within{width:34px;padding:0;justify-content:center}
+  .search-box input{inset:0;width:100%}
+}
