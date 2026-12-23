@@ -99,6 +99,29 @@ window.PRODUK = [
     labelDemo: "Lihat contoh: Kedai Senja"
   },
   {
+    slug: "template-umkm-rona-lokal",
+    kategori: "website",
+    nama: "Website UMKM Editorial",
+    jenis: "Template website",
+    ringkas: "Website usaha bergaya majalah: warna earthy, aksen terakota, huruf serif elegan, dan foto besar. Ada daftar produk dan harga, cerita usaha, ulasan pelanggan, dan tombol WhatsApp.",
+    deskripsi: [
+      "Template website untuk usaha kecil dan menengah yang ingin tampil hangat dan berkelas. Tampilannya bergaya majalah dengan foto besar, warna earthy, dan huruf serif, cocok untuk kerajinan, fesyen, kuliner, kopi, dan produk lokal lain.",
+      "Nama usaha, foto produk, harga, cerita, ulasan pelanggan, dan nomor WhatsApp disesuaikan dengan usaha Anda. Tombol pesan di setiap produk langsung membuka WhatsApp."
+    ],
+    isi: [
+      "Bagian pembuka, daftar produk dengan harga, cerita usaha, ulasan pelanggan, dan ajakan chat",
+      "Tombol pesan tiap produk langsung ke WhatsApp",
+      "Menu ringkas di HP, tampil rapi di HP dan komputer",
+      "Tidak perlu aplikasi tambahan, ringan dibuka",
+      "Bisa dipasang di alamat gratis atau domain sendiri"
+    ],
+    harga: "Harga sesuai paket, tanyakan lewat WhatsApp",
+    gambar: ["/gambar/layar-umkm-rona-lokal.webp"],
+    halaman: "",
+    demo: "/template/umkm-rona-lokal/",
+    labelDemo: "Lihat contoh: Rona Lokal"
+  },
+  {
     slug: "template-landing-3d",
     kategori: "website",
     nama: "Landing 3D Interaktif",
