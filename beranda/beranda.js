@@ -46,7 +46,7 @@ if (heroArt && !reduceMotion && window.matchMedia('(hover:hover) and (pointer:fi
   const namaKat = Object.fromEntries(kategori.map(k => [k.id, k.nama]));
   const produk = (window.PRODUK || []).filter(p => namaKat[p.kategori]);
   const LABEL = { langganan: 'Langganan', undangan: 'Undangan', website: 'Website', aplikasi: 'Aplikasi' };
-  const labelDemo = p => p.kategori === 'aplikasi' ? 'Coba gratis' : p.kategori === 'undangan' ? 'Lihat contoh' : 'Coba demo';
+  const labelDemo = p => p.tombol ? p.tombol : p.kategori === 'aplikasi' ? 'Coba gratis' : p.kategori === 'undangan' ? 'Lihat contoh' : 'Coba demo';
   const strip = document.getElementById('strip');
   const filters = document.getElementById('filters');
   if (strip && filters) {
