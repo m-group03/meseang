@@ -36,6 +36,8 @@ window.PRODUK = [
       "Warna bisa disesuaikan dengan tema acara. Data dan foto Anda kirim lewat WhatsApp, undangan siap dibagikan setelah Anda setujui."
     ],
     isi: [
+      "Studio Undangan: susun sendiri tata letak, huruf, warna, foto, dan musik, lalu lihat pratinjaunya sebelum memesan",
+      "Daftar tamu dengan pesan WhatsApp otomatis untuk tiap nama",
       "Sampul dengan foto pasangan dan nama tamu",
       "Foto dan profil kedua mempelai",
       "Sepuluh pilihan desain, teks doa dan ayat bisa tema Islami atau Kristiani",
@@ -48,6 +50,7 @@ window.PRODUK = [
     harga: "Harga sesuai paket, tanyakan lewat WhatsApp",
     gambar: ["/gambar/undangan-contoh.webp"],
     halaman: "",
+    studio: "/buat-undangan/", // tombol "Buat sendiri" di halaman produk
     demo: "/undangan/contoh-andi-sari?untuk=Tamu+Undangan",
     labelDemo: "Lihat contoh undangan",
     // Pilihan desain: tampil sebagai kartu di halaman produk, masing-masing dengan contoh dan tombol pesan.

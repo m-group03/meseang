@@ -79,6 +79,7 @@
   var wa = el("a", "btn btn-wa", "Pesan lewat WhatsApp"); wa.rel = "noopener";
   wa.href = "https://wa.me/" + window.WA_MESEANG + "?text=" + encodeURIComponent("Halo Olpivandrey, saya ingin memesan " + p.nama + ".");
   aksi.appendChild(wa);
+  if (p.studio) { var st = el("a", "btn btn-isi", "Buat sendiri"); st.href = p.studio; aksi.insertBefore(st, wa); }
   if (p.pilihan && p.pilihan.length) { var d0 = el("a", "btn btn-garis", "Pilih desain"); d0.href = "#pilihan"; aksi.appendChild(d0); }
   else if (p.demo) { var d = el("a", "btn btn-garis", p.labelDemo || "Coba demo"); d.href = p.demo; d.target = "_blank"; d.rel = "noopener"; aksi.appendChild(d); }
   teks.appendChild(aksi);

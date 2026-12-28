@@ -261,7 +261,21 @@ textarea{min-height:96px;resize:vertical}
 
   // Pratinjau dari editor (/edit-undangan/): data diambil dari penyimpanan browser, bukan database
   var pratinjau = q.get("pratinjau") === "1";
+  // Undangan dari Studio Undangan (/buat-undangan/) memakai mesin tampilannya sendiri
+  function muatStudio(d) {
+    var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/buat-undangan/undangan.css";
+    css.onload = function () {
+      var antre = ["data", "undangan", "tampil"];
+      (function lanjut() {
+        var n = antre.shift();
+        if (!n) { Array.prototype.forEach.call(document.querySelectorAll("style"), function (s) { s.remove(); }); return tampilStudio(d, slug, tamu, rpc); }
+        var s = document.createElement("script"); s.src = "/buat-undangan/" + n + ".js"; s.onload = lanjut; s.onerror = tidakAda; document.head.appendChild(s);
+      })();
+    };
+    css.onerror = tidakAda; document.head.appendChild(css);
+  }
   function pilihDesain(desain, d) {
+    if (desain === "studio") return muatStudio(d);
     d = bersihkan(d);
     if (DESAIN_BARU.indexOf(desain) >= 0) return tampilDesainBaru(desain, d);
     if (["lengkung", "penuh", "editorial"].indexOf(desain) >= 0) d.gaya = desain;

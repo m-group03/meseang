@@ -319,6 +319,8 @@ label.f input:focus,label.f select:focus,label.f textarea:focus{border-color:var
   function masuk(k) {
     var tombol = $("#tombol-masuk"); tombol.disabled = true; tombol.textContent = "Memeriksa kode…"; $("#galat-masuk").textContent = "";
     rpc("editor_masuk", { p_kode: k }).then(function (u) {
+      // Undangan buatan Studio Undangan diedit di aplikasinya sendiri
+      if (u.desain === "studio") { simpanSesi("kode-undangan", k); location.href = "/buat-undangan/#kode"; return; }
       kode = k; slug = u.slug; desain = u.desain || "lengkung";
       data = Object.assign(dataAwal(), u.data || {});
       simpanSesi("kode-undangan", k);

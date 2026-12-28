@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Undangan Olpivandrey</title>
+<meta name="description" content="Buat undangan pernikahan digital sendiri: pilih model, ganti foto, tulisan, musik, huruf, warna, dan susunannya, lalu bagikan ke tamu lewat WhatsApp.">
+<meta property="og:title" content="Studio Undangan Olpivandrey">
+<meta property="og:description" content="Buat undangan pernikahan digitalmu sendiri, lihat hasilnya langsung, lalu bagikan ke tamu.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://olpivandrey.vercel.app/gambar/pratinjau-studio-undangan.jpg">
+<meta property="og:url" content="https://olpivandrey.vercel.app/buat-undangan/">
+<meta name="theme-color" content="#28115c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/beranda/ikon-180.png">
+<link rel="manifest" href="/buat-undangan/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/buat-undangan/undangan.css">
+<link rel="stylesheet" href="/buat-undangan/app.css">
+</head>
+<body>
+
+<main id="beranda">
+  <header class="hero">
+    <div class="hero-isi">
+      <p class="merek">Studio Undangan <span>oleh <a href="/">Olpivandrey</a></span></p>
+      <h1>Buat undangan pernikahanmu sendiri</h1>
+      <p>Pilih model, ganti foto, tulisan, musik, huruf, dan susunannya. Lihat hasilnya langsung di layar.</p>
+      <div class="aks"><button class="btn terang" type="button" data-a="ke-model">Mulai buat</button><button class="btn bening" type="button" data-a="pakai-kode">Saya punya kode</button></div>
+    </div>
+    <div class="kipas" id="kipas" aria-hidden="true"></div>
+  </header>
+  <section class="wadah" id="bag-draf" hidden>
+    <h2>Undangan saya</h2>
+    <div class="draf" id="draf"></div>
+  </section>
+  <section class="wadah" id="bag-model">
+    <h2>Pilih model</h2>
+    <p class="ket">Semua bagiannya masih bisa diubah setelah dipilih. Nama dan foto pada model hanya contoh.</p>
+    <div class="model" id="model"></div>
+  </section>
+</main>
+
+<div id="editor" hidden>
+  <header class="bar">
+    <button class="ik" type="button" data-a="pulang" aria-label="Kembali ke beranda"><svg><use href="#i-kiri"/></svg></button>
+    <div class="nama-draf"><b id="nama-draf"></b><small id="simpan" role="status">Tersimpan</small></div>
+    <button class="ik" type="button" data-a="undo" id="undo" aria-label="Urungkan"><svg><use href="#i-undo"/></svg></button>
+    <button class="ik" type="button" data-a="redo" id="redo" aria-label="Ulangi"><svg><use href="#i-redo"/></svg></button>
+    <button class="btn garis" type="button" data-a="pratinjau"><svg><use href="#i-mata"/></svg><span>Pratinjau</span></button>
+    <button class="btn" type="button" data-a="tamu"><svg><use href="#i-kirim"/></svg><span>Bagikan</span></button>
+  </header>
+  <nav class="alat" id="alat" aria-label="Alat"></nav>
+  <div class="meja" id="meja"><div id="kanvas"></div><p class="petunjuk">Ketuk tulisan, foto, atau bagian mana pun untuk mengubahnya.</p></div>
+  <aside class="panel" id="panel" aria-label="Pengaturan" hidden></aside>
+</div>
+
+<div id="tamu" hidden></div>
+
+<div id="pratinjau" hidden>
+  <div class="pbar">
+    <button class="btn garis" type="button" data-a="tutup-pratinjau"><svg><use href="#i-kiri"/></svg>Kembali</button>
+    <label>Sebagai <select id="p-tamu"></select></label>
+    <button class="ik" type="button" data-a="ulang-pratinjau" aria-label="Ulangi dari sampul"><svg><use href="#i-ulang"/></svg></button>
+  </div>
+  <div class="ponsel" id="ponsel"></div>
+</div>
+
+<dialog id="dialog"></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="pilih-foto" accept="image/*" hidden>
+<input type="file" id="pilih-lagu" accept="audio/*" hidden>
+<div id="ikon" hidden></div>
+
+<script src="/buat-undangan/data.js"></script>
+<script src="/buat-undangan/undangan.js"></script>
+<script src="/buat-undangan/tampil.js"></script>
+<script src="/buat-undangan/app.js"></script>
+</body>
+</html>
