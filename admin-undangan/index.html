@@ -118,7 +118,7 @@ label.f input:focus{border-color:var(--tinta);outline:none}
   var SUPABASE_URL = "https://wqulchqfsdgltdvrowlh.supabase.co";
   var SUPABASE_KEY = "sb_publishable_n5XdjCjQPNv4ucVdct3V_g_N5TQk1-3"; // kunci publik; semua aksi admin dicek sandi di database
   var NAMA_DESAIN = { lengkung: "Lengkung", penuh: "Foto Penuh", editorial: "Editorial", "krem-lembut": "Krem Lembut", "elegan-klasik": "Elegan Klasik",
-    "modern-minimalis": "Modern Minimalis", "bunga-romantis": "Bunga Romantis", "islami-mewah": "Islami Mewah", "tradisional-nusantara": "Tradisional Nusantara", "mewah-gelap": "Mewah Gelap" };
+    "modern-minimalis": "Modern Minimalis", "bunga-romantis": "Bunga Romantis", "islami-mewah": "Islami Mewah", "tradisional-nusantara": "Tradisional Nusantara", "mewah-gelap": "Mewah Gelap", studio: "Studio Undangan" };
   var $ = function (s) { return document.querySelector(s); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   var toastT;
@@ -167,7 +167,9 @@ label.f input:focus{border-color:var(--tinta);outline:none}
   function nomorWa(n) { n = String(n || "").replace(/\D/g, ""); if (n.charAt(0) === "0") n = "62" + n.slice(1); return n; }
   function pesanPelanggan(slug, kode, nama) {
     return "Halo Kak" + (nama ? " " + nama : "") + ", terima kasih sudah memesan undangan digital di Olpivandrey.\n\n" +
-      "Silakan isi undangan Kakak sendiri di:\n" + ASAL + "/edit-undangan/\n\nKode edit: " + kode + "\n(mohon dirahasiakan, kode ini untuk mengubah undangan)\n\n" +
+      "Kode undangan: " + kode + "\n(mohon dirahasiakan, kode ini untuk mengubah undangan)\n\n" +
+      "Sudah membuat di Studio Undangan? Buka lagi undangannya, tekan Bagikan, Aktifkan undangan, lalu masukkan kode di atas:\n" + ASAL + "/buat-undangan/\n\n" +
+      "Memilih model standar? Isi undangannya di:\n" + ASAL + "/edit-undangan/\n\n" +
       "Setelah disimpan, undangan bisa dibuka dan dibagikan di:\n" + ASAL + "/undangan/" + slug + "\n\nKalau ada kendala, kabari saya ya.";
   }
   function tampilHasil(slug, kode, waPelanggan, judulBaru) {

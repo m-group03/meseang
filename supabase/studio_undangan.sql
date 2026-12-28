@@ -1,0 +1,9 @@
+-- Studio Undangan (/buat-undangan/). Supabase proyek "Meseang" (wqulchqfsdgltdvrowlh).
+-- Sudah diterapkan lewat migrasi "studio_undangan" (28 Des 2026); disimpan di sini sebagai catatan.
+--
+-- * undangan.desain boleh bernilai 'studio'; data-nya berbentuk proyek Studio (lihat rapikanProyek di buat-undangan/data.js).
+-- * undangan.tamu (jsonb): daftar tamu dan pesan. TIDAK ikut ambil_undangan yang publik, hanya terbaca dengan kode edit.
+-- * editor_tamu(p_kode): {slug, aktif, tamu, balasan[]}.   editor_simpan_tamu(p_kode, p_tamu): simpan daftar tamu.
+-- * Bucket publik undangan-musik (maks. 8 MB, audio). Unggah hanya lewat edge function unggah-musik-undangan
+--   yang memeriksa kode edit dan jenis berkas.
+-- Alur: buat dan pratinjau gratis di perangkat -> pesan kode lewat WhatsApp -> masukkan kode -> undangan aktif.
