@@ -223,3 +223,5 @@
 .kabar[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.tirai,.gulir.anim .bg>*{transition:none!important}}
 .und .g-penuh .fp::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;background:var(--gelap-foto)}
+/* Hiasan sudut keluar sedikit dari sampul: sembunyikan bilah gulirnya */
+.ponsel .bg-sampul{overflow:hidden auto!important;scrollbar-width:none}.ponsel .bg-sampul::-webkit-scrollbar{display:none}
