@@ -108,6 +108,8 @@
       k.appendChild(f); k.appendChild(tx); g.appendChild(k);
     });
     bag.appendChild(g); isi.appendChild(bag);
+    // Bagian ini dibuat lewat skrip, jadi tautan yang berakhiran #pilihan digulirkan di sini
+    if (location.hash === "#pilihan") requestAnimationFrame(function () { bag.scrollIntoView(); });
   }
 })();
 </script>
