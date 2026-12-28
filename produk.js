@@ -26,6 +26,18 @@ window.PRODUK = [
     demo: "https://sekolah-ku-id.vercel.app/coba?peran=guru"
   },
   {
+    slug: "studio-undangan",
+    kategori: "undangan",
+    nama: "Studio Undangan",
+    jenis: "Buat undangan sendiri",
+    ringkas: "Buat undangan pernikahan sendiri dari HP. Pilih model, ganti foto, tulisan, musik, huruf, dan tata letak, lalu kirim ke tamu dengan nama masing-masing.",
+    harga: "Gratis dicoba, bayar saat undangan diaktifkan",
+    gambar: ["/gambar/layar-studio-undangan.webp"],
+    halaman: "/buat-undangan/",
+    demo: "/buat-undangan/",
+    tombol: "Buat sekarang" // tulisan tombol utama di beranda dan halaman kategori
+  },
+  {
     slug: "undangan-pernikahan",
     kategori: "undangan",
     nama: "Undangan Pernikahan",
