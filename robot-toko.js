@@ -34,7 +34,7 @@ export const jelaskan = p => `Ini ${p.nama}, Kak. ${p.ringkas}`;
 // ---------- mengantar pengunjung ke produk ----------
 const halamanProduk = p => p.halaman || "/produk.html?p=" + encodeURIComponent(p.slug);
 const BUKA = /^ ke (?!mana)|\b(buka|bukakan|bukain|bukalah|bukak|membuka|bukakanlah|open|klik|mengantar\w*|pergi ke|kunjungi|bawa|bawakan|antar|antarkan|anterin|masuk ke|pindah ke|ke halaman)\b/;
-const TUNJUK = /\b(tun?juk\w*|menun?juk\w*|menampilkan|mengarahkan|memperlihatkan|melihatkan|tampil|tampilkan|tampilin|nampilin|perlihatkan|lihat|lihatkan|melihat|liat|liatin|lihatin|pilih|arahkan|cari|carikan|cariin|mencari|nyari|di ?mana|dimana|rekomendasi\w*|sarankan|saran|pilihkan)\b/;
+const TUNJUK = /\b(tun?juk\w*|menun?juk\w*|menampilkan|mengarahkan|memperlihatkan|melihatkan|scroll|gulir|gulirkan|tampil|tampilkan|tampilin|nampilin|perlihatkan|lihat|lihatkan|melihat|liat|liatin|lihatin|pilih|arahkan|cari|carikan|cariin|mencari|nyari|di ?mana|dimana|rekomendasi\w*|sarankan|saran|pilihkan)\b/;
 const MAU = /\b(butuh|perlu|pengen|pengin|ingin|mau|ada)\b/;
 const KATA_KATEGORI = [["langganan", /\blangganan\b|\bberlangganan\b/], ["undangan", /\bundangan\b/], ["website", /\bwebsite\b|\bweb\b|\bsitus\b/], ["aplikasi", /\baplikasi\b|\bapp\b/]];
 const BAGIAN = [["tentang", /\btentang (olpi\w*|toko|kami|kamu|anda)\b|\bprofil\b/, "bagian tentang Olpivandrey"], ["cara-beli", /\bcara beli\b/, "cara beli"], ["kontak", /\bkontak\b/, "bagian kontak"]];
@@ -150,6 +150,8 @@ export function jawab(tanya, data, dibuka, ingat = {}, layar = null) {
   if (ada(/14 hari|masa uji|uji coba.*(habis|selesai)|(setelah|sesudah|habis).*uji coba/)) return { teks: "Sekolah-Ku bisa dicoba 14 hari tanpa bayar. Setelah itu, bila belum memilih paket, aplikasinya menjadi baca-saja dan datanya tetap aman.", tautan: { href: "/sekolah-ku/", nama: "Lihat Sekolah-Ku" } };
   if (sekolah && ada(/\bpaket\b|standar|\bpro\b|\bbeda/)) return { teks: "Sekolah-Ku punya paket Standar dan Pro. Semua fitur sekolah ada di keduanya; Pro menambah asisten AI dan kelas daring untuk satu kelas penuh.", tautan: buka };
   if (sekolah && ada(/harga|biaya|berapa|tarif|bayar/)) return { teks: "Harga Sekolah-Ku dihitung dari jumlah siswa aktif dan paketnya, dibayar bulanan atau tahunan. Uji coba 14 hari gratis. Penawarannya lewat WhatsApp ya, Kak.", tautan: wa("saya ingin tahu harga Sekolah-Ku untuk sekolah saya.") };
+
+  if (ada(/\b(scroll|gulir\w*|bagian)\b/)) { const x = cariTujuan(t, data); if (x && x.bagian !== undefined) return jawabTujuan(x, "tunjuk", data, dibuka); }
 
   // Hal yang hanya bisa dipastikan Olpivandrey sendiri
   if (ada(/berapa (lama|hari)|\bkapan\b|\bdiskon\b|\bpromo\b|\bnego\b|\bgaransi\b|\brefund\b|\bkomplain\b|\bkeluhan\b|\berror\b|\brusak\b/)) return tanyaOlpi();
