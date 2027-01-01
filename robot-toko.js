@@ -33,14 +33,22 @@ export const jelaskan = p => `Ini ${p.nama}, Kak. ${p.ringkas}`;
 
 // ---------- mengantar pengunjung ke produk ----------
 const halamanProduk = p => p.halaman || "/produk.html?p=" + encodeURIComponent(p.slug);
-const BUKA = /\b(buka|bukakan|bukain|bukalah|bawa|bawakan|antar|antarkan|anterin|masuk ke|pindah ke|ke halaman)\b/;
-const TUNJUK = /\b(tunjuk\w*|tampilkan|tampilin|perlihatkan|lihat|lihatkan|melihat|liat|liatin|arahkan|cari|carikan|cariin|mencari|nyari|di ?mana|dimana|rekomendasi\w*|sarankan|saran|pilihkan)\b/;
+const BUKA = /^ ke (?!mana)|\b(buka|bukakan|bukain|bukalah|bukak|membuka|bukakanlah|open|klik|mengantar\w*|pergi ke|kunjungi|bawa|bawakan|antar|antarkan|anterin|masuk ke|pindah ke|ke halaman)\b/;
+const TUNJUK = /\b(tun?juk\w*|menun?juk\w*|menampilkan|mengarahkan|memperlihatkan|melihatkan|tampil|tampilkan|tampilin|nampilin|perlihatkan|lihat|lihatkan|melihat|liat|liatin|lihatin|pilih|arahkan|cari|carikan|cariin|mencari|nyari|di ?mana|dimana|rekomendasi\w*|sarankan|saran|pilihkan)\b/;
 const MAU = /\b(butuh|perlu|pengen|pengin|ingin|mau|ada)\b/;
 const KATA_KATEGORI = [["langganan", /\blangganan\b|\bberlangganan\b/], ["undangan", /\bundangan\b/], ["website", /\bwebsite\b|\bweb\b|\bsitus\b/], ["aplikasi", /\baplikasi\b|\bapp\b/]];
 const BAGIAN = [["tentang", /\btentang (olpi\w*|toko|kami|kamu|anda)\b|\bprofil\b/, "bagian tentang Olpivandrey"], ["cara-beli", /\bcara beli\b/, "cara beli"], ["kontak", /\bkontak\b/, "bagian kontak"]];
 // Kata yang tidak membantu mengenali produk
-const UMUM = new Set("saya aku kami kita kak kakak dong ya deh sih nih tolong coba mohon bisa boleh mau ingin pengen pengin butuh perlu ada yang untuk buat bikin dari dan atau dengan ini itu ke di pada apa apakah saja aja semua lain lainnya halaman produk produknya template desain model tema contoh digital barang jualan olpivandrey olpi toko website web situs aplikasi app undangan langganan page bagus cocok paling dulu sekarang satu sebuah punya jual menjual menu daftar katalog robot kamu anda tempat bagian nya usaha bisnis acara lagi juga sama seperti kayak biar agar supaya jadi gimana bagaimana mana dimana lihat melihat buka tunjukkan tunjukan cari carikan mencari nyari tampilkan antar antarkan arahkan bawa rekomendasi rekomendasikan sarankan saran pilihkan perlihatkan masuk pindah hp".split(" "));
+const UMUM = new Set("bisakah bolehkah tahu tau pergi sini sana nih terbaru baru kasih kasi tertarik pilihan pilihannya langsung boleh please gitu itu saya aku kami kita kak kakak dong ya deh sih nih tolong coba mohon bisa boleh mau ingin pengen pengin butuh perlu ada yang untuk buat bikin dari dan atau dengan ini itu ke di pada apa apakah saja aja semua lain lainnya halaman produk produknya template desain model tema contoh digital barang jualan olpivandrey olpi toko website web situs aplikasi app undangan langganan page bagus cocok paling dulu sekarang satu sebuah punya jual menjual menu daftar katalog robot kamu anda tempat bagian nya usaha bisnis acara lagi juga sama seperti kayak biar agar supaya jadi gimana bagaimana mana dimana lihat melihat buka tunjukkan tunjukan cari carikan mencari nyari tampilkan antar antarkan arahkan bawa rekomendasi rekomendasikan sarankan saran pilihkan perlihatkan masuk pindah hp".split(" "));
 const KE = [/pertama|kesatu|\bsatu\b|\b1\b/, /kedua|\bdua\b|\b2\b/, /ketiga|\btiga\b|\b3\b/, /keempat|\bempat\b|\b4\b/, /kelima|\blima\b|\b5\b/, /keenam|\benam\b|\b6\b/];
+// Ucapan sering tertangkap sedikit berbeda ("udangan", "aplikas"), jadi kata yang hampir sama dibetulkan dulu.
+const KOSAKATA = ["undangan", "pernikahan", "sekolah", "website", "aplikasi", "template", "kwitansi", "patungan", "catatan", "pengeluaran", "pengacak", "langganan", "landing", "romantis", "produk"];
+function selisih(a, b) {
+  let d = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) { const e = [i]; for (let j = 1; j <= b.length; j++) e[j] = Math.min(d[j] + 1, e[j - 1] + 1, d[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); d = e; }
+  return d[b.length];
+}
+const betulkan = t => t.replace(/\b(undangan|website|web|situs|template|produk|sekolah|katalog|desain|barang|semua|(?<!(?:buka|coba|pakai|membuka) )aplikasi)nya\b/g, "$1").replace(/[a-z]{6,}/g, k => KOSAKATA.includes(k) ? k : KOSAKATA.find(x => Math.abs(x.length - k.length) < 3 && selisih(k, x) <= (x.length > 8 ? 2 : 1)) || k);
 const sambung = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (a.length > 2 ? "," : "") + " dan " + a.at(-1);
 const kalimatPertama = t => t.split(/(?<=[.!?])\s/)[0];
 
@@ -51,7 +59,7 @@ function nilai(p, kata) {
 }
 /** Cari yang diminta: { produk }, { desain, produk }, { daftar, kategori?, persis }, { semua }, { bagian }, atau null. */
 export function cariTujuan(t, { PRODUK, KATEGORI }) {
-  const ada = r => r.test(t), kata = t.trim().split(" ").filter(k => k.length > 2 && !UMUM.has(k));
+  const ada = r => r.test(t), kata = t.trim().split(" ").filter(k => k.length > 2 && !UMUM.has(k) && !BUKA.test(" " + k + " ") && !TUNJUK.test(" " + k + " "));
   if (ada(/\b(beranda|halaman (utama|depan|awal))\b/)) return { bagian: "", nama: "beranda" };
   const bagian = BAGIAN.find(([, r]) => ada(r)); if (bagian) return { bagian: bagian[0], nama: bagian[2] };
   // desain undangan, misalnya "undangan bunga romantis"
@@ -70,7 +78,7 @@ export function cariTujuan(t, { PRODUK, KATEGORI }) {
   if (atas.length === 1) return { produk: atas[0] };
   if (atas.length) return { daftar: atas, persis: true };
   if (k && calon.length) return calon.length === 1 ? { produk: calon[0] } : { daftar: calon, kategori: k, persis: !kata.length };
-  return ada(/\b(produk|produknya|katalog|semua|jualan|barang|template)\b/) && !kata.length ? { semua: true } : null;
+  return ada(/\b(produk|produknya|katalog|semua|jualan|barang|template)\b/) && !kata.length || (!kata.length && (BUKA.test(t) || TUNJUK.test(t))) ? { semua: true } : null;
 }
 /** Susun jawaban untuk tujuan itu. cara: "buka" atau "tunjuk". arah dijalankan oleh antar() di halaman. */
 function jawabTujuan(x, cara, { PRODUK, KATEGORI }, dibuka) {
@@ -92,7 +100,8 @@ function jawabTujuan(x, cara, { PRODUK, KATEGORI }, dibuka) {
  *  ingat: { produk, daftar } dari jawaban sebelumnya, untuk "ya, buka" dan "yang kedua". */
 export function jawab(tanya, data, dibuka, ingat = {}) {
   const { PRODUK, KATEGORI, WA_MESEANG } = data;
-  const t = rapi(tanya), ada = r => r.test(t);
+  const dengar = tanya.trim().replace(/"/g, "").replace(/[.?!]+$/, "").slice(0, 80);
+  const t = betulkan(rapi(tanya)), ada = r => r.test(t);
   const wa = (pesan, nama = "Chat WhatsApp") => ({ href: "https://wa.me/" + WA_MESEANG + "?text=" + encodeURIComponent("Halo Olpivandrey, " + pesan), nama });
   const slug = (KENALI.find(([, r]) => ada(r)) || [])[0];
   const cocok = PRODUK.find(x => x.slug === slug) || PRODUK.find(x => t.includes(rapi(x.nama)));
@@ -122,24 +131,29 @@ export function jawab(tanya, data, dibuka, ingat = {}) {
     return { teks: "Harganya sesuai paket dan kebutuhan Kakak, jadi ditanyakan dulu lewat WhatsApp. Aplikasi kecil seperti kwitansi dan patungan gratis dipakai.", tautan: wa("saya ingin tahu harga produk Anda.", "Tanya harga") };
   }
   if (ada(/\bbayar|pembayaran|transfer|rekening|\bqris\b|\bcicil/)) return { teks: "Pembayaran dibicarakan langsung lewat WhatsApp setelah Kakak memilih produk.", tautan: wa("saya ingin bertanya cara pembayaran.") };
-  if (ada(/\b(contoh|contohnya|demo|demonya|pratinjau|coba|pakai|aplikasinya)\b/) && (ada(BUKA) || ada(TUNJUK) || ada(/\b(coba|pakai)\b/)) && !cariTujuan(t, data)?.desain) {
+  if ((ada(BUKA) || ada(TUNJUK) ? ada(/\b(contoh|contohnya|demo|demonya|pratinjau|aplikasinya)\b/) : ada(/\b(coba|pakai)\b/)) && !cariTujuan(t, data)?.desain) {
     const c = cocok || ingat.produk || dibuka; if (c && c.demo) return c.demo.startsWith("/alat/") && dibuka !== c ? { teks: `Baik, Kak. Saya buka ${c.nama}, bisa langsung dipakai.`, wajah: "happy", arah: { cara: "buka", url: c.demo } } : { teks: `Ini contoh ${c.nama}, Kak. Ketuk tautannya untuk membuka.`, wajah: "happy", tautan: { href: c.demo, nama: c.labelDemo || "Lihat contohnya" }, produk: c };
   }
   if (ada(BUKA) || ada(TUNJUK)) { const j = antar(ada(BUKA) ? "buka" : "tunjuk"); if (j) return j; }
   if (p && ada(/\bisinya\b|\bisi\b|\bfitur|dapat apa|\bkelebihan|\bkeunggulan|apa saja yang/) && p.isi && p.isi.length) return { teks: "Yang Kakak dapat: " + p.isi.slice(0, 3).join(". ") + "." + (p.isi.length > 3 ? " Selengkapnya ada di halaman produknya." : ""), wajah: "happy", tautan: buka };
   if (p && ada(/\b(ini|itu) (apa|untuk apa|produk apa)\b|\bapa (ini|itu)\b|jelaskan|ceritakan|\btentang (ini|produk ini)\b/)) return { teks: jelaskan(p), wajah: "happy", tautan: buka };
-  if (cocok && !(slug === "undangan-pernikahan" && ada(MAU) && !ada(/nikah|wedding/))) return { teks: p.ringkas, wajah: "happy", tautan: buka, produk: p };
+  // Hanya menyebut produknya: tandai bila terlihat di halaman ini, selain itu tawarkan untuk membukanya
+  if (cocok && cocok !== dibuka) { const j = antar("tunjuk-saja"); if (j) return j; }
+  if (cocok) return { teks: p.ringkas, wajah: "happy", tautan: buka, produk: p };
   if (ada(/gratis|\bcoba\b|\bdemo\b|\bcontoh/)) return { teks: "Hampir semua produk punya contoh yang bisa dicoba dulu. Studio Undangan gratis dicoba, Sekolah-Ku gratis 14 hari, dan aplikasi kecil di sini gratis dipakai.", wajah: "happy", tautan: { href: "/kategori.html?k=aplikasi", nama: "Lihat aplikasi gratis" } };
-  if (ada(/(produk|jual|jualan|layanan|jasa|tersedia|sediakan)/) && !k) return { teks: "Di sini ada " + KATEGORI.map(x => x.nama.toLowerCase()).join(", ").replace(/, ([^,]*)$/, ", dan $1") + ".", wajah: "happy", tautan: { href: "/#kategori", nama: "Lihat semua produk" } };
+  if (ada(/(produk|jual|jualan|layanan|jasa|tersedia|sediakan)|\bada apa\b/) && !k) return { teks: "Di sini ada " + KATEGORI.map(x => x.nama.toLowerCase()).join(", ").replace(/, ([^,]*)$/, ", dan $1") + ".", wajah: "happy", tautan: { href: "/#kategori", nama: "Lihat semua produk" }, pilihan: KATEGORI.map(x => [x.nama, "tunjukkan " + x.nama]) };
   if (ada(/siapa.*(olpi|pemilik|pembuat|owner|yang (buat|bikin))|\btentang olpi|olpivandrey (itu )?siapa/)) return { teks: "Olpivandrey membuat dan merawat sendiri semua produk di sini, dan melayani setiap pesanan langsung lewat WhatsApp.", tautan: { href: "/#tentang", nama: "Tentang Olpivandrey" } };
   if (ada(/siapa (kamu|anda|namamu|nama)|\bnama(mu| kamu)\b|kamu (siapa|robot|ai)|\brobot\b/)) return { teks: "Saya asisten otomatis di toko Olpivandrey. Saya bisa menjawab soal produk, harga, dan cara pesan. Selebihnya saya sambungkan ke WhatsApp.", wajah: "proud" };
   if (ada(/terima ?kasih|makasih|thanks|thank you/)) return { teks: "Sama-sama, Kak. Senang bisa membantu.", wajah: "happy" };
-  if (ada(MAU)) { const j = antar("tunjuk"); if (j && !j.arah?.bagian) return j; }
+  if (ada(MAU)) { const j = antar("tunjuk"); if (j && (!j.arah?.bagian || j.arah.bagian === "semua")) return j; }
+  if (k) { const j = antar("tunjuk-saja"); if (j) return j; }
   if (k) return { teks: k.nama + ": " + k.ket, wajah: "happy", tautan: { href: "/kategori.html?k=" + k.id, nama: "Lihat " + k.nama.toLowerCase() } };
   if (ada(/^ (hai|halo|hallo|helo|hello|hi|hei|pagi|siang|sore|malam|permisi|assalamualaikum|selamat (pagi|siang|sore|malam)) /)) return { teks: "Hai juga, Kak. Ada yang bisa saya bantu?", wajah: "happy" };
+  // Minta ditunjukkan sesuatu, tetapi produknya tidak dikenali: tawarkan jenisnya, jangan langsung ke WhatsApp
+  if ((ada(BUKA) || ada(TUNJUK)) && !ada(/alamat|lokasi/)) return { teks: `Saya menangkap "${dengar}", tetapi belum tahu produk yang mana, Kak. Di sini ada ${sambung(KATEGORI.map(x => x.nama.toLowerCase()))}. Mau lihat yang mana?`, wajah: "curious", pilihan: KATEGORI.map(x => [x.nama, "tunjukkan " + x.nama]) };
   return tanyaOlpi();
 
-  function tanyaOlpi() { return { teks: "Itu belum bisa saya jawab, Kak. Olpivandrey bisa menjawabnya langsung lewat WhatsApp.", wajah: "curious", tautan: wa("saya ingin bertanya: " + tanya.trim().slice(0, 300), "Kirim pertanyaan ini") }; }
+  function tanyaOlpi() { return { teks: `Saya menangkap "${dengar}". Itu belum bisa saya jawab, Kak. Olpivandrey bisa menjawabnya langsung lewat WhatsApp.`, wajah: "curious", tautan: wa("saya ingin bertanya: " + tanya.trim().slice(0, 300), "Kirim pertanyaan ini") }; }
 }
 
 const simpanan = k => { try { return localStorage.getItem(k); } catch { return null; } };
