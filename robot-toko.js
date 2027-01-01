@@ -73,9 +73,11 @@ export function jawab(tanya, { PRODUK, KATEGORI, WA_MESEANG }, dibuka) {
 }
 
 const simpanan = k => { try { return localStorage.getItem(k); } catch { return null; } };
+// Pengunjung tadi menyuruh robot pergi; yang tampil hanya tombol "Panggil robot".
+const sedangPergi = () => { try { return !!sessionStorage.getItem("nexora.robot.pergi"); } catch { return false; } };
 /** Robot 3D perlu waktu untuk diunduh, jadi gambarnya dipasang dulu di tempat yang sama. Mengembalikan fungsi penghapusnya. */
 function pasangGambar() {
-  if (simpanan("nexora.robot.mati") === "true") return () => {};
+  if (simpanan("nexora.robot.mati") === "true" || sedangPergi()) return () => {};
   let letak = null; try { letak = JSON.parse(simpanan("nexora.robot.letak")); } catch {}
   const w = +simpanan("toko.robot.ukuran") || 140, h = w * 1.35, W = innerWidth - w, H = innerHeight - h, batas = (v, m) => Math.max(0, Math.min(m, v));
   const g = new Image(); g.alt = ""; g.dataset.robotGambar = ""; g.src = "/gambar/robot.webp";
@@ -106,14 +108,19 @@ async function hidupkan(beranda, diBeranda, pindah) {
   const dibuka = produkDibuka(location, window.PRODUK);
   const { tampilkan } = await import(NEXORA);
   let lepas = () => {};
+  // "Tunggu di beranda": dari halaman lain robot berjalan keluar, lalu hanya tampil di beranda.
+  const keBeranda = async () => {
+    if (beranda) { pindah(true); return lepas.robot?.()?.ucap("Siap, Kak. Saya tunggu di beranda."); }
+    pindah(true); await lepas.robot?.()?.pergi("pergi", { pamit: "Siap, Kak. Saya tunggu di beranda.", ingat: false }); lepas();
+  };
+  const keSemua = () => { pindah(false); lepas.robot?.()?.ucap("Siap, Kak. Saya ikut ke semua halaman."); };
   const tampil = async () => {
-    const keBeranda = ["Pindahkan ke beranda", () => { pindah(true); lepas(); }];
-    const keSemua = ["Tampilkan di semua halaman", () => { pindah(false); lepas(); tampil(); }];
     lepas = await tampilkan("beranda", {
       sapaan: dibuka ? jelaskan(dibuka) : SAPAAN, halaman: dibuka ? "." + dibuka.slug : "",
       tanya: async t => jawab(t, window, dibuka),
-      pilihan: dibuka ? [...(dibuka.isi ? ["Isinya apa?"] : []), "Harganya?", "Cara pesan?", keBeranda] : PILIHAN,
-      menuTambahan: !beranda ? [keBeranda] : diBeranda() ? [keSemua] : [],
+      pilihan: dibuka ? [...(dibuka.isi ? ["Isinya apa?"] : []), "Harganya?", "Cara pesan?", ["Pindahkan ke beranda", keBeranda]] : PILIHAN,
+      menuTambahan: () => beranda && diBeranda() ? [["Tampilkan di semua halaman", keSemua]] : [[beranda ? "Tunggu di beranda saja" : "Pindahkan ke beranda", keBeranda]],
+      perintah: { beranda: keBeranda, ikut: keSemua },
       atur: { posisi: "kiri" }, // kanan bawah dipakai tombol WhatsApp
     });
   };
