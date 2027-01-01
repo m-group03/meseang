@@ -17,7 +17,7 @@ Aturan alamat ada di `vercel.json`. (`netlify.toml` sisa hosting lama di Netlify
 | `undangan/data/<slug>.json` | Data satu undangan. |
 | `undangan/foto/<slug>/` | Foto pasangan dan galeri. |
 | `undangan/musik/` | Musik latar bebas royalti. |
-| `robot-toko.js` | Robot asisten di etalase, Sekolah-Ku, Studio Undangan, dan aplikasi di `alat/`: sapaan, penjelasan produk yang sedang dibuka, dan jawaban tetap (dari `produk.js`, tanpa AI). Pengunjung bisa memindahkannya ke beranda saja. Gambar robot dimuat dari aplikasi NEXORA; karakter, suara, dan on/off diatur di NEXORA > Robot. |
+| `robot-toko.js` | Robot asisten di etalase, Sekolah-Ku, Studio Undangan, dan aplikasi di `alat/`: sapaan, penjelasan produk yang sedang dibuka, dan jawaban tetap (dari `produk.js`, tanpa AI). Pengunjung bisa memindahkannya ke beranda saja. Diminta "tunjukkan …" ia menandai produknya di halaman, diminta "buka …" ia membuka halamannya. Gambar robot dimuat dari aplikasi NEXORA; karakter, suara, dan on/off diatur di NEXORA > Robot. |
 | `vercel.json` | Aturan `/undangan/<slug>` → templat undangan (Vercel). |
 
 ## Membuat undangan baru
