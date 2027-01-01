@@ -3,7 +3,7 @@
 // Karakter, suara, ukuran, dan on/off mengikuti NEXORA > Robot (pengaturan halaman depan).
 const ASAL = "https://nexora-olpivandrey.vercel.app/robot/", NEXORA = ASAL + "tampil.js";
 export const SAPAAN = "Hai Kak, selamat datang, perkenalkan, saya asisten Olpivandrey. Jangan ragu untuk bertanya, jika kakak butuh bantuan.";
-const PILIHAN = ["Tunjukkan produknya", "Bagaimana cara pesan?", "Berapa harganya?"]; // tombol siap ketuk
+const PILIHAN = ["Tunjukkan produknya", "Jelaskan yang di layar", "Bagaimana cara pesan?", "Berapa harganya?"]; // tombol siap ketuk
 
 // Kata kunci tiap produk. Yang paling khusus ditulis lebih dulu. Produk baru tanpa baris di sini dikenali dari namanya.
 const KENALI = [
@@ -96,15 +96,40 @@ function jawabTujuan(x, cara, { PRODUK, KATEGORI }, dibuka) {
   return { teks: `Ini ${x.nama}, Kak.`, teksBuka: `Baik, Kak. Saya antar ke ${x.nama}.`, wajah: "happy", arah: { cara: "tunjuk", url: x.bagian ? "/#" + x.bagian : "/", bagian: x.bagian || "beranda" } };
 }
 
+// ---------- membaca layar ----------
+const LAYAR = /\b(layar\w*|screen|tampilan(nya)? ini|halaman ini|bagian ini|(yang|apa) (tampil|terlihat|kelihatan|muncul)|(ini|itu) (apa|apaan|maksudnya|untuk apa|buat apa|produk apa)|apa(an)? (ini|itu)|(jelaskan|jelasin|ceritakan|terangkan)( (yang|tentang|soal|produk))? (ini|itu)|(kamu|robot|bisa) (bisa )?(lihat|melihat|liat) (apa|ini))\b/;
+const BACAKAN = /\b(bacakan|bacain|baca|membaca|membacakan)\b/;
+const potong = (t, n) => { if (t.length <= n) return t; const k = t.slice(0, n), i = Math.max(k.lastIndexOf(". "), k.lastIndexOf("? "), k.lastIndexOf("! ")); return i > n / 3 ? k.slice(0, i + 1) : k.replace(/\s+\S*$/, "") + "…"; };
+const titik = t => /[.!?…:]$/.test(t) ? t : t + ".";
+
+/** Jawaban tentang yang sedang terlihat. layar: hasil lihatLayar(). Mengembalikan null bila tidak ada yang bisa dijelaskan. */
+export function jawabLayar(t, layar, data, dibuka) {
+  if (!layar) return null;
+  const { kartu, judul, teks, tombol } = layar, f = kartu[0], lain = kartu.slice(1, 4);
+  if (BACAKAN.test(t)) { const isi = [...new Set([judul, ...teks])].filter(Boolean).map(titik).join(" "); if (isi) return { teks: (/\b(bisa|bisakah|dapat)\b/.test(t) ? "Bisa, Kak. " : "") + "Di layar Kakak tertulis: " + potong(isi, 480), wajah: "happy" }; }
+  const sebut = k => k.desain ? k.desain.nama : k.produk ? k.produk.nama : k.nama, isi = k => k.desain ? k.desain.ket : kalimatPertama(k.produk ? k.produk.ringkas : k.ket || "");
+  if (f) return {
+    teks: (lain.length ? `Di layar Kakak ada ${sambung([f, ...lain].map(sebut))}. ${sebut(f)}: ` : `Yang terlihat di layar Kakak adalah ${sebut(f)}. `) + isi(f) + (f.desain ? "" : lain.length ? " Mau saya buka yang mana?" : " Mau saya buka halamannya?"),
+    wajah: "happy", tandai: f.el, produk: f.desain ? undefined : f.produk, daftar: lain.length && kartu.every(k => k.produk && !k.desain) ? [f, ...lain].map(k => k.produk) : undefined,
+    tautan: f.desain ? { href: [].concat(f.desain.contoh)[0].url, nama: "Lihat contohnya" } : undefined, pilihan: [f, ...lain].map(k => [lain.length || k.desain ? sebut(k) : "Ya, buka halamannya", (k.produk || k.desain ? "buka " : "tunjukkan ") + (k.desain ? "undangan " : "") + sebut(k)]),
+  };
+  if (dibuka && (!judul || layar.atas)) return { teks: jelaskan(dibuka), wajah: "happy", tautan: { href: halamanProduk(dibuka), nama: "Lihat " + dibuka.nama } };
+  const uraian = potong(layar.bagian.map(titik).join(" "), 320), ada = uraian.length < 60 && tombol.length ? ` Di sini ada ${sambung(tombol.slice(0, 5))}.` : "";
+  return judul || uraian ? { teks: (judul ? `Kakak sedang melihat bagian "${judul.replace(/[.?!]+$/, "")}". ` : "Di layar Kakak tertulis: ") + uraian + ada, wajah: "happy", tandai: layar.el } : null;
+}
+
 /** Jawaban untuk satu pertanyaan: { teks, wajah, tautan }. dibuka: produk yang halamannya sedang dilihat.
- *  ingat: { produk, daftar } dari jawaban sebelumnya, untuk "ya, buka" dan "yang kedua". */
-export function jawab(tanya, data, dibuka, ingat = {}) {
+ *  ingat: { produk, daftar } dari jawaban sebelumnya, untuk "ya, buka" dan "yang kedua".
+ *  layar: yang sedang terlihat (lihatLayar()), untuk "ini apa?" dan "harga yang ini". */
+export function jawab(tanya, data, dibuka, ingat = {}, layar = null) {
   const { PRODUK, KATEGORI, WA_MESEANG } = data;
   const dengar = tanya.trim().replace(/"/g, "").replace(/[.?!]+$/, "").slice(0, 80);
   const t = betulkan(rapi(tanya)), ada = r => r.test(t);
   const wa = (pesan, nama = "Chat WhatsApp") => ({ href: "https://wa.me/" + WA_MESEANG + "?text=" + encodeURIComponent("Halo Olpivandrey, " + pesan), nama });
   const slug = (KENALI.find(([, r]) => ada(r)) || [])[0];
-  const cocok = PRODUK.find(x => x.slug === slug) || PRODUK.find(x => t.includes(rapi(x.nama)));
+  const disebut = PRODUK.find(x => x.slug === slug) || PRODUK.find(x => t.includes(rapi(x.nama)));
+  // "harga yang ini", "buka yang ini": yang dimaksud adalah kartu yang sedang terlihat
+  const ini = !disebut && ada(/\b(ini|itu)\b/) && !KATA_KATEGORI.some(([, r]) => ada(r)) && layar?.kartu[0], cocok = disebut || (ini && !dibuka && ini.produk) || undefined;
   const p = cocok || (ada(/\b(website|web|situs|aplikasi|template)\b/) ? undefined : dibuka);
   const buka = p && { href: p.halaman || "/produk.html?p=" + encodeURIComponent(p.slug), nama: "Lihat " + p.nama };
   const kat = ada(/\bwebsite\b|\bweb\b|\bsitus\b/) ? "website" : ada(/\baplikasi\b/) ? "aplikasi" : "", k = KATEGORI.find(x => x.id === kat);
@@ -115,6 +140,10 @@ export function jawab(tanya, data, dibuka, ingat = {}) {
   if (ingat.daftar && ada(/^ ((saya|mau|pilih|buka|bukakan|tunjukkan|lihat|coba|yang|nomor|nomer|no|ke) )*(pertama|kesatu|satu|1|kedua|dua|2|ketiga|tiga|3|keempat|empat|4|kelima|lima|5|keenam|enam|6|terakhir)( (saja|aja|dong|kak|ya))* $/)) {
     const pilih = ada(/terakhir/) ? ingat.daftar.at(-1) : ingat.daftar[KE.findIndex(ada)]; if (pilih) return jawabTujuan({ produk: pilih }, "buka", data, dibuka);
   }
+
+  if (ini && ada(BUKA) && (ini.produk || ini.desain)) return jawabTujuan(ini, "buka", data, dibuka);
+  const tanyaLayar = !disebut && (ada(LAYAR) || ada(BACAKAN)) && !ada(/harga|biaya|berapa|tarif|\bpesan\b|\bbeli\b|\bbayar/) && jawabLayar(t, layar, data, dibuka);
+  if (tanyaLayar) return tanyaLayar;
 
   // Sekolah-Ku, sama dengan tanya jawab di halamannya
   if (ada(/\bdana bos\b|\bbos\b.*sekolah|sekolah.*\bbos\b|(pakai|dengan) bos\b/)) return { teks: "Untuk pembelian dengan dana BOS, cara yang sesuai aturan pengadaan sekolah dibicarakan dulu lewat WhatsApp ya, Kak.", tautan: wa("saya ingin bertanya tentang Sekolah-Ku dengan dana BOS.") };
@@ -143,7 +172,7 @@ export function jawab(tanya, data, dibuka, ingat = {}) {
   if (ada(/gratis|\bcoba\b|\bdemo\b|\bcontoh/)) return { teks: "Hampir semua produk punya contoh yang bisa dicoba dulu. Studio Undangan gratis dicoba, Sekolah-Ku gratis 14 hari, dan aplikasi kecil di sini gratis dipakai.", wajah: "happy", tautan: { href: "/kategori.html?k=aplikasi", nama: "Lihat aplikasi gratis" } };
   if (ada(/(produk|jual|jualan|layanan|jasa|tersedia|sediakan)|\bada apa\b/) && !k) return { teks: "Di sini ada " + KATEGORI.map(x => x.nama.toLowerCase()).join(", ").replace(/, ([^,]*)$/, ", dan $1") + ".", wajah: "happy", tautan: { href: "/#kategori", nama: "Lihat semua produk" }, pilihan: KATEGORI.map(x => [x.nama, "tunjukkan " + x.nama]) };
   if (ada(/siapa.*(olpi|pemilik|pembuat|owner|yang (buat|bikin))|\btentang olpi|olpivandrey (itu )?siapa/)) return { teks: "Olpivandrey membuat dan merawat sendiri semua produk di sini, dan melayani setiap pesanan langsung lewat WhatsApp.", tautan: { href: "/#tentang", nama: "Tentang Olpivandrey" } };
-  if (ada(/siapa (kamu|anda|namamu|nama)|\bnama(mu| kamu)\b|kamu (siapa|robot|ai)|\brobot\b/)) return { teks: "Saya asisten otomatis di toko Olpivandrey. Saya bisa menjawab soal produk, harga, dan cara pesan. Selebihnya saya sambungkan ke WhatsApp.", wajah: "proud" };
+  if (ada(/siapa (kamu|anda|namamu|nama)|\bnama(mu| kamu)\b|kamu (siapa|robot|ai)|\brobot\b/)) return { teks: "Saya asisten otomatis di toko Olpivandrey. Saya bisa menjawab soal produk, harga, dan cara pesan, serta menjelaskan yang sedang tampil di layar. Selebihnya saya sambungkan ke WhatsApp.", wajah: "proud" };
   if (ada(/terima ?kasih|makasih|thanks|thank you/)) return { teks: "Sama-sama, Kak. Senang bisa membantu.", wajah: "happy" };
   if (ada(MAU)) { const j = antar("tunjuk"); if (j && (!j.arah?.bagian || j.arah.bagian === "semua")) return j; }
   if (k) { const j = antar("tunjuk-saja"); if (j) return j; }
@@ -175,11 +204,11 @@ function unduhDulu() {
 }
 
 /** Tandai satu bagian halaman dan gulirkan ke sana. Bagian atasnya diletakkan dekat tepi atas supaya tidak tertutup robot dan kotak teksnya. */
-function sorot(el) {
+function sorot(el, gulir = true) {
   if (!document.getElementById("gaya-sorot")) { const g = document.createElement("style"); g.id = "gaya-sorot"; g.textContent = "@keyframes robot-sorot{50%{outline-color:#59cfff44}}.robot-sorot{outline:4px solid #1aa7ff!important;outline-offset:4px;animation:robot-sorot 1.2s 5}.strip .robot-sorot{outline-offset:-4px}@media (prefers-reduced-motion:reduce){.robot-sorot{animation:none}}"; document.head.append(g); }
   const halus = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", rak = el.closest(".strip");
-  if (rak) rak.scrollTo({ left: el.offsetLeft - rak.offsetLeft - 8, behavior: halus });
-  scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - Math.min(100, innerHeight * .12)), behavior: halus });
+  if (rak && gulir) rak.scrollTo({ left: el.offsetLeft - rak.offsetLeft - 8, behavior: halus });
+  if (gulir) scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - Math.min(100, innerHeight * .12)), behavior: halus });
   for (const x of document.querySelectorAll(".robot-sorot")) x.classList.remove("robot-sorot");
   el.classList.add("robot-sorot"); setTimeout(() => el.classList.remove("robot-sorot"), 7000);
 }
@@ -193,8 +222,32 @@ function cariDiHalaman({ url, slug, kategori, bagian, desain }) {
   const cari = () => [...document.querySelectorAll(".mini,.produk")].find(x => terlihat(x) && [...x.querySelectorAll("a[href]")].some(a => a.origin === location.origin && a.pathname + a.search === url));
   const el = slug && cari(); if (el || !slug || !document.getElementById("filters")) return el || undefined; saring("semua"); return cari();
 }
+/** Yang sedang terlihat di layar pengunjung: kartu produk atau desain (paling menonjol lebih dulu), judul bagian, dan teksnya.
+ *  Hanya isi halaman toko ini. Isi kolom yang diketik pengunjung tidak dibaca. */
+function lihatLayar({ PRODUK }, dibuka) {
+  const induk = document.querySelector("dialog[open]") || document.body, kepala = document.querySelector("header"), batas = kepala && /sticky|fixed/.test(getComputedStyle(kepala).position) ? Math.max(0, kepala.getBoundingClientRect().bottom) : 0;
+  const bersih = e => (e.innerText || "").replace(/\s+/g, " ").trim(), alat = location.pathname.startsWith("/alat/");
+  const terbuka = e => !e.closest("header,nav,footer,[data-robot-nexora],[data-robot-gambar],.bg,.dok,[aria-hidden=true]") && (!e.checkVisibility || e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }));
+  const bagian = e => { const r = e.getBoundingClientRect(), w = Math.min(r.right, innerWidth) - Math.max(r.left, 0), h = Math.min(r.bottom, innerHeight) - Math.max(r.top, batas); return w > 0 && h > 0 ? { r, luas: w * h / (r.width * r.height) } : { r, luas: 0 }; };
+  const X = innerWidth / 2, Y = batas + (innerHeight - batas) * .42;
+  const kartu = [...induk.querySelectorAll(".mini,.produk,.tema,.product-card")].filter(terbuka).map(el => {
+    const { r, luas } = bagian(el), nama = (el.querySelector("h3,h4,strong,b")?.textContent || "").replace(/^[^\p{L}\d]+/u, "").trim();
+    const url = [...el.querySelectorAll("a[href]")].filter(a => a.origin === location.origin).map(a => a.pathname + a.search), desain = el.matches(".tema") && dibuka?.pilihan?.find(d => d.nama === nama);
+    return { el, nama, ket: bersih(el.querySelector("p") || el), desain: desain || undefined, produk: desain ? dibuka : PRODUK.find(p => url.includes(halamanProduk(p))), luas, jarak: Math.hypot(((r.left + r.right) / 2 - X) * .5, (r.top + r.bottom) / 2 - Y) };
+  }).filter(k => k.luas > .45 && k.nama).sort((a, b) => a.jarak - b.jarak);
+  const unsur = [...induk.querySelectorAll(alat ? "h1,h2,h3,p" : "h1,h2,h3,h4,p,li,dt,dd,summary,figcaption")].filter(e => terbuka(e) && !(e.matches("li,dd") && e.querySelector("p,h3,h4")) && bersih(e));
+  const judulan = unsur.filter(e => e.matches("h1,h2,h3") && e.getBoundingClientRect().top < batas + (innerHeight - batas) * .6), el = judulan.at(-1), tampak = unsur.filter(e => bagian(e).luas > .6);
+  // Hanya teks sesudah judul bagian yang sedang dilihat
+  const sesudah = tampak.filter(e => !el || (el !== e && el.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)), akhir = sesudah.findIndex(e => e.matches("h1,h2,h3"));
+  const rapikan = a => [...new Set(a.map(bersih).filter(x => x.length > 2))];
+  const tombol = [...induk.querySelectorAll("button,label,a[href]")].filter(e => terbuka(e) && bagian(e).luas > .6).map(bersih).filter(x => x.length > 2 && x.length < 40);
+  const utama = el && el.closest("section,article") || el;
+  return { kartu, judul: el ? bersih(el) : "", atas: scrollY < 80 || tampak.some(e => e.matches("h1")), el: utama && utama.getBoundingClientRect().height < innerHeight * 1.2 ? utama : el, teks: rapikan(sesudah), bagian: rapikan(akhir < 0 ? sesudah : sesudah.slice(0, akhir)), tombol: [...new Set(tombol)] };
+}
+
 /** Ubah jawab() menjadi jawaban robot yang menunjuk bagian halaman atau membuka halaman lain. */
 function antar(j) {
+  if (j.tandai) return { ...j, gerak: "point", aksi: () => sorot(j.tandai, false) };
   const a = j.arah; if (!a) return j;
   const el = a.cara !== "buka" && cariDiHalaman(a); if (el) return { ...j, gerak: "point", aksi: () => sorot(el) };
   if (a.cara === "tunjuk-saja") return { ...j, tautan: j.tautan || { href: a.url, nama: "Lihat daftarnya" } };
@@ -234,8 +287,8 @@ async function hidupkan(beranda, diBeranda, pindah) {
   const tampil = async () => {
     lepas = await tampilkan("beranda", {
       sapaan, halaman: dibuka ? "." + dibuka.slug : kat ? ".k-" + kat.id : "",
-      tanya: async t => { const j = jawab(t, window, dibuka, ingat); ingat = { produk: j.produk, daftar: j.daftar }; return antar(j); },
-      pilihan: dibuka ? [...(dibuka.isi ? ["Isinya apa?"] : []), "Harganya?", "Cara pesan?", ["Pindahkan ke beranda", keBeranda]] : ingat.daftar?.length < 5 ? ingat.daftar.map(p => p.nama) : PILIHAN,
+      tanya: async t => { const j = jawab(t, window, dibuka, ingat, lihatLayar(window, dibuka)); ingat = { produk: j.produk, daftar: j.daftar }; return antar(j); },
+      pilihan: dibuka ? [dibuka.isi ? "Isinya apa?" : "Jelaskan yang di layar", "Harganya?", "Cara pesan?", ["Pindahkan ke beranda", keBeranda]] : ingat.daftar?.length < 5 ? ingat.daftar.map(p => p.nama) : PILIHAN,
       menuTambahan: () => beranda && diBeranda() ? [["Tampilkan di semua halaman", keSemua]] : [[beranda ? "Tunggu di beranda saja" : "Pindahkan ke beranda", keBeranda]],
       perintah: { beranda: keBeranda, ikut: keSemua },
       atur: { posisi: "kiri" }, // kanan bawah dipakai tombol WhatsApp
