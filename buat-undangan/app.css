@@ -165,3 +165,6 @@ dialog h3{margin:0 0 4px;font-size:21px;line-height:1.25}
 .langkah{margin:14px 0 0;padding-left:22px;font-size:15px}.langkah li{margin-top:6px}
 .hero .merek a{color:inherit}.btn.bening{background:transparent;border-color:rgba(255,255,255,.45);color:#fff;min-height:52px}
 .hero .aks{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Robot asisten hanya di halaman depan Studio, supaya tidak menutupi editor */
+body:has(#beranda[hidden]) [data-robot-nexora]{display:none}
