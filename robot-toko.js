@@ -1,7 +1,7 @@
 // Robot asisten di halaman toko. Gambar dan gerak robot dimuat dari aplikasi NEXORA; sapaan dan jawabannya diatur di sini.
 // Jawaban diambil dari produk.js dan aturan di bawah, tanpa AI dan tanpa biaya. Yang tidak dikenali diarahkan ke WhatsApp.
 // Karakter, suara, ukuran, dan on/off mengikuti NEXORA > Robot (pengaturan halaman depan).
-const NEXORA = "https://nexora-olpivandrey.vercel.app/robot/tampil.js";
+const ASAL = "https://nexora-olpivandrey.vercel.app/robot/", NEXORA = ASAL + "tampil.js";
 export const SAPAAN = "Hai Kak, selamat datang, perkenalkan, saya asisten Olpivandrey. Jangan ragu untuk bertanya, jika kakak butuh bantuan.";
 const PILIHAN = ["Ada produk apa saja?", "Bagaimana cara pesan?", "Berapa harganya?"]; // tombol siap ketuk
 
@@ -72,14 +72,38 @@ export function jawab(tanya, { PRODUK, KATEGORI, WA_MESEANG }, dibuka) {
   function tanyaOlpi() { return { teks: "Itu belum bisa saya jawab, Kak. Olpivandrey bisa menjawabnya langsung lewat WhatsApp.", wajah: "curious", tautan: wa("saya ingin bertanya: " + tanya.trim().slice(0, 300), "Kirim pertanyaan ini") }; }
 }
 
+const simpanan = k => { try { return localStorage.getItem(k); } catch { return null; } };
+/** Robot 3D perlu waktu untuk diunduh, jadi gambarnya dipasang dulu di tempat yang sama. Mengembalikan fungsi penghapusnya. */
+function pasangGambar() {
+  if (simpanan("nexora.robot.mati") === "true") return () => {};
+  let letak = null; try { letak = JSON.parse(simpanan("nexora.robot.letak")); } catch {}
+  const w = +simpanan("toko.robot.ukuran") || 140, h = w * 1.35, W = innerWidth - w, H = innerHeight - h, batas = (v, m) => Math.max(0, Math.min(m, v));
+  const g = new Image(); g.alt = ""; g.dataset.robotGambar = ""; g.src = "/gambar/robot.webp";
+  g.style.cssText = `position:fixed;z-index:59;width:${w}px;height:${h}px;max-width:none;pointer-events:none;left:${batas(letak ? letak[0] * W : 8, W)}px;bottom:${batas(letak ? letak[1] * H : 8, H)}px`;
+  document.body.append(g); return () => g.remove();
+}
+function unduhDulu() {
+  for (const f of ["tampil.js", "robot.js", "dunia.js", "three.module.min.js", "pkg/nexora.js", "pkg/nexora_bg.wasm"]) {
+    const l = document.createElement("link"), wasm = f.endsWith(".wasm"); l.rel = wasm ? "preload" : "modulepreload"; if (wasm) l.as = "fetch"; l.crossOrigin = "anonymous"; l.fetchPriority = "low"; l.href = ASAL + f; document.head.append(l);
+  }
+}
+
 async function mulai() {
-  if (!window.PRODUK) await new Promise((ok, gagal) => { const s = document.createElement("script"); s.src = "/produk.js"; s.onload = ok; s.onerror = gagal; document.head.append(s); });
-  const dibuka = produkDibuka(location, window.PRODUK), beranda = /^\/(index\.html)?$/.test(location.pathname);
+  const beranda = /^\/(index\.html)?$/.test(location.pathname);
   // Pilihan pengunjung: asisten hanya di beranda. Dikembalikan lewat menu ⋯ robot di beranda.
-  const diBeranda = () => { try { return localStorage.getItem("toko.robot.beranda") === "1"; } catch { return false; } };
+  const diBeranda = () => simpanan("toko.robot.beranda") === "1";
   const pindah = v => { try { localStorage.setItem("toko.robot.beranda", v ? "1" : "0"); } catch {} };
   if (!beranda && diBeranda()) return;
-
+  const hapusGambar = pasangGambar();
+  // Unduhan besar menunggu isi halaman selesai supaya toko tidak melambat, paling lama 2,5 detik.
+  if (document.readyState !== "complete") await new Promise(ok => { addEventListener("load", ok, { once: true }); setTimeout(ok, 2500); });
+  unduhDulu();
+  try { await hidupkan(beranda, diBeranda, pindah); } finally { requestAnimationFrame(() => requestAnimationFrame(hapusGambar)); } // sesudah robot 3D tergambar
+  const k = document.querySelector("[data-robot-nexora]")?.shadowRoot?.querySelector(".k"); try { if (k) localStorage.setItem("toko.robot.ukuran", k.offsetWidth); } catch {}
+}
+async function hidupkan(beranda, diBeranda, pindah) {
+  if (!window.PRODUK) await new Promise((ok, gagal) => { const s = document.createElement("script"); s.src = "/produk.js"; s.onload = ok; s.onerror = gagal; document.head.append(s); });
+  const dibuka = produkDibuka(location, window.PRODUK);
   const { tampilkan } = await import(NEXORA);
   let lepas = () => {};
   const tampil = async () => {
@@ -95,7 +119,4 @@ async function mulai() {
   };
   await tampil();
 }
-if (typeof document !== "undefined") {
-  const nanti = () => setTimeout(() => mulai().catch(e => console.warn("Robot tidak bisa tampil.", e)), 600); // setelah halaman selesai, supaya tidak memperlambat
-  if (document.readyState === "complete") nanti(); else addEventListener("load", nanti, { once: true });
-}
+if (typeof document !== "undefined") mulai().catch(e => console.warn("Robot tidak bisa tampil.", e));
