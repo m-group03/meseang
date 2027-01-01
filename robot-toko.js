@@ -22,12 +22,22 @@ const KENALI = [
 ];
 const rapi = t => " " + t.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim() + " ";
 
-/** Jawaban untuk satu pertanyaan: { teks, wajah, tautan }. */
-export function jawab(tanya, { PRODUK, KATEGORI, WA_MESEANG }) {
+const alamat = x => new URL(x, "https://x").pathname.replace(/index\.html$/, "");
+/** Produk yang halamannya sedang dibuka: halaman produk, halamannya sendiri, atau aplikasinya. */
+export function produkDibuka({ pathname, search }, PRODUK) {
+  const jalur = alamat(pathname);
+  if (/^\/produk(\.html)?$/.test(jalur)) return PRODUK.find(p => p.slug === new URLSearchParams(search).get("p"));
+  return PRODUK.find(p => [p.halaman, p.demo].some(x => x && x.startsWith("/") && alamat(x) === jalur));
+}
+export const jelaskan = p => `Ini ${p.nama}, Kak. ${p.ringkas}`;
+
+/** Jawaban untuk satu pertanyaan: { teks, wajah, tautan }. dibuka: produk yang halamannya sedang dilihat. */
+export function jawab(tanya, { PRODUK, KATEGORI, WA_MESEANG }, dibuka) {
   const t = rapi(tanya), ada = r => r.test(t);
   const wa = (pesan, nama = "Chat WhatsApp") => ({ href: "https://wa.me/" + WA_MESEANG + "?text=" + encodeURIComponent("Halo Olpivandrey, " + pesan), nama });
   const slug = (KENALI.find(([, r]) => ada(r)) || [])[0];
-  const p = PRODUK.find(x => x.slug === slug) || PRODUK.find(x => t.includes(rapi(x.nama)));
+  const cocok = PRODUK.find(x => x.slug === slug) || PRODUK.find(x => t.includes(rapi(x.nama)));
+  const p = cocok || (ada(/\b(website|web|situs|aplikasi|template)\b/) ? undefined : dibuka);
   const buka = p && { href: p.halaman || "/produk.html?p=" + encodeURIComponent(p.slug), nama: "Lihat " + p.nama };
   const kat = ada(/\bwebsite\b|\bweb\b|\bsitus\b/) ? "website" : ada(/\baplikasi\b/) ? "aplikasi" : "", k = KATEGORI.find(x => x.id === kat);
   const sekolah = p && p.slug === "sekolah-ku";
@@ -47,7 +57,9 @@ export function jawab(tanya, { PRODUK, KATEGORI, WA_MESEANG }) {
     return { teks: "Harganya sesuai paket dan kebutuhan Kakak, jadi ditanyakan dulu lewat WhatsApp. Aplikasi kecil seperti kwitansi dan patungan gratis dipakai.", tautan: wa("saya ingin tahu harga produk Anda.", "Tanya harga") };
   }
   if (ada(/\bbayar|pembayaran|transfer|rekening|\bqris\b|\bcicil/)) return { teks: "Pembayaran dibicarakan langsung lewat WhatsApp setelah Kakak memilih produk.", tautan: wa("saya ingin bertanya cara pembayaran.") };
-  if (p) return { teks: p.ringkas, wajah: "happy", tautan: buka };
+  if (p && ada(/\bisinya\b|\bisi\b|\bfitur|dapat apa|\bkelebihan|\bkeunggulan|apa saja yang/) && p.isi && p.isi.length) return { teks: "Yang Kakak dapat: " + p.isi.slice(0, 3).join(". ") + "." + (p.isi.length > 3 ? " Selengkapnya ada di halaman produknya." : ""), wajah: "happy", tautan: buka };
+  if (p && ada(/\b(ini|itu) (apa|untuk apa|produk apa)\b|\bapa (ini|itu)\b|jelaskan|ceritakan|\btentang (ini|produk ini)\b/)) return { teks: jelaskan(p), wajah: "happy", tautan: buka };
+  if (cocok) return { teks: p.ringkas, wajah: "happy", tautan: buka };
   if (ada(/gratis|\bcoba\b|\bdemo\b|\bcontoh/)) return { teks: "Hampir semua produk punya contoh yang bisa dicoba dulu. Studio Undangan gratis dicoba, Sekolah-Ku gratis 14 hari, dan aplikasi kecil di sini gratis dipakai.", wajah: "happy", tautan: { href: "/kategori.html?k=aplikasi", nama: "Lihat aplikasi gratis" } };
   if (ada(/(produk|jual|jualan|layanan|jasa|tersedia|sediakan)/) && !k) return { teks: "Di sini ada " + KATEGORI.map(x => x.nama.toLowerCase()).join(", ").replace(/, ([^,]*)$/, ", dan $1") + ".", wajah: "happy", tautan: { href: "/#kategori", nama: "Lihat semua produk" } };
   if (ada(/siapa.*(olpi|pemilik|pembuat|owner|yang (buat|bikin))|\btentang olpi|olpivandrey (itu )?siapa/)) return { teks: "Olpivandrey membuat dan merawat sendiri semua produk di sini, dan melayani setiap pesanan langsung lewat WhatsApp.", tautan: { href: "/#tentang", nama: "Tentang Olpivandrey" } };
@@ -62,8 +74,26 @@ export function jawab(tanya, { PRODUK, KATEGORI, WA_MESEANG }) {
 
 async function mulai() {
   if (!window.PRODUK) await new Promise((ok, gagal) => { const s = document.createElement("script"); s.src = "/produk.js"; s.onload = ok; s.onerror = gagal; document.head.append(s); });
+  const dibuka = produkDibuka(location, window.PRODUK), beranda = /^\/(index\.html)?$/.test(location.pathname);
+  // Pilihan pengunjung: asisten hanya di beranda. Dikembalikan lewat menu ⋯ robot di beranda.
+  const diBeranda = () => { try { return localStorage.getItem("toko.robot.beranda") === "1"; } catch { return false; } };
+  const pindah = v => { try { localStorage.setItem("toko.robot.beranda", v ? "1" : "0"); } catch {} };
+  if (!beranda && diBeranda()) return;
+
   const { tampilkan } = await import(NEXORA);
-  await tampilkan("beranda", { sapaan: SAPAAN, tanya: async t => jawab(t, window), pilihan: PILIHAN, atur: { posisi: "kiri" } }); // kanan bawah dipakai tombol WhatsApp
+  let lepas = () => {};
+  const tampil = async () => {
+    const keBeranda = ["Pindahkan ke beranda", () => { pindah(true); lepas(); }];
+    const keSemua = ["Tampilkan di semua halaman", () => { pindah(false); lepas(); tampil(); }];
+    lepas = await tampilkan("beranda", {
+      sapaan: dibuka ? jelaskan(dibuka) : SAPAAN, halaman: dibuka ? "." + dibuka.slug : "",
+      tanya: async t => jawab(t, window, dibuka),
+      pilihan: dibuka ? [...(dibuka.isi ? ["Isinya apa?"] : []), "Harganya?", "Cara pesan?", keBeranda] : PILIHAN,
+      menuTambahan: !beranda ? [keBeranda] : diBeranda() ? [keSemua] : [],
+      atur: { posisi: "kiri" }, // kanan bawah dipakai tombol WhatsApp
+    });
+  };
+  await tampil();
 }
 if (typeof document !== "undefined") {
   const nanti = () => setTimeout(() => mulai().catch(e => console.warn("Robot tidak bisa tampil.", e)), 600); // setelah halaman selesai, supaya tidak memperlambat
